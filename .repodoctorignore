@@ -1,0 +1,5 @@
+# RepoDoctor 健檢時略過金鑰檢查的檔案：這些是課程裡刻意寫的錯誤示範，不是真的金鑰。
+# 只列具體檔案、不整個資料夾略過——別的地方不小心放了真的金鑰，健檢照樣要抓到。
+assets/js/modules/m6.js
+assets/js/sims/m6-leak.js
+tests/lib.test.js
