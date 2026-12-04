@@ -1,3 +1,7 @@
+
+[![RepoDoctor](https://repodoctor-psi.vercel.app/badge/55fd3b86-c959-401e-8b2d-226144af4750.svg)](https://repodoctor-psi.vercel.app/?ref=badge)
+
+
 # Vibe Coding 實戰課
 
 給**非軟體背景上班族**的 AI 寫程式課。用 Claude Code 當 AI 工程師，從在自己電腦上做出第一個網頁，到用 Git／GitHub 管理版本、部署上線，再到避開 AI 時代的資安陷阱。
