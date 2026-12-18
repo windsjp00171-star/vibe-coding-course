@@ -351,14 +351,6 @@
     return { met, missing: needs.map((n) => n.id).filter((id) => !met.includes(id)) };
   }
 
-  // ---- 單元開放規則（會員閘門、課程地圖、講義共用）----
-  // 2026-12-18 起課程全部免費開放：不用登入、不用加入碼，也不再照班級進度一個一個開。
-  // 登入只用來把進度存到雲端。保留這個函式和回傳值的格式，呼叫的地方不用改。
-  // 回傳 'open' 可以看（舊的 'login'／'enroll'／'class' 已不會出現）
-  function unitAccess() {
-    return 'open';
-  }
-
   // ---- 紙本講義：重點句與名詞速查 ----
   function firstSentence(text, max = 60) {
     const clean = String(text || '').replace(/\s+/g, ' ').trim();
@@ -659,7 +651,7 @@
       `1. 打開 ${url}`,
       '2. 按右上角「登入保存進度」，用 Google 帳號登入',
       `3. 在「加入你的班級」輸入加入碼：${code}（用上面的連結打開會自動填好）`,
-      '開通後就能看全部單元，建議上課前先看完第一個單元。有問題直接回覆這則訊息。',
+      '全部單元不用開通也能看；開通之後，進度會存到雲端，講師也看得到你卡在哪裡。建議上課前先看完第一個單元。有問題直接回覆這則訊息。',
     ].join('\n');
   }
 
@@ -712,7 +704,7 @@
     return cap ? Math.max(0, cap - taken) : null;
   }
 
-  const api = { CLASS_SESSIONS, prepStatus, PROJECT_CHECKS, projectReady, priceText, isFreeCohort, signupLabels, canActivate, activationNotice, COHORT_KINDS, cohortFromForm, CONTACT_TOPICS, checkContact, RATING_LEVELS, ratingLevel, SEAT, SEAT_MESSAGE, seatVerdict, seatsLeft, estimateCost, FREE_LIMITS, POLICY_CLAUSES, buildPolicy, BACKUP_LAYERS, DISASTERS, backupCoverage, certCode, normalizeCertCode, formatCertCode, isCertCode, CERT_LENGTH, storageKey, storageLabel, toCSV, cleanRows, toHalfWidth, upgradePrompt, PROMPT_UPGRADES, matchNeeds, unitAccess, SELF_SKILLS, DEFAULT_RATING, weakestSkill, compareRatings, firstSentence, unitTerms, maskPII, scanCode, checkPrompt, classifyNote, utcToTaiwan, simulatePushWeek, scoreQuiz, scoreGate, shuffle, pick, buildExam, matchTerms, PASS_PERCENT, GATE_POINTS };
+  const api = { CLASS_SESSIONS, prepStatus, PROJECT_CHECKS, projectReady, priceText, isFreeCohort, signupLabels, canActivate, activationNotice, COHORT_KINDS, cohortFromForm, CONTACT_TOPICS, checkContact, RATING_LEVELS, ratingLevel, SEAT, SEAT_MESSAGE, seatVerdict, seatsLeft, estimateCost, FREE_LIMITS, POLICY_CLAUSES, buildPolicy, BACKUP_LAYERS, DISASTERS, backupCoverage, certCode, normalizeCertCode, formatCertCode, isCertCode, CERT_LENGTH, storageKey, storageLabel, toCSV, cleanRows, toHalfWidth, upgradePrompt, PROMPT_UPGRADES, matchNeeds, SELF_SKILLS, DEFAULT_RATING, weakestSkill, compareRatings, firstSentence, unitTerms, maskPII, scanCode, checkPrompt, classifyNote, utcToTaiwan, simulatePushWeek, scoreQuiz, scoreGate, shuffle, pick, buildExam, matchTerms, PASS_PERCENT, GATE_POINTS };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.CourseLib = api;
