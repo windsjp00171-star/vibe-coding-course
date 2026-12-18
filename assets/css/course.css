@@ -120,6 +120,8 @@ main { isolation: isolate; overflow-x: clip; }
   background: var(--brand-fill); color: #fff; font-size: 1.05rem; box-shadow: var(--shadow);
 }
 .brand small { display: block; font-weight: 500; color: var(--muted); font-size: .72rem; line-height: 1.2; }
+/* 品牌辨識詞：中等寬度時頁首按鈕已經很擠（820px 會把「登入保存進度」擠掉），先收起來 */
+@media (max-width: 1100px) { .brand-org { display: none; } }
 .header-tools { margin-left: auto; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .mode-switch { display: inline-flex; background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
 .mode-switch button {

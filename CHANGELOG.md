@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] — 2026-12-18（四）
+
+### Changed
+- 頁首名稱改成「EMMARK Vibe Coding 實戰課」；畫面寬度 1100px 以下收起「EMMARK」，避免擠掉頁首按鈕（手機上原本就只顯示頁名）
+- 首頁「為什麼是我來教」的作品集件數 14 改成 16，跟首頁開頭和其他頁一致
+
 ## [Unreleased] — 2026-12-18（三）
 
 ### Added

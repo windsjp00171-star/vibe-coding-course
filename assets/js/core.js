@@ -149,7 +149,7 @@
       <div class="wrap">
         <a class="brand" href="${base}learn.html" data-tour="home">
           <span class="brand-mark" aria-hidden="true">V</span>
-          <span>Vibe Coding 實戰課<small>${esc(where)}</small></span>
+          <span><span class="brand-org">EMMARK </span>Vibe Coding 實戰課<small>${esc(where)}</small></span>
         </a>
         <div class="header-tools">
           <div class="mode-switch" role="group" aria-label="檢視模式" data-tour="mode" hidden>
