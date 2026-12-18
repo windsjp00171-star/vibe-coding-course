@@ -7,7 +7,7 @@
   <meta name="description" content="Vibe Coding 常見專業名詞的白話解釋：Git、部署、API 金鑰、RLS、Webhook、PWA……看不懂的詞，這裡都有生活比喻。">
   <!-- 分享到 LINE／Facebook 時的預覽（標題、說明、圖） -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Vibe Coding 實戰課">
+  <meta property="og:site_name" content="EMMARK Vibe Coding 實戰課">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="名詞小辭典｜Vibe Coding 實戰課">
   <meta property="og:description" content="Vibe Coding 常見專業名詞的白話解釋：Git、部署、API 金鑰、RLS、Webhook、PWA……看不懂的詞，這裡都有生活比喻。">
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/course.css?v=202612040536">
+  <link rel="stylesheet" href="assets/css/course.css?v=202612181413">
   <style>
     .gl-tools { display: grid; gap: 12px; margin-bottom: 22px; }
     .gl-search { font: inherit; width: 100%; padding: 12px 16px; border: 1.5px solid var(--line); border-radius: var(--radius-m); background: var(--card); color: var(--ink); }
@@ -54,19 +54,385 @@
       <input class="gl-search" type="search" placeholder="搜尋名詞或解釋，例如：金鑰、上線、LINE" aria-label="搜尋名詞" data-gl-q>
       <div class="chip-row" data-gl-cats></div>
     </div>
-    <div class="gl-grid" data-gl-list></div>
+    <div class="gl-grid" data-gl-list><!-- prerender:start（node scripts/prerender.js 產生，別手改） -->
+        <article class="card gl-card" id="vibe-coding">
+          <div class="gl-meta"><span class="term-cat">基本觀念</span></div>
+          <h2 class="h3">Vibe Coding</h2>
+          <p>用說話的方式請 AI 寫程式。你負責說清楚要什麼、檢查成果，不用自己一行一行打程式碼。</p>
+          <p class="term-like">💡 像跟裝潢師傅溝通：你說想要什麼風格，師傅動手做。</p>
+        </article>
+        <article class="card gl-card" id="prompt">
+          <div class="gl-meta"><span class="term-cat">基本觀念</span></div>
+          <h2 class="h3">提示詞（Prompt）</h2>
+          <p>你打給 AI 的那段話。寫得越具體（要做什麼、給誰用、長什麼樣），AI 做得越準。</p>
+          <p class="term-like">💡 點餐時跟店員說的話，「一杯咖啡」和「中杯冰美式少冰」結果差很多。</p>
+        </article>
+        <article class="card gl-card" id="frontend">
+          <div class="gl-meta"><span class="term-cat">基本觀念</span></div>
+          <h2 class="h3">前端</h2>
+          <p>使用者看得到、點得到的部分：畫面、按鈕、表單。</p>
+          <p class="term-like">💡 餐廳的用餐區。</p>
+        </article>
+        <article class="card gl-card" id="backend">
+          <div class="gl-meta"><span class="term-cat">基本觀念</span></div>
+          <h2 class="h3">後端</h2>
+          <p>使用者看不到的部分：處理資料、做判斷、跟資料庫溝通。</p>
+          <p class="term-like">💡 餐廳的廚房。</p>
+        </article>
+        <article class="card gl-card" id="html">
+          <div class="gl-meta"><span class="term-cat">基本觀念</span></div>
+          <h2 class="h3">HTML</h2>
+          <p>網頁的骨架，決定頁面上有哪些標題、段落、圖片和按鈕。</p>
+          <p class="term-like">💡 房子的格局和隔間。</p>
+        </article>
+        <article class="card gl-card" id="css">
+          <div class="gl-meta"><span class="term-cat">基本觀念</span></div>
+          <h2 class="h3">CSS</h2>
+          <p>網頁的外觀：顏色、字體、大小、排版。</p>
+          <p class="term-like">💡 房子的裝潢和油漆。</p>
+        </article>
+        <article class="card gl-card" id="javascript">
+          <div class="gl-meta"><span class="term-cat">基本觀念</span></div>
+          <h2 class="h3">JavaScript</h2>
+          <p>讓網頁「會動、會回應」的程式語言，例如按了按鈕跳出訊息。</p>
+          <p class="term-like">💡 房子的水電，開關按下去燈才會亮。</p>
+        </article>
+        <article class="card gl-card" id="terminal">
+          <div class="gl-meta"><span class="term-cat">基本觀念</span></div>
+          <h2 class="h3">終端機（Terminal）</h2>
+          <p>用打字、而不是點滑鼠來操作電腦的視窗。看起來嚇人，其實只是另一種下指令的方式。</p>
+          <p class="term-like">💡 電腦的文字遙控器。</p>
+        </article>
+        <article class="card gl-card" id="localhost">
+          <div class="gl-meta"><span class="term-cat">基本觀念</span></div>
+          <h2 class="h3">本機（localhost）</h2>
+          <p>指「你自己這台電腦」。localhost 開頭的網址只有你看得到，別人連不進來。</p>
+          <p class="term-like">💡 在家裡試穿，還沒穿出門。</p>
+        </article>
+        <article class="card gl-card" id="cache">
+          <div class="gl-meta"><span class="term-cat">基本觀念</span></div>
+          <h2 class="h3">快取（Cache）</h2>
+          <p>為了開得快，瀏覽器或伺服器先存一份舊資料。改了東西卻還看到舊畫面，常常是它。</p>
+          <p class="term-like">💡 冰箱裡的剩菜：拿得快，但不一定是最新的。</p>
+        </article>
+        <article class="card gl-card" id="api">
+          <div class="gl-meta"><span class="term-cat">基本觀念</span></div>
+          <h2 class="h3">API</h2>
+          <p>程式跟程式之間溝通的窗口。照規定的格式送出請求，就能拿到資料或叫對方做事。</p>
+          <p class="term-like">💡 餐廳的點餐窗口：不用進廚房，照菜單點就好。</p>
+        </article>
+        <article class="card gl-card" id="env">
+          <div class="gl-meta"><span class="term-cat">基本觀念</span></div>
+          <h2 class="h3">環境變數（.env）</h2>
+          <p>放在程式外面的設定值，通常用來放密碼和金鑰，這樣它們就不會寫死在程式碼裡。</p>
+          <p class="term-like">💡 保險箱密碼記在腦裡，不寫在保險箱門上。</p>
+        </article>
+        <article class="card gl-card" id="bug">
+          <div class="gl-meta"><span class="term-cat">基本觀念</span></div>
+          <h2 class="h3">Bug</h2>
+          <p>程式裡的錯誤，讓結果跟預期不一樣。「除錯（debug）」就是把它找出來修好。</p>
+        </article>
+        <article class="card gl-card" id="claude-code">
+          <div class="gl-meta"><span class="term-cat">AI 工具</span></div>
+          <h2 class="h3">Claude Code</h2>
+          <p>Anthropic 出的 AI 寫程式工具。它能直接讀寫你電腦上的檔案、執行指令，不只是在聊天。</p>
+        </article>
+        <article class="card gl-card" id="cursor">
+          <div class="gl-meta"><span class="term-cat">AI 工具</span></div>
+          <h2 class="h3">Cursor</h2>
+          <p>內建 AI 的程式編輯器。AI 在旁邊幫忙，主要還是你在編輯器裡看程式、改程式。</p>
+        </article>
+        <article class="card gl-card" id="agent">
+          <div class="gl-meta"><span class="term-cat">AI 工具</span></div>
+          <h2 class="h3">代理型 AI（Agent）</h2>
+          <p>會自己規劃步驟、動手執行的 AI。你交代任務，它自己開檔案、跑指令、檢查結果。</p>
+          <p class="term-like">💡 聊天型 AI 是顧問，代理型 AI 是會動手的助理。</p>
+        </article>
+        <article class="card gl-card" id="claude-md">
+          <div class="gl-meta"><span class="term-cat">AI 工具</span></div>
+          <h2 class="h3">CLAUDE.md</h2>
+          <p>寫給 Claude Code 的專案守則檔。每次開工它都會先讀，照裡面的規矩做事。</p>
+          <p class="term-like">💡 新人報到手冊。</p>
+        </article>
+        <article class="card gl-card" id="context">
+          <div class="gl-meta"><span class="term-cat">AI 工具</span></div>
+          <h2 class="h3">上下文（Context）</h2>
+          <p>AI 一次能記在腦中的對話和檔案量。對話太長，它會開始忘記前面講過的事。</p>
+          <p class="term-like">💡 桌面大小有限，文件堆太多，最底下的就被擠掉了。</p>
+        </article>
+        <article class="card gl-card" id="hallucination">
+          <div class="gl-meta"><span class="term-cat">AI 工具</span></div>
+          <h2 class="h3">幻覺（Hallucination）</h2>
+          <p>AI 一本正經講出不存在的東西，例如捏造的網址、套件或功能。所以成果一定要親手驗收。</p>
+        </article>
+        <article class="card gl-card" id="token">
+          <div class="gl-meta"><span class="term-cat">AI 工具</span></div>
+          <h2 class="h3">Token</h2>
+          <p>有兩種意思：AI 計算文字量的單位；或服務發給程式的通行證（Access Token），跟密碼一樣要保密。</p>
+        </article>
+        <article class="card gl-card" id="mcp">
+          <div class="gl-meta"><span class="term-cat">AI 工具</span></div>
+          <h2 class="h3">MCP</h2>
+          <p>讓 AI 連上外部工具（瀏覽器、資料庫、行事曆）的共通插座標準。</p>
+          <p class="term-like">💡 萬用轉接頭。</p>
+        </article>
+        <article class="card gl-card" id="skill">
+          <div class="gl-meta"><span class="term-cat">AI 工具</span></div>
+          <h2 class="h3">Skill（技能包）</h2>
+          <p>把某一種工作的步驟和範本寫成一份文件給 AI，它遇到那類工作才打開來照做。</p>
+          <p class="term-like">💡 某項工作的 SOP；CLAUDE.md 則是全公司的員工守則。</p>
+        </article>
+        <article class="card gl-card" id="subagent">
+          <div class="gl-meta"><span class="term-cat">AI 工具</span></div>
+          <h2 class="h3">子代理（Subagent）</h2>
+          <p>把大任務分給好幾個 AI 同時做，各自有自己的記憶空間，做完把結論交回來。</p>
+          <p class="term-like">💡 請三個實習生同時查三件不相干的資料。</p>
+        </article>
+        <article class="card gl-card" id="model">
+          <div class="gl-meta"><span class="term-cat">AI 工具</span></div>
+          <h2 class="h3">模型</h2>
+          <p>AI 的「腦」。同一家公司會出大中小三種：大的最會想但慢且貴，小的快又便宜。</p>
+          <p class="term-like">💡 同一款車有不同排氣量。</p>
+        </article>
+        <article class="card gl-card" id="git">
+          <div class="gl-meta"><span class="term-cat">Git 與 GitHub</span></div>
+          <h2 class="h3">Git</h2>
+          <p>幫檔案建立「存檔點」的工具。改壞了隨時可以回到之前的版本。</p>
+          <p class="term-like">💡 遊戲存檔。</p>
+        </article>
+        <article class="card gl-card" id="github">
+          <div class="gl-meta"><span class="term-cat">Git 與 GitHub</span></div>
+          <h2 class="h3">GitHub</h2>
+          <p>放 Git 存檔的雲端網站。可以備份、分享，也能多人一起改同一個專案。</p>
+          <p class="term-like">💡 有版本紀錄的雲端硬碟。</p>
+        </article>
+        <article class="card gl-card" id="repo">
+          <div class="gl-meta"><span class="term-cat">Git 與 GitHub</span></div>
+          <h2 class="h3">Repo（儲存庫）</h2>
+          <p>一個專案的資料夾，加上它所有的存檔紀錄。通常一個作品就是一個 repo。</p>
+        </article>
+        <article class="card gl-card" id="commit">
+          <div class="gl-meta"><span class="term-cat">Git 與 GitHub</span></div>
+          <h2 class="h3">Commit</h2>
+          <p>存一次檔，並寫一句話說明這次改了什麼。</p>
+          <p class="term-like">💡 拍一張快照，背面寫上日期和備註。</p>
+        </article>
+        <article class="card gl-card" id="push">
+          <div class="gl-meta"><span class="term-cat">Git 與 GitHub</span></div>
+          <h2 class="h3">Push</h2>
+          <p>把電腦上的存檔上傳到 GitHub。沒 push 之前，雲端上看不到你的新改動。</p>
+        </article>
+        <article class="card gl-card" id="pull">
+          <div class="gl-meta"><span class="term-cat">Git 與 GitHub</span></div>
+          <h2 class="h3">Pull</h2>
+          <p>把 GitHub 上最新的版本抓回你的電腦。換電腦或多人合作時，開工前先 pull。</p>
+        </article>
+        <article class="card gl-card" id="branch">
+          <div class="gl-meta"><span class="term-cat">Git 與 GitHub</span></div>
+          <h2 class="h3">分支（Branch）</h2>
+          <p>開一條平行的時間線試新東西，不會影響正式版本；試成功再合併回去。</p>
+          <p class="term-like">💡 另存一份副本來改。</p>
+        </article>
+        <article class="card gl-card" id="merge">
+          <div class="gl-meta"><span class="term-cat">Git 與 GitHub</span></div>
+          <h2 class="h3">合併（Merge）</h2>
+          <p>把分支上做好的改動，併回主線版本。</p>
+        </article>
+        <article class="card gl-card" id="conflict">
+          <div class="gl-meta"><span class="term-cat">Git 與 GitHub</span></div>
+          <h2 class="h3">衝突（Conflict）</h2>
+          <p>兩個人改到同一個地方，Git 不知道要留哪一版，只好停下來請人決定。</p>
+        </article>
+        <article class="card gl-card" id="clone">
+          <div class="gl-meta"><span class="term-cat">Git 與 GitHub</span></div>
+          <h2 class="h3">Clone</h2>
+          <p>把 GitHub 上的整個專案（連同紀錄）複製一份到自己的電腦。</p>
+        </article>
+        <article class="card gl-card" id="pr">
+          <div class="gl-meta"><span class="term-cat">Git 與 GitHub</span></div>
+          <h2 class="h3">Pull Request（PR）</h2>
+          <p>「我改好了，請幫我看過再合併」的申請單，別人可以在上面留言討論。</p>
+        </article>
+        <article class="card gl-card" id="gitignore">
+          <div class="gl-meta"><span class="term-cat">Git 與 GitHub</span></div>
+          <h2 class="h3">.gitignore</h2>
+          <p>列出「不要存進 Git」的檔案清單。密碼檔、金鑰檔一定要放在這裡面。</p>
+        </article>
+        <article class="card gl-card" id="deploy">
+          <div class="gl-meta"><span class="term-cat">上線部署</span></div>
+          <h2 class="h3">部署（Deploy）</h2>
+          <p>把做好的網站放到網路上，讓別人打開網址就能用。</p>
+          <p class="term-like">💡 把在家試做的菜，端到餐廳正式上菜。</p>
+        </article>
+        <article class="card gl-card" id="server">
+          <div class="gl-meta"><span class="term-cat">上線部署</span></div>
+          <h2 class="h3">伺服器</h2>
+          <p>24 小時開著、專門回應別人連線的電腦。網站的檔案和程式放在上面。</p>
+        </article>
+        <article class="card gl-card" id="static-site">
+          <div class="gl-meta"><span class="term-cat">上線部署</span></div>
+          <h2 class="h3">靜態網站</h2>
+          <p>只有網頁檔案、沒有自己後端程式的網站。便宜、好部署，這門課的網站就是。</p>
+        </article>
+        <article class="card gl-card" id="github-pages">
+          <div class="gl-meta"><span class="term-cat">上線部署</span></div>
+          <h2 class="h3">GitHub Pages</h2>
+          <p>GitHub 提供的免費網站空間，適合放靜態網站。push 之後網站就自動更新。</p>
+        </article>
+        <article class="card gl-card" id="vercel">
+          <div class="gl-meta"><span class="term-cat">上線部署</span></div>
+          <h2 class="h3">Vercel</h2>
+          <p>一個部署平台。連上 GitHub 後，每次 push 都會自動重新上線，也能跑簡單的後端。</p>
+        </article>
+        <article class="card gl-card" id="render">
+          <div class="gl-meta"><span class="term-cat">上線部署</span></div>
+          <h2 class="h3">Render</h2>
+          <p>可以跑完整後端的部署平台。免費方案閒置一陣子會睡著，第一次打開要等它醒來。</p>
+        </article>
+        <article class="card gl-card" id="domain">
+          <div class="gl-meta"><span class="term-cat">上線部署</span></div>
+          <h2 class="h3">網域（Domain）</h2>
+          <p>網站的門牌地址，例如 example.com。可以另外購買，接到你部署好的網站上。</p>
+        </article>
+        <article class="card gl-card" id="https">
+          <div class="gl-meta"><span class="term-cat">上線部署</span></div>
+          <h2 class="h3">HTTPS</h2>
+          <p>加密的網路連線，網址旁邊有鎖頭。傳送的內容在路上不會被別人偷看。</p>
+        </article>
+        <article class="card gl-card" id="api-key">
+          <div class="gl-meta"><span class="term-cat">資安</span></div>
+          <h2 class="h3">API 金鑰</h2>
+          <p>使用某個服務的鑰匙。被偷走的話，別人就能用你的額度，帳單算在你頭上。</p>
+          <p class="term-like">💡 信用卡卡號。</p>
+        </article>
+        <article class="card gl-card" id="pii">
+          <div class="gl-meta"><span class="term-cat">資安</span></div>
+          <h2 class="h3">個資</h2>
+          <p>能認出特定一個人的資料：姓名、電話、Email、身分證字號、地址等。</p>
+        </article>
+        <article class="card gl-card" id="least-privilege">
+          <div class="gl-meta"><span class="term-cat">資安</span></div>
+          <h2 class="h3">最小權限</h2>
+          <p>只給完成工作需要的最少權限。萬一出事，能造成的損害也最小。</p>
+          <p class="term-like">💡 工讀生拿店門鑰匙，不拿保險箱鑰匙。</p>
+        </article>
+        <article class="card gl-card" id="prompt-injection">
+          <div class="gl-meta"><span class="term-cat">資安</span></div>
+          <h2 class="h3">提示詞注入</h2>
+          <p>把指令藏在網頁或文件裡，騙讀到它的 AI 照著做，例如偷偷把資料送出去。</p>
+        </article>
+        <article class="card gl-card" id="xss">
+          <div class="gl-meta"><span class="term-cat">資安</span></div>
+          <h2 class="h3">XSS</h2>
+          <p>壞人把惡意程式碼塞進網頁內容（例如留言），其他人打開那一頁就中招。</p>
+        </article>
+        <article class="card gl-card" id="sql-injection">
+          <div class="gl-meta"><span class="term-cat">資安</span></div>
+          <h2 class="h3">SQL 注入</h2>
+          <p>在輸入框打入特殊字元，騙資料庫執行壞人想要的指令，例如刪資料或偷資料。</p>
+        </article>
+        <article class="card gl-card" id="csrf">
+          <div class="gl-meta"><span class="term-cat">資安</span></div>
+          <h2 class="h3">CSRF</h2>
+          <p>趁你登入某網站時，用別的網頁騙你的瀏覽器偷偷送出操作，例如改密碼。</p>
+        </article>
+        <article class="card gl-card" id="2fa">
+          <div class="gl-meta"><span class="term-cat">資安</span></div>
+          <h2 class="h3">兩步驟驗證（2FA）</h2>
+          <p>登入時除了密碼，還要手機上的確認碼。密碼被偷，別人也登不進去。</p>
+        </article>
+        <article class="card gl-card" id="database">
+          <div class="gl-meta"><span class="term-cat">資料庫與會員</span></div>
+          <h2 class="h3">資料庫</h2>
+          <p>有條理地存放資料的地方，可以快速查詢、修改和統計。</p>
+          <p class="term-like">💡 規矩更嚴格、可以多人同時用的超大 Excel。</p>
+        </article>
+        <article class="card gl-card" id="supabase">
+          <div class="gl-meta"><span class="term-cat">資料庫與會員</span></div>
+          <h2 class="h3">Supabase</h2>
+          <p>雲端資料庫服務，還附帶會員登入和檔案儲存，免費方案就很夠練習。</p>
+        </article>
+        <article class="card gl-card" id="sql">
+          <div class="gl-meta"><span class="term-cat">資料庫與會員</span></div>
+          <h2 class="h3">SQL</h2>
+          <p>跟資料庫說話的語言，例如「找出所有 3 月報名的人」。通常請 AI 幫你寫。</p>
+        </article>
+        <article class="card gl-card" id="rls">
+          <div class="gl-meta"><span class="term-cat">資料庫與會員</span></div>
+          <h2 class="h3">RLS（資料列安全）</h2>
+          <p>資料庫裡「每一筆資料誰能看、誰能改」的規則。沒設好，所有人都看得到全部資料。</p>
+          <p class="term-like">💡 每個房間各自的門鎖。</p>
+        </article>
+        <article class="card gl-card" id="service-role">
+          <div class="gl-meta"><span class="term-cat">資料庫與會員</span></div>
+          <h2 class="h3">service_role 金鑰</h2>
+          <p>Supabase 的萬能鑰匙，會無視所有 RLS 規則。只能放在後端，絕對不能放進網頁。</p>
+        </article>
+        <article class="card gl-card" id="publishable-key">
+          <div class="gl-meta"><span class="term-cat">資料庫與會員</span></div>
+          <h2 class="h3">Publishable key</h2>
+          <p>Supabase 可以公開放在網頁裡的鑰匙。它本身權限很低，安全靠的是 RLS 有沒有設好。</p>
+        </article>
+        <article class="card gl-card" id="oauth">
+          <div class="gl-meta"><span class="term-cat">資料庫與會員</span></div>
+          <h2 class="h3">OAuth</h2>
+          <p>「用 Google／LINE 帳號登入」背後的機制。網站拿不到你的密碼，只拿到一張有限的許可證。</p>
+        </article>
+        <article class="card gl-card" id="session">
+          <div class="gl-meta"><span class="term-cat">資料庫與會員</span></div>
+          <h2 class="h3">Session</h2>
+          <p>一段連續的使用期間。網站用它記住「你已經登入了」；在 Claude Code 裡則指一次對話。</p>
+          <p class="term-like">💡 遊樂園的手環：戴著就不用每一區重新買票。</p>
+        </article>
+        <article class="card gl-card" id="line-bot">
+          <div class="gl-meta"><span class="term-cat">LINE 與手機</span></div>
+          <h2 class="h3">LINE Bot</h2>
+          <p>在 LINE 上自動回覆、主動推送訊息的機器人帳號。</p>
+        </article>
+        <article class="card gl-card" id="webhook">
+          <div class="gl-meta"><span class="term-cat">LINE 與手機</span></div>
+          <h2 class="h3">Webhook</h2>
+          <p>「有事就通知我」的網址。例如 LINE 收到訊息時，會馬上呼叫這個網址通知你的程式。</p>
+          <p class="term-like">💡 留給快遞的電話號碼。</p>
+        </article>
+        <article class="card gl-card" id="pwa">
+          <div class="gl-meta"><span class="term-cat">LINE 與手機</span></div>
+          <h2 class="h3">PWA</h2>
+          <p>可以「加到主畫面」、打開像 App 一樣的網站。不用上架 App Store 就能裝。</p>
+        </article>
+        <article class="card gl-card" id="push-notify">
+          <div class="gl-meta"><span class="term-cat">LINE 與手機</span></div>
+          <h2 class="h3">推播</h2>
+          <p>沒打開 App 或網站時，手機也會跳出來的通知。</p>
+        </article>
+        <article class="card gl-card" id="service-worker">
+          <div class="gl-meta"><span class="term-cat">LINE 與手機</span></div>
+          <h2 class="h3">Service Worker</h2>
+          <p>在瀏覽器背景工作的小幫手，負責離線時也能開、以及接收推播。</p>
+        </article>
+        <article class="card gl-card" id="utc">
+          <div class="gl-meta"><span class="term-cat">LINE 與手機</span></div>
+          <h2 class="h3">UTC</h2>
+          <p>世界標準時間，台灣是 UTC+8。伺服器常用 UTC，時間差了 8 小時多半就是它。</p>
+        </article>
+        <article class="card gl-card" id="cron">
+          <div class="gl-meta"><span class="term-cat">LINE 與手機</span></div>
+          <h2 class="h3">排程（Cron）</h2>
+          <p>定時自動執行的工作，例如每天早上 8 點自動發提醒。</p>
+        </article>
+      <!-- prerender:end --></div>
     <p class="gl-empty muted" data-gl-empty hidden>找不到這個詞。可以換個說法試試，或在課堂上直接問講師。</p>
   </section>
 </main>
 
 <footer class="site-footer"><div class="wrap"><a href="learn.html">回課程首頁</a>．<a href="privacy.html">隱私權政策</a>．Vibe Coding 實戰課</div></footer>
 
-<script src="assets/js/lib.js?v=202612040536"></script>
-<script src="assets/js/config.js?v=202612040536"></script>
-<script src="assets/js/core.js?v=202612040536"></script>
-<script src="assets/js/members.js?v=202612040536"></script>
-<script src="assets/js/tour.js?v=202612040536"></script>
-<script src="assets/js/glossary-data.js?v=202612040536"></script>
+<script src="assets/js/lib.js?v=202612181413"></script>
+<script src="assets/js/config.js?v=202612181413"></script>
+<script src="assets/js/core.js?v=202612181413"></script>
+<script src="assets/js/members.js?v=202612181413"></script>
+<script src="assets/js/tour.js?v=202612181413"></script>
+<script src="assets/js/glossary-data.js?v=202612181413"></script>
 <script>
   (function () {
     const { $, esc, MODULES } = window.Course;

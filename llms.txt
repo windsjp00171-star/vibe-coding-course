@@ -1,4 +1,4 @@
-# Vibe Coding 實戰課
+# EMMARK Vibe Coding 實戰課
 
 > 給非軟體背景上班族的 AI 課程：兩種選擇——用 Claude Code 做出自己的網站與工具，或半日「AI 資安意識」全員內訓，教變臉詐騙怎麼防。
 
@@ -6,17 +6,35 @@
 
 - 語言與地區：繁體中文，台灣講師、台灣情境（LINE、台灣常見的詐騙手法）
 - 工具：以 Claude Code 為主，搭配 GitHub Pages、Vercel、Supabase、LINE
-- 免費可用：五個試讀單元（不用登入）、金鑰體檢站、踩坑圖鑑、名詞小辭典、三份圖解設定教學
+- 費用：課程免費。23 個單元不用登入、不用加入碼就能看；登入只用來把進度存到雲端。唯一要自己付的是 Claude 的付費方案（Claude Code 需要）
+- 也免費：金鑰體檢站、踩坑圖鑑、名詞小辭典、三份圖解設定教學
 - 教材網站原始碼以 MIT 授權公開在 GitHub：https://github.com/windsjp00171-star/vibe-coding-course
-- 實體課程（四個半天的工作坊）另行報名，詳見課程介紹頁
 
-## 免費試讀單元（不用登入）
+## 課程單元（全部免費、不用登入）
 
 - [單元 0：AI 到底在做什麼？](https://windsjp00171-star.github.io/vibe-coding-course/modules/00-ai-basics.html): 用白話講 AI 的基本常識：它其實在猜下一個字、為什麼會唬爛、Token 和上下文是什麼、模型怎麼選、聊天型和代理型 AI 的差別。
 - [單元 1：什麼是 Vibe Coding？](https://windsjp00171-star.github.io/vibe-coding-course/modules/01-vibe-coding.html): 不會寫程式也能做出網站？用開車、拍電影的比喻，認識 Vibe Coding、AI 能做什麼、你的新角色。
+- [單元 2：安裝你的 AI 工程師](https://windsjp00171-star.github.io/vibe-coding-course/modules/02-install.html): Claude Code 桌面版安裝教學（Windows / Mac），認識 Cursor 等 AI 寫程式工具的差別，第一次跟 Claude Code 對話。
+- [單元 3：怎麼跟 Claude Code 合作](https://windsjp00171-star.github.io/vibe-coding-course/modules/03-work-with-claude.html): 好指令的五個零件、一次一小步、規劃模式、CLAUDE.md 員工手冊、交接的藝術、卡住時的救援句。
 - [單元 4：Git 與 GitHub 白話講](https://windsjp00171-star.github.io/vibe-coding-course/modules/04-git-github.html): 用存檔點和雲端相簿的比喻，搞懂 repo、commit、push、pull、branch、merge、PR。附互動存檔點模擬器。
+- [單元 5：把作品放上網路](https://windsjp00171-star.github.io/vibe-coding-course/modules/05-deploy.html): 部署是什麼？靜態與動態網站、GitHub Pages / Vercel / Render 怎麼選、環境變數、講師真實的部署踩坑故事。
+- [單元 6：鑰匙與機密別外流](https://windsjp00171-star.github.io/vibe-coding-course/modules/06-secrets.html): API 金鑰是什麼、.env 與 .gitignore、不小心上傳密碼怎麼辦、哪些資料不能貼給 AI、個資戴口罩。
 - [單元 7：AI 會被騙：你是門神](https://windsjp00171-star.github.io/vibe-coding-course/modules/07-ai-attacks.html): 提示詞注入（AI 被洗腦）、權限給太大、真人審核門神，以及 Claude Code 權限詢問的意義。
+- [單元 8：上線前的 Vibe Check](https://windsjp00171-star.github.io/vibe-coding-course/modules/08-vibe-check.html): Vibe Coding 五大坑、AI 程式碼體檢器、OWASP AI 應用十大風險白話版、上線前檢查表與全域稽核。
+- [單元 9：做出你的工具與結業](https://windsjp00171-star.github.io/vibe-coding-course/modules/09-final.html): Vibe Coding 實戰課結業：課中把自己的題目做出來並上線，再加上總測驗 80 分，就能列印結業證明。
+- [單元 10：存資料：放在哪、誰看得到](https://windsjp00171-star.github.io/vibe-coding-course/modules/10-supabase.html): 判斷資料該放瀏覽器、Google 表單還是資料庫；把題目畫成一張表、排出權限矩陣，再用講師的範本做出有 Email 登入和門禁（RLS）的登記系統。
+- [單元 11：會員系統：註冊、登入、權限](https://windsjp00171-star.github.io/vibe-coding-course/modules/11-members.html): 登入和權限的差別、四種登入方式怎麼選、親手設計權限矩陣，以及講師的會員系統真實設計與踩坑。
+- [單元 12：LINE AI 小秘書（LINE 場）](https://windsjp00171-star.github.io/vibe-coding-course/modules/12-line-bot.html): 拆解講師開源的 LINE 小秘書，Fork 一份部署成你自己的，再用 Claude Code 改成你的用途：傳一句話它就記下來、時間到了用 LINE 提醒你。AI 負責看懂意思，程式負責排程，還有時區和靜靜失敗的坑。
+- [單元 13：LINE 登入：免記帳號密碼](https://windsjp00171-star.github.io/vibe-coding-course/modules/13-line-login.html): LINE 登入的流程白話講、講師踩過的十個「不會報錯的坑」精選，以及把坑寫成交接文件、交給 AI 照做的方法。
+- [單元 14：PWA：讓網站變成手機 App](https://windsjp00171-star.github.io/vibe-coding-course/modules/14-pwa.html): 不用上架 App Store，網站也能加到手機主畫面。PWA 的三個零件、iPhone 與 Android 安裝方式、快取更新的坑。
+- [單元 15：推播通知：主動提醒使用者](https://windsjp00171-star.github.io/vibe-coding-course/modules/15-push.html): 送推播很簡單，不吵到人才難。推播設計模擬器、講師推播工具包的 12 個坑精選、iPhone 的限制與正確的詢問時機。
+- [單元 16：Agent、MCP 與 Skill](https://windsjp00171-star.github.io/vibe-coding-course/modules/16-agents.html): 白話講 AI 代理（Agent）怎麼自己動手、MCP 是什麼插座、Skill 技能包怎麼用、子代理和自動化排程，以及各自的資安界線。
+- [單元 17：AI 時代的資料整理](https://windsjp00171-star.github.io/vibe-coding-course/modules/17-data.html): 把亂七八糟的 Excel、報名表、問卷交給 AI 整理：哪些能交、哪些不能，個資怎麼先遮罩，以及整理完怎麼驗收。
+- [單元 18：怎麼問出好答案](https://windsjp00171-star.github.io/vibe-coding-course/modules/18-prompting.html): 提示詞進階：給例子、指定對象、限制輸出格式、請它先問問題、標出不確定的地方，以及什麼時候不要給太多限制。
 - [單元 19：AI 詐騙：變臉、變聲與假影片](https://windsjp00171-star.github.io/vibe-coding-course/modules/19-deepfake.html): 深偽（deepfake）變臉變聲詐騙怎麼運作、為什麼「看到本人、聽到聲音」不再是證據，以及個人與公司可以立刻做的防線。
+- [單元 20：三個月後還救得回來嗎](https://windsjp00171-star.github.io/vibe-coding-course/modules/20-handover.html): Vibe Coding 做出來的東西，三個月後自己看不懂、電腦壞了、服務下架怎麼辦？交接包、三層備份、還原演練，一次講清楚。
+- [單元 21：這東西能不能用？AI 的界線與責任](https://windsjp00171-star.github.io/vibe-coding-course/modules/21-compliance.html): 公司資料能不能丟給 AI、AI 生成的東西算誰的、出事誰負責。用白話講清楚，並當場產出一頁可以公告的部門 AI 使用守則。
+- [單元 22：AI 要花多少錢](https://windsjp00171-star.github.io/vibe-coding-course/modules/22-cost.html): 訂閱制、用量制、免費額度差在哪？做一個小工具一個月要花多少？免費方案收掉時怎麼搬家？用白話算給你看。
 
 ## 頁面
 

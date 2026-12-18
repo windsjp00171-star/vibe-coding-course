@@ -352,23 +352,11 @@
   }
 
   // ---- 單元開放規則（會員閘門、課程地圖、講義共用）----
-  // viewer：null 表示訪客；limits 是學員所在各班級「開放到單元幾」，null 代表那班全部開放
-  // 回傳 'open' 可以看／'login' 要登入／'enroll' 要輸入加入碼／'class' 講師還沒開放
-  // 已加入班級的學員一律照講師的開課進度（試用單元也一樣）；試用單元只對還沒加入班級的人開放
-  // order：課程實際的上課順序（單元 id 陣列）。單元編號不等於順序——
-  // 10、20 是必修，排在 8 之後、9 之前；19 是選修，排在 18 之後。沒給 order 時才退回用編號比較。
-  function unitAccess(unit, viewer, order) {
-    if (viewer?.role === 'teacher') return 'open';
-    const limits = viewer?.enrolled ? viewer.limits || [] : [];
-    const paced = limits.length > 0 && !limits.includes(null);
-    if (paced) {
-      const pos = (id) => (order && order.includes(id) ? order.indexOf(id) : Number(id.slice(1)));
-      const until = Math.max(...limits.map((n) => pos(`m${n}`)));
-      return pos(unit.id) <= until ? 'open' : 'class';
-    }
-    if (unit.trial) return 'open';
-    if (!viewer) return 'login';
-    return viewer.enrolled ? 'open' : 'enroll';
+  // 2026-12-18 起課程全部免費開放：不用登入、不用加入碼，也不再照班級進度一個一個開。
+  // 登入只用來把進度存到雲端。保留這個函式和回傳值的格式，呼叫的地方不用改。
+  // 回傳 'open' 可以看（舊的 'login'／'enroll'／'class' 已不會出現）
+  function unitAccess() {
+    return 'open';
   }
 
   // ---- 紙本講義：重點句與名詞速查 ----
