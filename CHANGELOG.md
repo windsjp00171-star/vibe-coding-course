@@ -1,5 +1,10 @@
 # Changelog
 
+## [Unreleased] — 2026-12-18（三）
+
+### Added
+- 踩坑圖鑑頁和 `llms.txt` 加上方格子文章的連結（從圖鑑挑出最痛的 5 個坑），網站和外部文章互相連結
+
 ## [Unreleased] — 2026-12-18（二）
 
 ### Changed

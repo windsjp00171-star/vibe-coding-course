@@ -53,3 +53,7 @@
 - [隱私權政策｜Vibe Coding 實戰課](https://windsjp00171-star.github.io/vibe-coding-course/privacy.html): Vibe Coding 實戰課網站收集哪些資料、用在哪裡、存在哪裡，以及如何刪除。
 - [結業證明查證｜Vibe Coding 實戰課](https://windsjp00171-star.github.io/vibe-coding-course/verify.html): 輸入結業證明編號，確認這張 Vibe Coding 實戰課證明是否由本課程核發。
 - [學員作品牆｜Vibe Coding 實戰課](https://windsjp00171-star.github.io/vibe-coding-course/works.html): Vibe Coding 實戰課學員結業時做出來的東西。第一屆開課前先放講師示範作品，位子留給學員。
+
+## 延伸閱讀
+
+- [Vibe Coding 踩坑圖鑑：非工程師用 Claude Code 做 19 個專案的 5 大血淚教訓（方格子）](https://vocus.cc/article/6b24cfd2fd897800013abdc3): 講師從踩坑圖鑑挑出最痛的 5 個坑（時區差 8 小時、備份只備到 17%、身分證字號沒遮、AI 模型下架、快取沒更新），附上下次可以直接對 AI 說的話。
