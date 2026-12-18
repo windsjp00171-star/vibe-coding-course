@@ -14,14 +14,12 @@
     return parts.map((part) => {
       const rows = MODULES.filter((m) => m.part === part).map((m) => {
         const p = progress[m.id];
-        const state = window.Members?.enabled ? window.Members.access(m) : 'open';
-        const locked = state === 'class';
-        const link = locked ? '' : `<a class="btn btn-sm btn-ghost" href="${m.file}">${p?.done ? '複習' : '去上課'}</a>`;
-        return `<li class="me-row ${p?.done ? 'is-done' : ''} ${locked ? 'is-locked' : ''}">
+        const link = `<a class="btn btn-sm btn-ghost" href="${m.file}">${p?.done ? '複習' : '去上課'}</a>`;
+        return `<li class="me-row ${p?.done ? 'is-done' : ''}">
           <span class="me-num">${m.id.slice(1)}</span>
           <span aria-hidden="true">${m.emoji}</span>
           <span class="me-title">${esc(m.title)}</span>
-          <span class="me-score">${p?.done ? `✅ ${p.best} 分` : p?.best ? `${p.best} 分` : locked ? '🔒 尚未開放' : '—'}</span>
+          <span class="me-score">${p?.done ? `✅ ${p.best} 分` : p?.best ? `${p.best} 分` : '—'}</span>
           ${link}</li>`;
       }).join('');
       return `<p class="me-part">${esc(part)}</p><ul class="me-list">${rows}</ul>`;
@@ -35,7 +33,6 @@
     const total = MODULES.filter((m) => m.ready).length;
     const done = MODULES.filter((m) => getState().progress[m.id]?.done).length;
     const pct = total ? Math.round((done / total) * 100) : 0;
-    const limit = M?.openUntil?.();
 
     const status = !M?.enabled ? '<span class="pill">進度只存在這台電腦</span>'
       : !user ? '<span class="pill pill-warn">尚未登入</span>'
@@ -54,7 +51,6 @@
                 <input type="text" maxlength="40" data-me-name value="${esc(profile?.display_name || '')}" placeholder="例如：王小明"></label>
               <p style="margin-top:10px"><button type="button" class="btn btn-primary btn-sm" data-me-save>儲存名稱</button>
                 <span class="muted" data-me-msg aria-live="polite"></span></p>
-              ${limit ? `<p class="muted" style="margin-top:10px">你的班級目前開放到<b>單元 ${limit}</b>。</p>` : ''}
             ` : `
               <p>登入後，進度會存到雲端，換一台電腦也接得上；講師也才看得到你的學習狀況。</p>
               <p><button type="button" class="btn btn-primary" data-auth="in">用 Google 登入</button></p>

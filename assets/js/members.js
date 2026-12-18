@@ -12,12 +12,9 @@
   let client = null;
   let user = null;
   let profile = null;
-  let classLimits = []; // 學員所在各班級「開放到單元幾」
-  if (enabled) applyGateSoon();
-  // 套件載入失敗時解除畫面鎖定：目前的鎖只是畫面限制，寧可讓學員繼續上課
+  // 套件載入失敗時，先以訪客身分繼續（單元本來就不用登入）
   const ready = enabled
     ? loadSdk().then(init).catch((err) => {
-      document.body.classList.remove('is-locked');
       window.Course?.toast(`${err.message}，先以訪客身分瀏覽`);
       return null;
     })
@@ -48,83 +45,16 @@
     if ((next?.id || null) === (user?.id || null) && profile) return;
     user = next;
     profile = null;
-    classLimits = [];
     if (user) {
       const { data, error } = await client.from('profiles').select('display_name, role, enrolled').eq('id', user.id).maybeSingle();
       if (error) console.warn('[會員] 讀取會員資料失敗', error.message);
       profile = data || { display_name: '', role: 'student', enrolled: false };
-      classLimits = await loadClassLimits();
       await syncProgress();
       if (profile.role === 'teacher') await loadTeacherNotes();
     }
     renderAuth();
-    applyGate();
     document.dispatchEvent(new CustomEvent('course:auth', { detail: { user, profile } }));
     if (profile?.role === 'teacher') refreshUnread();
-  }
-
-  // ---------- 試用閘門：非試用單元要登入、開通，而且班級已開放 ----------
-  // 注意：這只是畫面上的限制，公開 repo 裡仍有完整內容；正式收費前要把付費內容移到資料庫。
-  // 班級沒設定開放進度（或還沒執行 add-class-open-until.sql）時一律視為全部開放，不會把學員鎖在門外。
-  async function loadClassLimits() {
-    if (profile.role === 'teacher' || !profile.enrolled) return [];
-    const { data, error } = await client.from('classes').select('open_until');
-    if (error) { console.warn('[會員] 讀取班級開放進度失敗，先全部開放', error.message); return []; }
-    return (data || []).map((c) => c.open_until ?? null);
-  }
-
-  function access(unit) {
-    if (!enabled || !unit) return 'open';
-    const viewer = user ? { role: profile?.role, enrolled: profile?.enrolled, limits: classLimits } : null;
-    // 依課程實際順序判斷開放進度（單元編號不等於順序，見 lib.js unitAccess）
-    const order = (window.Course?.MODULES || []).map((m) => m.id);
-    return window.CourseLib.unitAccess(unit, viewer, order);
-  }
-
-  function openUntil() {
-    return classLimits.length && !classLimits.includes(null) ? Math.max(...classLimits) : null;
-  }
-
-  function gateMessage(state) {
-    const home = `${document.body.dataset.base || './'}learn.html`;
-    if (state === 'class') {
-      return `<h2>🔒 講師還沒開放這個單元</h2>
-        <p>你的班級目前開放到<b>單元 ${openUntil()}</b>。上到這裡時，講師會再開放，先把前面的單元複習一下吧。</p>
-        <p><a class="btn" href="${home}">回課程地圖</a></p>`;
-    }
-    if (state === 'enroll') {
-      return `<h2>🔒 這個單元需要開通</h2>
-        <p>你已經登入了，還差一步：到<a href="${home}#join">課程首頁</a>輸入講師給你的 6 碼加入碼，就會自動開通。</p>
-        <p class="muted">還沒有加入碼？如果你已經報名，請聯繫講師；還沒報名的話，<a href="${home.replace('learn.html', 'enroll.html')}#signup">看課程介紹與報名</a>。</p>`;
-    }
-    return `<h2>🔒 這是正式課程單元</h2>
-      <p>你正在試用。單元 ${trialList()} 和踩坑圖鑑可以免費看；其他單元請用 Google 登入，並輸入講師給你的加入碼。</p>
-      <p><button type="button" class="btn btn-primary" data-auth="in">已經報名：用 Google 登入</button>
-        <a class="btn" href="${home.replace('learn.html', 'enroll.html')}#signup">還沒報名：看課程介紹與報名</a></p>
-      <p class="muted">加入碼是報名後講師給你的 6 碼，登入後在課程首頁輸入。</p>`;
-  }
-
-  function applyGate() {
-    const current = window.Course.MODULES.find((m) => m.id === document.body.dataset.module);
-    const state = current ? access(current) : 'open';
-    document.body.classList.toggle('is-locked', state !== 'open');
-    document.querySelector('[data-gate-card]')?.remove();
-    if (state === 'open') return;
-    const card = document.createElement('section');
-    card.className = 'slide';
-    card.dataset.gateCard = '';
-    card.innerHTML = `<div class="card" style="border:2px solid var(--brand)">${gateMessage(state)}</div>`;
-    document.querySelector('main .module-hero')?.after(card);
-  }
-
-  function trialList() {
-    return window.Course.MODULES.filter((m) => m.trial).map((m) => m.id.slice(1)).join('、');
-  }
-
-  // SDK 載入前先擋住，避免非試用單元內容先閃一下
-  function applyGateSoon() {
-    const current = window.Course?.MODULES.find((m) => m.id === document.body.dataset.module);
-    if (current && !current.trial) document.body.classList.add('is-locked');
   }
 
   // ---------- 登入／登出 ----------
@@ -269,9 +199,6 @@
     verifyCertificate,
     get user() { return user; },
     get profile() { return profile; },
-    access,
-    openUntil,
-    gateMessage,
     get client() { return client; },
     refreshUnread,
     get unread() { return unread; },

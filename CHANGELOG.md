@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased] — 2026-12-18（五）
+
+### Removed
+- 清掉「單元開放」留下的程式：會員閘門（`applyGate`、`gateMessage`、SDK 載入前先鎖住單元）、`unitAccess` 規則與 `Members.access`、講師後台「🔓 學員可以看到」選單與灰色欄位、課程地圖與「我的學習」的「🔒 尚未開放」、講義的閘門判斷，以及相關樣式
+- `tests/unit-access.test.js`：規則已經不存在
+- 資料庫 `classes.open_until` 欄位沒動（不改結構），只是不再讀取
+
+### Changed
+- 開通通知訊息改成「全部單元不用開通也能看；開通之後進度會存到雲端，講師也看得到你卡在哪裡」
+- `docs/SETUP-MEMBERS.md` 第 8 節標成已停用
+
 ## [Unreleased] — 2026-12-18（四）
 
 ### Changed
@@ -25,9 +36,6 @@
 
 ### Removed
 - `tests/unit-order.test.js`：測的是「照班級進度開放」，這個規則已取消
-
-### 待清理
-- 講師後台還有「開放到單元幾」的設定和灰色欄位說明，現在不會生效；登入頁、留言板的加入碼說明、`members.js` 的 `gateMessage` 也用不到了
 
 ## [Unreleased] — 2026-12-18
 

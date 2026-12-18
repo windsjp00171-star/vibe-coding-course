@@ -512,8 +512,6 @@ input[type="range"] { min-height: 32px; }
 }
 
 /* ---------- 試用閘門：只留單元開頭與開通卡片 ---------- */
-body.is-locked main > section:not(.module-hero):not([data-gate-card]) { display: none; }
-body.is-locked [data-module-nav] { display: none; }
 
 /* ---------- 分類遊戲 ---------- */
 .classify-card {

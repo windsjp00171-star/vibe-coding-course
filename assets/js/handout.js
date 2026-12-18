@@ -143,22 +143,14 @@
   }
 
 
-  // 會員閘門：和網頁版同一套規則（登入、開通、班級開放進度）
   function isTeacherNow() { return isTeacher() || window.Members?.profile?.role === 'teacher'; }
-  const accessOf = (unit) => (isTeacherNow() ? 'open' : (window.Members?.access(unit) || 'open'));
 
   async function load() {
     const isBook = Boolean(mod.of);
     $('[data-ho-back]').href = isBook ? 'learn.html' : mod.file;
     document.title = `${isBook ? `Vibe Coding 實戰課 ${mod.title}` : `單元 ${mod.id.slice(1)} 講義`}${withAnswers ? '（講師版）' : ''}｜Vibe Coding 實戰課`;
     const all = isBook ? mod.of() : [mod];
-    const list = isBook ? all.filter((m) => accessOf(m) === 'open') : all;
-    const blocked = isBook ? (list.length ? null : accessOf(all.find((m) => !m.trial))) : (accessOf(mod) !== 'open' ? accessOf(mod) : null);
-    if (blocked) {
-      paper.innerHTML = `<section class="ho-gate">${window.Members.gateMessage(blocked)}</section>`;
-      status.textContent = '';
-      return;
-    }
+    const list = all; // 全部單元免費開放，講義也不再擋
     status.textContent = isBook ? `整理 ${list.length} 個單元中…` : '整理講義中…';
     try {
       const data = await Promise.all(list.map(fetchUnit));
