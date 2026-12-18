@@ -7,7 +7,7 @@
   <meta name="description" content="講師用 Vibe Coding 做了 19 個專案，真實踩過的 27 個坑：時區、LINE 與 iPhone、靜默失敗、AI 服務、個資、使用者體驗、上線快取。">
   <!-- 分享到 LINE／Facebook 時的預覽（標題、說明、圖） -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Vibe Coding 實戰課">
+  <meta property="og:site_name" content="EMMARK Vibe Coding 實戰課">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="踩坑圖鑑｜Vibe Coding 實戰課">
   <meta property="og:description" content="講師用 Vibe Coding 做了 19 個專案，真實踩過的 27 個坑：時區、LINE 與 iPhone、靜默失敗、AI 服務、個資、使用者體驗、上線快取。">
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/course.css?v=202612040536">
+  <link rel="stylesheet" href="assets/css/course.css?v=202612181413">
   <style>
     .pit-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
     .pit-grid .flip { min-height: 300px; }
@@ -53,20 +53,237 @@
     <input id="pit-q" class="gl-search" type="search" placeholder="用你看到的狀況搜尋，例如：時間、LINE、沒反應、備份" data-pit-q data-tour="pit-search" style="font:inherit;width:100%;padding:12px 16px;margin-bottom:12px;border:1.5px solid var(--line);border-radius:var(--radius-m);background:var(--card);color:var(--ink)">
     <div class="chip-row" data-cats style="margin-bottom:16px"></div>
     <p class="muted" data-cat-desc></p>
-    <div class="pit-grid" data-pits></div>
+    <div class="pit-grid" data-pits><!-- prerender:start（node scripts/prerender.js 產生，別手改） -->
+        <article class="card" id="tz-8h">
+          <span class="pill pill-brand">⏰ 時區</span>
+          <h3>活動時間全部差 8 小時</h3>
+          <p>後台設定晚上 7 點的聚會，前台顯示成早上 11 點。</p>
+          <p><b>原因：</b>資料庫存的是國際標準時間（UTC），顯示時沒有換成台灣時間（UTC+8）。</p>
+          <p><b>學到：</b>只要跟時間有關，一開始就告訴 AI：所有時間都用台灣時區顯示。</p>
+          <p>下次這樣跟 AI 說：「這個專案所有時間都用 Asia/Taipei 時區顯示和計算，請檢查全部有時間的地方。」</p>
+        </article>
+        <article class="card" id="tz-8am">
+          <span class="pill pill-brand">⏰ 時區</span>
+          <h3>過了午夜，要等到早上 8 點才換日</h3>
+          <p>每天的讀經進度，半夜 12 點過了還是昨天的，早上 8 點才更新。</p>
+          <p><b>原因：</b>程式用國際標準時間判斷「今天」，而國際標準時間的午夜是台灣早上 8 點。</p>
+          <p><b>學到：</b>「今天」「這週」這種判斷，也要指定台灣時區。</p>
+          <p>下次這樣跟 AI 說：「判斷「今天是哪一天」的地方，請一律用台灣時區，並寫一個跨午夜的測試。」</p>
+        </article>
+        <article class="card" id="tz-midnight-push">
+          <span class="pill pill-brand">⏰ 時區</span>
+          <h3>提醒在半夜 00:07 送到所有人手機</h3>
+          <p>大家半夜被推播吵醒，內容是「你的回報還沒交」。</p>
+          <p><b>原因：</b>提醒以「天」計算，一過午夜就到期；排程每 15 分鐘跑一次，就在 00:07 發出去了。</p>
+          <p><b>學到：</b>會打擾人的通知，一定要設定「只在白天某個時段發」。</p>
+          <p>下次這樣跟 AI 說：「推播提醒只能在台灣時間早上 9 點到晚上 8 點之間發送，其他時間延到隔天。」</p>
+        </article>
+        <article class="card" id="line-upload">
+          <span class="pill pill-brand">💬 LINE 與 iPhone</span>
+          <h3>iPhone 的 LINE 裡，上傳照片按鈕沒反應</h3>
+          <p>從 LINE 打開網頁，按「上傳照片」什麼都沒發生；用 Safari 開就正常。</p>
+          <p><b>原因：</b>iPhone 的 LINE 內建瀏覽器不接受某些寫法（例如用程式去「按」隱藏的上傳按鈕、強制開相機）。</p>
+          <p><b>學到：</b>給大家用的功能，一定要在「iPhone 的 LINE 裡」實際測一次。</p>
+          <p>下次這樣跟 AI 說：「這個上傳功能要能在 iPhone 的 LINE 內建瀏覽器使用，請用最相容的寫法並說明你怎麼確認。」</p>
+        </article>
+        <article class="card" id="line-loop">
+          <span class="pill pill-brand">💬 LINE 與 iPhone</span>
+          <h3>LINE 登入無限迴圈</h3>
+          <p>按「LINE 登入」→ 同意 → 又回到登入頁 → 再按 → 又回來……</p>
+          <p><b>原因：</b>登入完成後要回去的頁面本身又要求登入，而且網址帶的「回程票」在中途弄丟了。</p>
+          <p><b>學到：</b>登入流程要測「從各種頁面進來」的情況，不是只測首頁。</p>
+          <p>下次這樣跟 AI 說：「請檢查 LINE 登入流程，確認從任何頁面登入後都會回到原本那一頁，不會重複要求登入。」</p>
+        </article>
+        <article class="card" id="pwa-password">
+          <span class="pill pill-brand">💬 LINE 與 iPhone</span>
+          <h3>裝成 App 之後，反而要輸入 LINE 密碼</h3>
+          <p>把網站加到手機桌面後打開，跳出 LINE 的 Email 和密碼畫面，大家根本不記得，就卡住了。</p>
+          <p><b>原因：</b>iPhone 的桌面 App 有自己獨立的登入狀態，不跟 Safari 共用，LINE 把它當成陌生的裝置。</p>
+          <p><b>學到：</b>同一個功能在「瀏覽器」和「裝成 App」是兩個世界，兩邊都要測。</p>
+          <p>下次這樣跟 AI 說：「請處理「裝成 PWA 後打開要重新登入」的問題，已登入的使用者安裝後打開要能直接進去。」</p>
+        </article>
+        <article class="card" id="ios-download">
+          <span class="pill pill-brand">💬 LINE 與 iPhone</span>
+          <h3>iPhone 按「下載截圖」完全沒反應</h3>
+          <p>電腦上按一下就下載經文圖卡，iPhone 上按了什麼都沒發生，也沒有錯誤。</p>
+          <p><b>原因：</b>iPhone 的瀏覽器不支援網頁常用的「下載連結」寫法。</p>
+          <p><b>學到：</b>iPhone 要改用系統的分享面板，讓使用者自己選「儲存影像」。</p>
+          <p>下次這樣跟 AI 說：「這個下載功能在 iPhone 上要改用系統分享面板，電腦維持直接下載。」</p>
+        </article>
+        <article class="card" id="zero-attendance">
+          <span class="pill pill-brand">🤫 靜默失敗</span>
+          <h3>出席人數留白，被默默存成 0</h3>
+          <p>小組長忘了填人數就送出，報表上變成「本週 0 人出席」，看起來完全正常。</p>
+          <p><b>原因：</b>空白欄位被程式自動轉成 0，而 0 也是一個「合法」的數字，所以不會報錯。</p>
+          <p><b>學到：</b>「沒填」和「填 0」是兩件事，重要欄位要擋下空白，填 0 要再確認一次。</p>
+          <p>下次這樣跟 AI 說：「出席人數不可以空白；如果填 0，請跳出確認視窗再問一次。」</p>
+        </article>
+        <article class="card" id="backup-17">
+          <span class="pill pill-brand">🤫 靜默失敗</span>
+          <h3>「一鍵備份」其實只備到 17%</h3>
+          <p>按下備份、下載檔案、一切看起來都正常。直到認真檢查，才發現大部分資料表根本沒備到。</p>
+          <p><b>原因：</b>備份程式只列了一開始的幾張資料表，後來新增的功能表格都沒加進去。</p>
+          <p><b>學到：</b>備份要定期「還原看看」，沒有還原過的備份等於沒有備份。</p>
+          <p>下次這樣跟 AI 說：「請檢查備份功能是否涵蓋所有資料表，列出哪些有備、哪些沒有，並加一個測試防止以後漏掉。」</p>
+        </article>
+        <article class="card" id="waitlist">
+          <span class="pill pill-brand">🤫 靜默失敗</span>
+          <h3>候補名單遞補了，但沒人被通知</h3>
+          <p>有人取消報名，候補的人自動遞補成正取，但本人完全不知道自己已經是正取。</p>
+          <p><b>原因：</b>「遞補」和「通知」寫在不同地方，改上限時只做了遞補，忘了發通知。</p>
+          <p><b>學到：</b>一個動作會影響別人時，要問 AI：「這件事發生時，誰需要知道？」</p>
+          <p>下次這樣跟 AI 說：「請列出候補遞補的所有情境，確認每一種情境都會通知到被遞補的人。」</p>
+        </article>
+        <article class="card" id="excel-wipe">
+          <span class="pill pill-brand">🤫 靜默失敗</span>
+          <h3>上傳 Excel，後台設定被默默清掉</h3>
+          <p>上傳新一季的讀經計畫表之後，之前在後台手動設定的小標題全部不見了。</p>
+          <p><b>原因：</b>匯入程式是「整個蓋掉」而不是「合併」，新檔案沒有的欄位就被清空。</p>
+          <p><b>學到：</b>任何「匯入」「覆蓋」的功能，都要先問 AI：原本的資料會怎樣？</p>
+          <p>下次這樣跟 AI 說：「匯入新檔案時不能清掉後台手動設定的資料，請改成合併，並在匯入前顯示會改到哪些東西。」</p>
+        </article>
+        <article class="card" id="push-silent">
+          <span class="pill pill-brand">🤫 靜默失敗</span>
+          <h3>站內通知都在，手機一則都沒響</h3>
+          <p>後台顯示通知全部送出，使用者打開網站也看得到，但手機從來沒有跳出推播。</p>
+          <p><b>原因：</b>推播發送的方式卡住了，但站內通知照常寫入，所以表面上一切正常。</p>
+          <p><b>學到：</b>「系統說送出了」不等於「使用者收到了」，要用真的手機測。</p>
+          <p>下次這樣跟 AI 說：「請幫我確認推播真的送到手機：記錄每一則的發送結果，失敗時要留下原因。」</p>
+        </article>
+        <article class="card" id="ai-retired">
+          <span class="pill pill-brand">🤖 AI 服務</span>
+          <h3>AI 模型下架，AI 功能全部掛掉</h3>
+          <p>某天早上，所有 AI 產生的經文背景說明都變成空白或錯誤。</p>
+          <p><b>原因：</b>使用的免費 AI 模型被服務商下架了。換上的備援模型，後來也停用了。</p>
+          <p><b>學到：</b>AI 模型會汰換。要有備援，還要有「自我檢測」，壞了自己先知道。</p>
+          <p>下次這樣跟 AI 說：「請替 AI 功能加上備援模型和自我檢測：主要模型失敗時自動換手，並在後台顯示目前狀態。」</p>
+        </article>
+        <article class="card" id="ai-think">
+          <span class="pill pill-brand">🤖 AI 服務</span>
+          <h3>AI 回來的只有半句話</h3>
+          <p>換成更聰明的 AI 模型之後，產生的說明反而變成空白，或只有半句。</p>
+          <p><b>原因：</b>「會思考」的模型把大部分字數額度花在內部思考上，真正回答時已經沒有額度了。</p>
+          <p><b>學到：</b>換模型不是換個名字就好，額度設定也要跟著調整，並實際看產出。</p>
+          <p>下次這樣跟 AI 說：「換模型後請檢查回應長度上限夠不夠，並實際產生三筆讓我看。」</p>
+        </article>
+        <article class="card" id="ai-429">
+          <span class="pill pill-brand">🤖 AI 服務</span>
+          <h3>AI 塞車，整個網站跟著當掉</h3>
+          <p>網站三不五時顯示 500 錯誤，重新整理又好了。</p>
+          <p><b>原因：</b>AI 服務回覆「太多請求，請稍後」，程式一直重試，把網站主機也拖到逾時。</p>
+          <p><b>學到：</b>AI 是外部服務，它慢或壞的時候，你的網站要能「先不用它」照常運作。</p>
+          <p>下次這樣跟 AI 說：「AI 服務失敗時不要一直重試，請改成先顯示預設內容，稍後再補產生。」</p>
+        </article>
+        <article class="card" id="ai-theology">
+          <span class="pill pill-brand">🤖 AI 服務</span>
+          <h3>AI 寫出「智慧女神」</h3>
+          <p>AI 產生的讀經背景說明裡，出現了不符合信仰立場的說法。</p>
+          <p><b>原因：</b>AI 從大量網路資料學習，不會自動知道你的立場和專業規範。</p>
+          <p><b>學到：</b>AI 產出的專業內容要有人審，並在提示詞裡寫清楚立場和禁忌。</p>
+          <p>下次這樣跟 AI 說：「請在產生內容的提示詞中加入我們的立場與禁用說法，並列出三個例子讓我審核。」</p>
+        </article>
+        <article class="card" id="id-mask">
+          <span class="pill pill-brand">🔐 資料與個資</span>
+          <h3>報名名單上，身分證字號一覽無遺</h3>
+          <p>工作人員打開後台名單，所有人的身分證字號都完整顯示在畫面上。</p>
+          <p><b>原因：</b>AI 照需求把欄位做出來了，但「誰該看到完整號碼」這件事沒人交代。</p>
+          <p><b>學到：</b>敏感欄位預設要遮蔽（A12****789），有權限的人需要時點一下才看完整。</p>
+          <p>下次這樣跟 AI 說：「身分證字號在所有畫面預設遮蔽，只有特定權限的人點擊後才顯示完整。」</p>
+        </article>
+        <article class="card" id="zombie-seed">
+          <span class="pill pill-brand">🔐 資料與個資</span>
+          <h3>刪掉的項目自己「復活」</h3>
+          <p>會計把不用的科目刪掉了，隔天它又出現在清單上。</p>
+          <p><b>原因：</b>系統每次更新時會重新放入「預設資料」，沒有檢查這些項目是不是被人刻意刪掉的。</p>
+          <p><b>學到：</b>預設資料只能在「第一次」放，之後要尊重使用者的刪除。</p>
+          <p>下次這樣跟 AI 說：「預設資料只在第一次建立時放入，使用者刪除的項目之後不能被重新加回來。」</p>
+        </article>
+        <article class="card" id="delete-log">
+          <span class="pill pill-brand">🔐 資料與個資</span>
+          <h3>資料被刪了，查不到是誰刪的</h3>
+          <p>一筆報名資料不見了，卻查不到任何紀錄。</p>
+          <p><b>原因：</b>刪除功能直接把資料抹掉，沒有留下「誰、什麼時候、刪了什麼」。</p>
+          <p><b>學到：</b>重要資料用「軟刪除」（標記刪除但保留），並記錄每一次刪除。</p>
+          <p>下次這樣跟 AI 說：「刪除重要資料時改成軟刪除，並記錄操作者、時間與原本內容。」</p>
+        </article>
+        <article class="card" id="leaky-error">
+          <span class="pill pill-brand">🔐 資料與個資</span>
+          <h3>錯誤頁面露出了系統內部</h3>
+          <p>網站出錯時，畫面上出現一長串程式路徑和設定資訊。</p>
+          <p><b>原因：</b>開發用的「詳細錯誤訊息」沒有在上線時關掉。</p>
+          <p><b>學到：</b>給使用者看的錯誤要友善又簡短，詳細原因只記在後台紀錄裡。</p>
+          <p>下次這樣跟 AI 說：「上線環境的錯誤頁只顯示友善訊息，詳細錯誤只寫進伺服器紀錄。」</p>
+        </article>
+        <article class="card" id="required-star">
+          <span class="pill pill-brand">👵 給人用的細節</span>
+          <h3>紅色星號，長輩看不懂</h3>
+          <p>表單送不出去，長輩卻看不出自己哪裡漏填。</p>
+          <p><b>原因：</b>必填欄位只用一個紅色小星號標示，很多人不知道那是什麼意思。</p>
+          <p><b>學到：</b>給一般人用的介面，直接寫「必填」兩個字，比任何符號都清楚。</p>
+          <p>下次這樣跟 AI 說：「所有必填欄位改成直接顯示「必填」兩個字，字要夠大。」</p>
+        </article>
+        <article class="card" id="2fa-too-hard">
+          <span class="pill pill-brand">👵 給人用的細節</span>
+          <h3>雙重驗證太安全，同工反而用不了</h3>
+          <p>系統加上手機驗證碼（雙重驗證）後，對不熟科技的同工來說太複雜，最後把同工端的這一關拿掉了。</p>
+          <p><b>原因：</b>安全措施對非技術使用者太複雜，用不起來的安全等於沒有安全。</p>
+          <p><b>學到：</b>資安和好用要取得平衡：高權限的人加強驗證，一般同工用簡單安全的方式。</p>
+          <p>下次這樣跟 AI 說：「請依角色分級驗證：管理者使用雙重驗證，一般同工維持 LINE 登入即可。」</p>
+        </article>
+        <article class="card" id="bottom-button">
+          <span class="pill pill-brand">👵 給人用的細節</span>
+          <h3>功能做好了，但沒人用</h3>
+          <p>推播開關做好了，卻幾乎沒有人開。</p>
+          <p><b>原因：</b>開關放在頁面最底下，根本沒有人滑到那裡。「沒人用」和「壞了」在數據上看起來一樣。</p>
+          <p><b>學到：</b>重要的功能要放在一眼看得到的地方，並直接問使用者有沒有看到。</p>
+          <p>下次這樣跟 AI 說：「把推播開關移到頁面最上方，並加上一句說明為什麼要開。」</p>
+        </article>
+        <article class="card" id="sw-cache">
+          <span class="pill pill-brand">🚀 上線與快取</span>
+          <h3>改了網站，使用者看到的還是舊的</h3>
+          <p>修好的 bug，有些人說還在；請他重新整理也沒用。</p>
+          <p><b>原因：</b>裝成 App 的網站會把檔案存在手機裡，新版本上線時忘了通知它更新。</p>
+          <p><b>學到：</b>快取要有版本號或自動更新機制。這個課程網站也用了同樣的方法。</p>
+          <p>下次這樣跟 AI 說：「請檢查快取策略，確保新版本上線後，使用者下次打開就會拿到新檔案。」</p>
+        </article>
+        <article class="card" id="column-rename">
+          <span class="pill pill-brand">🚀 上線與快取</span>
+          <h3>改了一個欄位名稱，好幾頁一起壞</h3>
+          <p>課程頁、教材頁、銷售頁陸續出現 500 錯誤。</p>
+          <p><b>原因：</b>資料庫欄位從 name 改成 title，但有幾個地方還在用舊名字。</p>
+          <p><b>學到：</b>改名字這種「牽一髮動全身」的事，要請 AI 先全專案搜尋再改。</p>
+          <p>下次這樣跟 AI 說：「我要把欄位 name 改成 title，請先列出專案裡所有用到的地方，全部改完再跑一次測試。」</p>
+        </article>
+        <article class="card" id="free-sleep">
+          <span class="pill pill-brand">🚀 上線與快取</span>
+          <h3>第一次打開要等快一分鐘</h3>
+          <p>有人回報「網站壞了」，其實多等一下就開了。</p>
+          <p><b>原因：</b>免費方案的主機沒人用時會休眠，要等有人打開才開始醒來，第一次要等幾十秒。</p>
+          <p><b>學到：</b>給別人正式使用的服務，不要放在會休眠的免費方案；至少在頁面上先說「第一次開啟要等一下」。</p>
+          <p>下次這樣跟 AI 說：「這個網站放在會休眠的免費方案。請在載入時顯示「第一次開啟約需一分鐘」，並列出不會休眠的方案和費用給我比較。」</p>
+        </article>
+        <article class="card" id="demo-dead">
+          <span class="pill pill-brand">🚀 上線與快取</span>
+          <h3>作品集上的「試玩」，點下去是 404</h3>
+          <p>作品集上掛著好幾個「立即體驗」按鈕，實際點下去，有的打不開、有的顯示 404。</p>
+          <p><b>原因：</b>免費方案的額度用完、服務到期或平台改了規則，網站就悄悄下線了，沒有人會通知你。</p>
+          <p><b>學到：</b>上線不是一勞永逸。定期檢查每個連結；已經下線的，改成「看原始碼」或標註「已下線」，不要留著壞掉的按鈕。</p>
+          <p>下次這樣跟 AI 說：「請幫我寫一支小程式，逐一打開這份清單裡的網址，列出打不開的、要等很久才開的，還有回傳錯誤碼的。」</p>
+        </article>
+      <!-- prerender:end --></div>
   </section>
 </main>
 
 <footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．踩坑圖鑑</div></footer>
 
-<script src="assets/js/lib.js?v=202612040536"></script>
-<script src="assets/js/pitfalls-data.js?v=202612040536"></script>
-<script src="assets/js/config.js?v=202612040536"></script>
-<script src="assets/js/core.js?v=202612040536"></script>
-<script src="assets/js/members.js?v=202612040536"></script>
-<script src="assets/js/tour.js?v=202612040536"></script>
-<script src="assets/js/glossary-data.js?v=202612040536"></script>
-<script src="assets/js/glossary.js?v=202612040536"></script>
+<script src="assets/js/lib.js?v=202612181413"></script>
+<script src="assets/js/pitfalls-data.js?v=202612181413"></script>
+<script src="assets/js/config.js?v=202612181413"></script>
+<script src="assets/js/core.js?v=202612181413"></script>
+<script src="assets/js/members.js?v=202612181413"></script>
+<script src="assets/js/tour.js?v=202612181413"></script>
+<script src="assets/js/glossary-data.js?v=202612181413"></script>
+<script src="assets/js/glossary.js?v=202612181413"></script>
 <script>
   (function () {
     const { $, $$, esc, initFlips, mountQuiz } = window.Course;

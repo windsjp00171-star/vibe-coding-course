@@ -7,7 +7,7 @@
   <meta name="description" content="給非軟體背景上班族的 Vibe Coding 課程：安裝 Claude Code、Git 與 GitHub、部署上線、AI 資安，翻轉教室互動教材。">
   <!-- 分享到 LINE／Facebook 時的預覽（標題、說明、圖） -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Vibe Coding 實戰課">
+  <meta property="og:site_name" content="EMMARK Vibe Coding 實戰課">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="課程教材｜Vibe Coding 實戰課">
   <meta property="og:description" content="給非軟體背景上班族的 Vibe Coding 課程：安裝 Claude Code、Git 與 GitHub、部署上線、AI 資安，翻轉教室互動教材。">
@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/course.css?v=202612040536">
-  <link rel="stylesheet" href="assets/css/home.css?v=202612040536">
+  <link rel="stylesheet" href="assets/css/course.css?v=202612181413">
+  <link rel="stylesheet" href="assets/css/home.css?v=202612181413">
 </head>
 <body data-base="./">
 <header data-course-header></header>
@@ -115,28 +115,28 @@
 
 <footer class="site-footer"><div class="wrap"><a href="index.html">首頁</a>．<a href="enroll.html">課程介紹與報名</a>．<a href="works.html">學員作品牆</a>．<a href="verify.html">結業證明查證</a>．<a href="security.html">半日資安課</a>．<a href="me.html">我的學習</a>．<a href="quizshow.html">課堂搶答</a>．<a href="glossary.html">名詞小辭典</a>．<a href="teacher.html" data-teacher-only hidden>講師後台</a><a href="privacy.html">隱私權政策</a>．Vibe Coding 實戰課．進度會存在這台電腦的瀏覽器；登入後會同步到雲端，換電腦也能接著學。</div></footer>
 
-<script src="assets/js/lib.js?v=202612040536"></script>
-<script src="assets/js/config.js?v=202612040536"></script>
-<script src="assets/js/core.js?v=202612040536"></script>
-<script src="assets/js/members.js?v=202612040536"></script>
-<script src="assets/js/tour.js?v=202612040536"></script>
-<script src="assets/js/glossary-data.js?v=202612040536"></script>
-<script src="assets/js/glossary.js?v=202612040536"></script>
-<script src="assets/js/home.js?v=202612040536"></script>
-<script src="assets/js/contact.js?v=202612040536"></script>
+<script src="assets/js/lib.js?v=202612181413"></script>
+<script src="assets/js/config.js?v=202612181413"></script>
+<script src="assets/js/core.js?v=202612181413"></script>
+<script src="assets/js/members.js?v=202612181413"></script>
+<script src="assets/js/tour.js?v=202612181413"></script>
+<script src="assets/js/glossary-data.js?v=202612181413"></script>
+<script src="assets/js/glossary.js?v=202612181413"></script>
+<script src="assets/js/home.js?v=202612181413"></script>
+<script src="assets/js/contact.js?v=202612181413"></script>
 <script>
   (function () {
     const { MODULES, getState, esc, $, completedCount } = window.Course;
     const { progress } = getState();
     const parts = [...new Set(MODULES.map((m) => m.part))];
     const built = new Set(MODULES.filter((m) => m.ready).map((m) => m.id));
-    // 單元右邊的狀態：完成打勾；班級還沒開放的上鎖；試用單元標出來
+    // 單元右邊的狀態：完成打勾；還在製作的標出來（全部單元免費開放，不再有上鎖）
     const stateOf = (m, done, ready) => {
       if (done) return '✅';
       if (!ready) return '製作中';
       if (!window.Members?.enabled) return '→';
       if (window.Members.access(m) === 'class') return '🔒 尚未開放';
-      return m.trial && !window.Members.profile?.enrolled ? '免費試用' : '→';
+      return '→';
     };
     const nextId = MODULES.find((m) => !progress[m.id]?.done && built.has(m.id))?.id;
     // 關卡路線：必修一條、選修一條。完成的點亮，下一關閃爍，相鄰兩關都完成時中間的路也點亮

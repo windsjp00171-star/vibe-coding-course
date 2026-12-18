@@ -1,5 +1,23 @@
 # Changelog
 
+## [Unreleased] — 2026-12-18（二）
+
+### Changed
+- 課程全部免費開放：23 個單元不用登入、不用加入碼，也不再照班級進度一個一個開；登入只用來把進度存到雲端。`unitAccess` 一律回傳 `open`，所有單元的 `trial` 都是 true，課程地圖拿掉「免費試用」「🔒 尚未開放」標示
+- 課程名稱加上辨識詞「EMMARK」：首頁標題、全站分享預覽的網站名稱、`llms.txt` 標題、課程結構化資料（`alternateName`，提供者改為 EMMARK）；課程本名、證書與講義不變
+- 課程介紹頁「要自己付 AI 的費用嗎？」改成課程本身免費的說法
+
+### Added
+- 首頁加上「常見問題」區塊與 `FAQPage` 結構化資料（繁中 Claude Code 課程、要不要錢和登入、沒寫過程式跟不跟得上、其他免費工具、跟其他課的差別、資安講座），導覽多一步
+- `scripts/prerender.js`：把踩坑圖鑑和名詞小辭典的內容預先寫進 HTML，不跑 JavaScript 的搜尋引擎和 AI 也讀得到；載入後照樣換成互動版。`tests/prerender.test.js` 檢查跟資料檔同步
+- 23 個單元全部加進 sitemap 和 `llms.txt`，每頁都有 canonical 網址
+
+### Removed
+- `tests/unit-order.test.js`：測的是「照班級進度開放」，這個規則已取消
+
+### 待清理
+- 講師後台還有「開放到單元幾」的設定和灰色欄位說明，現在不會生效；登入頁、留言板的加入碼說明、`members.js` 的 `gateMessage` 也用不到了
+
 ## [Unreleased] — 2026-12-18
 
 ### Added

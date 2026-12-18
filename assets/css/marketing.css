@@ -187,3 +187,7 @@
 :root .mk .lp-hero-text h1 { margin-bottom: .45em; }
 :root .mk .lp-hero .eyebrow { margin-bottom: 22px; }
 :root .mk .section-head .kicker { letter-spacing: 0; }
+
+/* ---------- 首頁常見問題：沿用課程介紹頁的 .en-faq（首頁沒有載入 enroll.css） ---------- */
+.mk .en-faq { display: grid; gap: 10px; }
+.mk .en-faq p { margin: 10px 0 0; color: var(--muted); }
