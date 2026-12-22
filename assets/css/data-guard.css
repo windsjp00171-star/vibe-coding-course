@@ -1,0 +1,69 @@
+/*
+ * data-guard.css — 只給「你是資料的門神」（data-guard.html）用：手繪插圖、紅黃綠、情境題、門神卡。
+ * 插圖是內嵌 SVG，顏色全部吃 course.css 的色票，所以深色模式會自動換色。
+ */
+.dg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.dg-ill { display: block; width: 100%; height: auto; }
+.dg-ill .hand { filter: url(#dg-wobble); }
+.dg-ill :is(path, circle, rect, line, ellipse, polyline) {
+  fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+}
+.dg-ill .p{ fill: var(--card); }
+.dg-ill .b{ stroke: var(--brand); }
+.dg-ill .r{ stroke: var(--danger); }
+.dg-ill .g{ stroke: var(--ok); }
+.dg-ill .bs{ fill: var(--brand-soft); }
+.dg-ill .rs{ fill: var(--danger-soft); }
+.dg-ill .gs{ fill: var(--ok-soft); }
+.dg-ill .y{ fill: var(--sticky); }
+.dg-ill .dot{ fill: var(--ink); stroke: none; }
+.dg-ill .bar{ fill: var(--ink); stroke: var(--ink); }
+.dg-ill .thick { stroke-width: 6; }
+.dg-ill .dash { stroke-dasharray: 3 10; }
+.dg-ill text { font-family: var(--hand-text); font-weight: 700; font-size: 22px; fill: var(--ink); text-anchor: middle; }
+.dg-ill text.tb { fill: var(--brand); } .dg-ill text.tr { fill: var(--danger); } .dg-ill text.tg { fill: var(--ok); }
+.dg-ill text.on-y { fill: var(--sticky-ink); }
+
+.mk .dg-hero { display: grid; gap: clamp(20px, 4vw, 48px); align-items: center; }
+@media (min-width: 900px) { .mk .dg-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } }
+.mk .dg-hero h1 { font-size: clamp(2rem, 1.2rem + 3vw, 3.5rem); line-height: 1.3; }
+
+.dg-row { display: grid; gap: clamp(20px, 4vw, 48px); align-items: center; }
+@media (min-width: 860px) { .dg-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.dg-row > * { min-width: 0; }
+.dg-pic h3 { margin: 10px 0 6px; }
+.dg-pic p { margin: 0; }
+.dg-pic ul { margin: 0; padding-left: 1.2em; }
+.dg-pic .dg-ill { max-width: 280px; margin-inline: auto; }
+.dg-four { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
+.dg-four .dg-ill { max-width: 190px; }
+
+/* 情境題：圖＋一句話＋兩顆磁鐵 */
+.dg-quiz { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); list-style: none; padding: 0; margin: 0; }
+.dg-q { display: flex; flex-direction: column; gap: 10px; }
+.dg-q .dg-ill { max-width: 200px; margin-inline: auto; }
+.dg-q p { margin: 0; }
+.dg-q .dg-ask { font-weight: 700; flex: 1; }
+.dg-q .dg-ask b { font-family: var(--hand); color: var(--brand); font-size: 1.3rem; margin-right: 6px; }
+.dg-q .dg-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dg-q .btn { justify-content: center; min-height: 46px; }
+.dg-q .btn.is-answer { border-color: var(--ok) !important; background: var(--ok-soft); color: var(--ok); opacity: 1; }
+.dg-q .btn.is-miss { border-color: var(--danger) !important; background: var(--danger-soft); color: var(--danger); opacity: 1; text-decoration: line-through; }
+.dg-why:not(:empty) { border-top: 1px solid var(--line); padding-top: 10px; }
+.dg-why .ok { color: var(--ok); font-weight: 800; } .dg-why .no { color: var(--danger); font-weight: 800; }
+.dg-score { font-family: var(--hand-text); font-weight: 700; font-size: 1.2rem; margin: 18px 0 0; }
+
+/* 門神卡 */
+.dg-card { max-width: 860px; margin-inline: auto; }
+.dg-card-in { display: grid; gap: 22px; align-items: center; }
+@media (min-width: 720px) { .dg-card-in { grid-template-columns: 200px minmax(0, 1fr); } }
+.dg-card .dg-ill { max-width: 200px; margin-inline: auto; }
+.dg-card h3 { font-family: var(--hand-text); font-size: 1.6rem; margin: 0 0 10px; }
+.dg-card ol { margin: 4px 0 14px; padding-left: 1.4em; }
+.dg-blank { display: inline-block; min-width: 6em; border-bottom: 2px solid var(--line-strong); }
+.dg-src { font-size: .9rem; }
+
+@media print {
+  body.dg-print-card main > section:not(#card), body.dg-print-card .site-footer, body.dg-print-card #card .section-head { display: none !important; }
+  .dg-ill .hand { filter: none; }
+}
