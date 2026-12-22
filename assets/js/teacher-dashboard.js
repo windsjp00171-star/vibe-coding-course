@@ -361,7 +361,7 @@
     }
     const rows = data || [];
     const { CONTACT_TOPICS } = window.CourseLib;
-    const PAGE = { enroll: '招生頁', security: '資安課頁', 'learn.html': '課程首頁．意見回饋', learn: '課程首頁．意見回饋', works: '作品牆．投稿' };
+    const PAGE = { enroll: '招生頁', security: '資安課頁', 'data-guard': '全員資安習慣課頁', 'learn.html': '課程首頁．意見回饋', learn: '課程首頁．意見回饋', works: '作品牆．投稿' };
     body.dataset.messagesCsv = window.CourseLib.toCSV([
       ['稱呼', '聯絡方式', '主題', '內容', '來自', '已回覆', '留言時間'],
       ...rows.map((r) => [r.name, r.contact, CONTACT_TOPICS[r.topic] || r.topic, r.message, PAGE[r.page] || r.page || '',

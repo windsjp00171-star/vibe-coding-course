@@ -41,6 +41,7 @@
 - [Vibe Coding 實戰課｜用 AI 做出自己的工具，也學會不被 AI 詐騙](https://windsjp00171-star.github.io/vibe-coding-course/): 給非軟體背景上班族的 AI 課程：兩種選擇——用 Claude Code 做出自己的網站與工具，或半日「AI 資安意識」全員內訓，教變臉詐騙怎麼防。
 - [課程介紹｜Vibe Coding 實戰課](https://windsjp00171-star.github.io/vibe-coding-course/enroll.html): 給非工程師上班族的 Vibe Coding 實戰課：四個半天做出一個真的上線、同事能一起用的小系統，並學會 AI 時代最該懂的資安。含課程大綱、上課方式、費用與報名方式。
 - [AI 資安意識．半日課｜Vibe Coding 實戰課](https://windsjp00171-star.github.io/vibe-coding-course/security.html): 三小時、不用電腦的企業與機構內訓：AI 變臉變聲詐騙怎麼防、AI 會被騙、公司的祕密怎麼保管。含模擬演練，結訓帶走一條可以公告的匯款查核規則。
+- [你是資料的門神：全員資安習慣課｜Vibe Coding 實戰課](https://windsjp00171-star.github.io/vibe-coding-course/data-guard.html): 90 分鐘、不用電腦的全員課：哪些資料不能貼給 AI、手機和 App 怎麼管、分享連結怎麼收。圖解加十題情境，結訓帶走一張門神卡。
 - [團隊程式健檢＋工作坊｜Vibe Coding 實戰課](https://windsjp00171-star.github.io/vibe-coding-course/checkup.html): 同仁用 AI 做的系統安不安全？事前用 RepoDoctor 健檢、用你們自己的報告上半日工作坊、一個月後複檢，交一份改善前後對照報告。
 - [課程教材｜Vibe Coding 實戰課](https://windsjp00171-star.github.io/vibe-coding-course/learn.html): 給非軟體背景上班族的 Vibe Coding 課程：安裝 Claude Code、Git 與 GitHub、部署上線、AI 資安，翻轉教室互動教材。
 - [踩坑圖鑑｜Vibe Coding 實戰課](https://windsjp00171-star.github.io/vibe-coding-course/pitfalls.html): 講師用 Vibe Coding 做了 19 個專案，真實踩過的 27 個坑：時區、LINE 與 iPhone、靜默失敗、AI 服務、個資、使用者體驗、上線快取。
