@@ -49,7 +49,7 @@
         ${INFO.formUrl ? `<a class="btn btn-primary btn-sm" href="${esc(INFO.formUrl)}" target="_blank" rel="noopener">填寫報名表 →</a>　` : ''}
         報名表就在下方；有問題可以<a href="#contact">用聯絡表單洽詢 ↓</a></dd></div>
     </dl>
-    <p class="muted">報名前可以先到<a href="learn.html">課程網站</a>免費試看單元 0、1、4、7、19，確認上課方式適合你再決定。</p>`;
+    <p class="muted">還在考慮的話，<a href="learn.html">全部 23 個單元</a>都可以先看，確認適合你再報名。</p>`;
 
   // 梯次時間、名額、費用：讀講師在後台開放報名的實戰課梯次（訪客讀得到「已開放」的梯次，不用登入）
   (async () => {
