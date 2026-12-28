@@ -29,6 +29,7 @@ function fit(text, boxW, boxH, max, min = 12) {
 }
 
 const DEMO_URL = 'https://windsjp00171-star.github.io/vibe-coding-course/talk.html';
+const PRACTICE_URL = 'https://windsjp00171-star.github.io/vibe-coding-course/practice.html';
 const SITE_URL = 'https://windsjp00171-star.github.io/vibe-coding-course/';
 
 // 投影幕上的網址現場打不動，旁邊放 QR code 讓大家用手機掃
@@ -72,7 +73,7 @@ function foot(s, label) {
   const rows = [
     ['0:00–0:05', '開場：為什麼今年不一樣'],
     ['0:05–0:25', '一起玩一次：視訊裡的指令（全場一起決定）'],
-    ['0:25–0:40', '三種手法與五個警訊'],
+    ['0:25–0:40', '五個警訊，換你用手機練習'],
     ['0:40–0:55', '兩道防線：回撥驗證、約定暗號'],
     ['0:55–1:05', '生活裡最常遇到的四種情況'],
     ['1:05–1:15', '萬一已經匯出去了，先做這四件事'],
@@ -150,6 +151,23 @@ function foot(s, label) {
   });
   foot(s, '警訊');
   s.addNotes('請大家回想自己接過的可疑電話，對照這五項。\n第 2 項（先別跟別人講）要特別強調，這是最可靠的判斷點。');
+}
+
+// ---------- 手機練習 ----------
+{
+  const s = pres.addSlide();
+  s.background = { color: C.paper };
+  head(s, '換你練習', '照做，還是先停？');
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 2.0, w: W - M * 2, h: 3.5, rectRadius: 0.25, fill: { color: C.amberSoft }, line: { type: 'none' } });
+  s.addShape(pres.shapes.OVAL, { x: M + 0.7, y: 2.9, w: 1.7, h: 1.7, fill: { color: C.amber }, line: { type: 'none' } });
+  s.addText('▶', { x: M + 0.7, y: 2.9, w: 1.7, h: 1.7, fontFace: 'Arial', fontSize: 44, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0, isTextBox: true });
+  s.addText('拿出手機，每個人自己做一次', { x: M + 2.9, y: 2.7, w: 8.5, h: 0.6, fontFace: FONT, fontSize: 26, bold: true, color: C.ink, margin: 0, isTextBox: true });
+  s.addText('八則生活裡收得到的訊息，一則一則判斷。\n按錯沒關係，馬上告訴你為什麼。',
+    { x: M + 2.9, y: 3.4, w: 8.5, h: 1.2, fontFace: FONT, fontSize: 17, color: C.muted, margin: 0, valign: 'top', isTextBox: true });
+  s.addText('windsjp00171-star.github.io/vibe-coding-course/practice.html', { x: M + 2.9, y: 4.6, w: 6.6, h: 0.5, fontFace: 'Consolas', fontSize: 14, color: '3730A3', margin: 0, isTextBox: true });
+  addQR(s, PRACTICE_URL, W - M - 2.1, 2.7, 1.9, '掃這裡：防詐練習');
+  foot(s, '手機練習');
+  s.addNotes('給大家 5 分鐘自己做，沒有手機的跟旁邊的人一起看。\n做完問：哪一則最猶豫？特別聊第四則（房東換帳號）：它不急又有禮貌，五個警訊只中一個，一樣要停。\n提醒：網站不會記錄誰答錯。');
 }
 
 // ---------- 兩道防線 ----------
