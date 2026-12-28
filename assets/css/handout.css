@@ -7,7 +7,7 @@
   /* 紙張一律用淺色，深色模式下也像真的紙 */
   --ink: #111; --muted: #444; --line: #bbb; --card: #fff; --paper: #fff; --brand: #173c93; --brand-soft: #eef2fb;
   width: min(210mm, 100% - 24px); margin: 0 auto 48px; padding: 14mm; background: #fff; color: #111;
-  box-shadow: 0 10px 40px -12px rgb(0 0 0 / 35%); border-radius: 4px; font-size: 12pt; line-height: 1.6;
+  box-shadow: 0 10px 40px -12px rgb(0 0 0 / 35%); border-radius: 4px; font-size: 11.5pt; line-height: 1.55;
 }
 .ho-paper h1, .ho-paper h2, .ho-paper h3 { color: #111; }
 
@@ -21,24 +21,17 @@
 .ho-qr svg { width: 26mm; height: 26mm; display: block; }
 .ho-qr figcaption { font-size: 8.5pt; line-height: 1.35; margin-top: 1.5mm; color: #444; }
 
-.ho-sec { margin-top: 6mm; }
-.ho-h { display: flex; align-items: center; gap: 2.5mm; font-size: 14.5pt; margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 1pt solid #111; break-after: avoid; }
-.ho-num { font-size: 15.5pt; }
+.ho-sec { margin-top: 5mm; }
+.ho-paper .ho-h { display: flex; align-items: center; gap: 2.5mm; font-size: 14.5pt; margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 1pt solid #111; break-after: avoid; }
 
 .ho-check { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5mm; }
 .ho-check li { position: relative; padding-left: 7mm; break-inside: avoid; }
 .ho-check li::before { content: ""; position: absolute; left: 0; top: .3em; width: 3.6mm; height: 3.6mm; border: 1pt solid #111; border-radius: 1mm; }
-.ho-phases { margin: 2.5mm 0 0; font-size: 10.5pt; color: #444; }
 
-.ho-points { margin: 0; padding-left: 6mm; display: grid; gap: 2.5mm; }
-.ho-points li { break-inside: avoid; }
-.ho-points b { display: block; }
-.ho-points span { color: #333; }
-.ho-points table, .ho-steps { width: 100%; border-collapse: collapse; margin-top: 2mm; font-size: 10.5pt; }
-.ho-points th, .ho-points td, .ho-steps th, .ho-steps td { border: .75pt solid #999; padding: 1.2mm 2mm; text-align: left; vertical-align: top; }
+.ho-steps { width: 100%; border-collapse: collapse; margin-top: 2mm; font-size: 10.5pt; }
+.ho-steps th, .ho-steps td { border: .75pt solid #999; padding: 1.2mm 2mm; text-align: left; vertical-align: top; }
 .ho-paper table th { background: #eee !important; color: #111 !important; }
 .ho-paper table td { background: none !important; color: #111 !important; }
-.ho-points code { font-size: 10pt; }
 
 .ho-terms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2mm 6mm; margin: 0; }
 .ho-terms div { break-inside: avoid; }
@@ -55,6 +48,7 @@
 .ho-steps .ho-note { width: 45mm; background: repeating-linear-gradient(transparent 0 6mm, #ccc 6mm calc(6mm + .5pt)); }
 
 .ho-quiz .print-q { break-inside: avoid; margin-bottom: 2.5mm; }
+.ho-quiz { columns: 2; column-gap: 8mm; font-size: 10.5pt; line-height: 1.45; }
 .ho-quiz ol { list-style: upper-alpha; margin: 1mm 0 0; padding-left: 7mm; }
 
 .ho-teacher-badge { display: inline-block; margin-left: 2mm; padding: .3mm 2mm; border: 1pt solid #111; border-radius: 1mm; font-size: 9pt; }
@@ -70,12 +64,12 @@
 .ho-cover .ho-lead { font-size: 13pt; max-width: 32em; }
 .ho-cover .ho-fields { margin: 8mm 0 12mm; }
 .ho-toc { list-style: none; padding: 0; margin: 0; display: grid; gap: 2.5mm; }
-.ho-toc li { display: grid; grid-template-columns: 22mm minmax(0, 1fr); gap: 4mm; align-items: baseline; border-bottom: .75pt dotted #999; padding-bottom: 1.5mm; }
+.ho-toc li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4mm; align-items: baseline; border-bottom: .75pt dotted #999; padding-bottom: 1.5mm; }
 .ho-toc span { font-size: 10pt; color: #555; }
 .ho-qr-cover { position: absolute; top: 0; right: 0; }
 .ho-gate { text-align: center; padding: 20mm 0; }
 
-@media (max-width: 600px) { .ho-paper { padding: 16px; } .ho-terms { grid-template-columns: 1fr; } .ho-head { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .ho-paper { padding: 16px; } .ho-quiz, .ho-extra { columns: 1; } .ho-guides { grid-template-columns: 1fr; } .ho-page-tag { flex-wrap: wrap; } .ho-terms { grid-template-columns: 1fr; } .ho-head { grid-template-columns: 1fr; } }
 
 @media print {
   @page { size: A4; margin: 12mm 13mm 14mm; }
@@ -88,5 +82,33 @@
 /* 部分單元的手冊：封面上要印出來，不能只有螢幕上看得到 */
 .ho-partial { margin-top: 10mm; padding: 4mm 5mm; border: 1.2pt solid #b86e0b; border-radius: 3mm; color: #7a5510; font-weight: 700; font-size: 11pt; }
 
-.ho-make { margin: 0 0 2mm; padding-left: 6mm; }
-.ho-prompt { white-space: pre-wrap; border: 1px solid #bbb; border-radius: 2mm; padding: 2.5mm; font: inherit; }
+/* 三個部分：跟著做、上課一起做、回家想看再看。每部分從新的一頁開始，上課只要翻到那一頁 */
+.ho-page + .ho-page { margin-top: 12mm; padding-top: 8mm; border-top: 1px dashed #bbb; }
+.ho-page-tag { display: flex; align-items: baseline; gap: 3mm; margin: 0 0 4mm; font-size: 10pt; color: #444; }
+.ho-page-tag b { padding: .6mm 3mm; border-radius: 1mm; background: #173c93; color: #fff; font-size: 11.5pt; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.ho-page-tag i { margin-left: auto; font-style: normal; }
+.ho-small { margin: 2mm 0; font-size: 10pt; color: #444; }
+.ho-do { margin-top: 3mm; gap: 2.5mm; }
+.ho-do .ho-check { margin-top: 1.5mm; font-size: 10.5pt; }
+.ho-say { margin-top: 4mm; padding: 3mm 4mm; border: 1pt solid #999; border-radius: 2mm; }
+.ho-say pre { margin: 1.5mm 0 0; padding: 0; background: none; color: #111; font: inherit; font-size: 10.5pt; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ho-ok, .ho-stuck { margin: 3mm 0 0; break-inside: avoid; }
+.ho-ok { padding: 2.5mm 4mm; border: 1.5pt solid #111; border-radius: 2mm; }
+.ho-guide, .ho-keep { margin: 0; padding-left: 7mm; display: grid; gap: 1.8mm; }
+.ho-guide li, .ho-whole { break-inside: avoid; }
+.ho-guide span { display: block; font-size: 10.5pt; color: #333; }
+.ho-keep { font-weight: 700; }
+.ho-guides { display: grid; grid-template-columns: repeat(auto-fit, minmax(80mm, 1fr)); gap: 0 8mm; }
+.ho-steps { margin-bottom: 4mm; }
+.ho-extra { columns: 2; column-gap: 8mm; font-size: 10.5pt; }
+.ho-extra .write-lines { height: 1.9em; }
+.ho-extra .ho-block:only-child .write-lines { height: 3.6em; }
+.ho-extra .ho-block:only-child { column-span: all; }
+.ho-how { margin-bottom: 3mm; }
+.ho-how p { margin: 0 0 1mm; }
+.ho-how b { display: inline-block; margin-right: 2.5mm; }
+
+@media print {
+  .ho-guides { break-before: page; }
+  .ho-page + .ho-page { break-before: page; margin-top: 0; padding-top: 0; border-top: 0; }
+}
