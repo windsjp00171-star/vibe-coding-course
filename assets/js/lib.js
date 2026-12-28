@@ -351,17 +351,6 @@
     return { met, missing: needs.map((n) => n.id).filter((id) => !met.includes(id)) };
   }
 
-  // ---- 紙本講義：重點句與名詞速查 ----
-  function firstSentence(text, max = 60) {
-    const clean = String(text || '').replace(/\s+/g, ' ').trim();
-    const end = clean.search(/[。？！?!]/);
-    const sentence = end < 0 ? clean : clean.slice(0, end + 1);
-    if (sentence.length <= max) return sentence;
-    const comma = sentence.indexOf('，');
-    const cut = comma > 0 && comma < max ? sentence.slice(0, comma) : sentence.slice(0, max - 1);
-    return `${cut}…`;
-  }
-
   function unitTerms(text, glossary) {
     return matchTerms(String(text || ''), glossary).map((h) => h.id);
   }
@@ -704,7 +693,7 @@
     return cap ? Math.max(0, cap - taken) : null;
   }
 
-  const api = { CLASS_SESSIONS, prepStatus, PROJECT_CHECKS, projectReady, priceText, isFreeCohort, signupLabels, canActivate, activationNotice, COHORT_KINDS, cohortFromForm, CONTACT_TOPICS, checkContact, RATING_LEVELS, ratingLevel, SEAT, SEAT_MESSAGE, seatVerdict, seatsLeft, estimateCost, FREE_LIMITS, POLICY_CLAUSES, buildPolicy, BACKUP_LAYERS, DISASTERS, backupCoverage, certCode, normalizeCertCode, formatCertCode, isCertCode, CERT_LENGTH, storageKey, storageLabel, toCSV, cleanRows, toHalfWidth, upgradePrompt, PROMPT_UPGRADES, matchNeeds, SELF_SKILLS, DEFAULT_RATING, weakestSkill, compareRatings, firstSentence, unitTerms, maskPII, scanCode, checkPrompt, classifyNote, utcToTaiwan, simulatePushWeek, scoreQuiz, scoreGate, shuffle, pick, buildExam, matchTerms, PASS_PERCENT, GATE_POINTS };
+  const api = { CLASS_SESSIONS, prepStatus, PROJECT_CHECKS, projectReady, priceText, isFreeCohort, signupLabels, canActivate, activationNotice, COHORT_KINDS, cohortFromForm, CONTACT_TOPICS, checkContact, RATING_LEVELS, ratingLevel, SEAT, SEAT_MESSAGE, seatVerdict, seatsLeft, estimateCost, FREE_LIMITS, POLICY_CLAUSES, buildPolicy, BACKUP_LAYERS, DISASTERS, backupCoverage, certCode, normalizeCertCode, formatCertCode, isCertCode, CERT_LENGTH, storageKey, storageLabel, toCSV, cleanRows, toHalfWidth, upgradePrompt, PROMPT_UPGRADES, matchNeeds, SELF_SKILLS, DEFAULT_RATING, weakestSkill, compareRatings, unitTerms, maskPII, scanCode, checkPrompt, classifyNote, utcToTaiwan, simulatePushWeek, scoreQuiz, scoreGate, shuffle, pick, buildExam, matchTerms, PASS_PERCENT, GATE_POINTS };
 
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.CourseLib = api;
