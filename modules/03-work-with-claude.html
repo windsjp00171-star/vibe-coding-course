@@ -20,26 +20,47 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/course.css?v=202612281048">
-  <link rel="stylesheet" href="../assets/css/workbench.css?v=202612281048">
+  <link rel="stylesheet" href="../assets/css/course.css?v=202612281119">
+  <link rel="stylesheet" href="../assets/css/workbench.css?v=202612281119">
 </head>
 <body data-module="m3" data-base="../">
 <header data-course-header></header>
 
 <main class="wrap">
   <section class="module-hero slide">
-    <span class="eyebrow"><b>03</b> A 起步．合作</span>
+    <span class="eyebrow"><b>7</b> B 升級．合作</span>
     <h1>AI 很聰明，<br>但它<em>讀不到你的心</em></h1>
     <p class="lead">同一個 Claude Code，有人做出好用的系統，有人做出一團亂。差別不在 AI，而在你怎麼交代、怎麼拆工作、怎麼留下規矩。這個單元是整門課最實用的一課。</p>
+    <p class="make-jump screen-only"><a class="btn btn-primary" href="#make">先做再說，5 分鐘 ↓</a></p>
     <ul class="goals">
       <li>寫出有五個零件的好指令</li>
       <li>把大需求拆成一小步一小步</li>
       <li>寫出自己的 CLAUDE.md「員工手冊」</li>
     </ul>
     <div class="meta-row">
-      <span class="phase phase-pre">課前自學 約 25 分</span>
-      <span class="phase phase-in">課中工作坊 約 45 分</span>
-      <span class="phase phase-post">課後任務 約 20 分</span>
+      <span class="phase phase-in">先做再說 約 5 分</span>
+      <span class="phase phase-in">上課一起做 約 45 分</span>
+      <span class="phase phase-pre">想多懂一點 約 25 分</span>
+      <span class="phase phase-post">帶回家 約 20 分</span>
+    </div>
+  </section>
+
+  <section class="slide" id="make" data-tour="make">
+    <div class="section-head"><span class="section-num">做</span>
+      <div><span class="kicker mode mode-play">先做再說．5 分鐘</span><h2>先讓 AI 問你三個問題</h2><p>用免費版的 Claude 就可以，不用付錢。</p></div></div>
+    <div class="card make-card">
+      <ol class="make-steps">
+        <li>在 Claude 開一個新對話，貼上下面這段。</li>
+        <li>它問什麼，你就用平常講話的方式回答。</li>
+        <li>把它最後整理出來的那段話存進手機備忘錄。</li>
+      </ol>
+      <pre class="gen-out" id="make-prompt">我想幫「<span data-tool>聚餐點餐單</span>」加一個新功能。先不要動手做。
+請一次問我一個問題，總共問三題，弄清楚：給誰用、最重要的是什麼、不要做什麼。
+問完之後，把我的回答整理成一段清楚的指令，讓我可以直接拿去用。</pre>
+      <p><button type="button" class="btn btn-primary" data-copy="#make-prompt">📋 複製這段話</button></p>
+      <p class="make-ok"><b>做到這樣就成功：</b>你手上有一段比自己寫的還清楚的指令。</p>
+      <details><summary>卡住了？</summary><p>它一次問一大串：跟它說「一次一題就好」。</p></details>
+      <p class="make-done screen-only"><button type="button" class="btn" data-make-done aria-pressed="false">我做出來了</button> <span data-make-msg aria-live="polite"></span></p>
     </div>
   </section>
 
@@ -101,7 +122,7 @@
         <p class="muted">只截一塊：<kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>　｜　Mac：<kbd>⌘</kbd> + <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>4</kbd>　｜　筆電可能要加按 <kbd>Fn</kbd></p></div>
     </div>
     <div class="analogy" style="margin-top:16px"><strong>講師的口訣：看到 → 截圖 → 貼上 → 說一句你要什麼。</strong>「按鈕跑到畫面外了」不如一張截圖加一句「這顆按鈕要在表格下面」。AI 看圖比聽你形容準。</div>
-    <div class="callout callout-warn" style="margin-top:12px"><b>貼之前看一眼（單元 06）：</b>截圖和複製的內容裡，有沒有金鑰、密碼、別人的電話和名單？有的話先遮掉或換成 xxx 再貼。</div>
+    <div class="callout callout-warn" style="margin-top:12px"><b>貼之前看一眼（單元 5）：</b>截圖和複製的內容裡，有沒有金鑰、密碼、別人的電話和名單？有的話先遮掉或換成 xxx 再貼。</div>
     <div class="card" style="margin-top:16px"><h3>現在就試一次</h3>
       <ul class="checklist" data-checklist="m3-keys">
         <li><label><input type="checkbox" value="copy"> 把這一頁的標題複製（<kbd>Ctrl</kbd> + <kbd>C</kbd>），貼到記事本（<kbd>Ctrl</kbd> + <kbd>V</kbd>）</label></li>
@@ -119,7 +140,7 @@
       <div class="card"><span class="pill pill-ok">預設</span><h3>🙋 每次詢問</h3><p>每次修改檔案或執行指令前，都先問你。慢一點，但每一步你都看得到。</p></div>
       <div class="card"><span class="pill pill-warn">熟練後</span><h3>⚡ 自動接受修改</h3><p>改檔案不再一個一個問，但執行指令還是會問。等你熟悉了、也有存檔習慣，再考慮開。</p></div>
     </div>
-    <div class="callout callout-danger" style="margin-top:16px"><b>有一種模式叫「略過所有權限」：</b>它什麼都不問就直接做。新手請不要開。單元 7 會說明為什麼。</div>
+    <div class="callout callout-danger" style="margin-top:16px"><b>有一種模式叫「略過所有權限」：</b>它什麼都不問就直接做。新手請不要開。單元 4 會說明為什麼。</div>
     <p class="muted">終端機版用 <kbd>Shift</kbd>＋<kbd>Tab</kbd> 切換模式；桌面版在輸入框附近可以選。</p>
   </section>
 
@@ -188,7 +209,7 @@
 需要注意：不要改動 data/ 資料夾</pre></div>
       <div class="card"><h3>📦 把坑打包成工具包</h3><p>講師做「LINE 登入＋裝到手機桌面」時，前後踩了<b>十個不會報錯、但使用者那邊是壞的</b>的坑。例如：裝好 App 打開後，被要求輸入 LINE 的 Email 和密碼，然後就卡住了。</p>
         <p>後來講師請 Claude Code 把整套做法和十個坑寫成一份<b>交接文件</b>。下一個專案要加同樣功能時，直接把文件交給新對話：「先讀這份，照著做，做完逐條驗收」。<b>同樣的坑不用再從頭摸索一次。</b></p>
-        <p class="muted">這個故事在選修單元 13 會完整拆解。</p></div>
+        <p class="muted">這個故事在選修單元 15 會完整拆解。</p></div>
     </div>
   </section>
 
@@ -200,7 +221,7 @@
 
   <section class="slide" id="workshop" data-tour="workshop">
     <div class="section-head"><span class="section-num">09</span>
-      <div><span class="kicker mode mode-class">課中工作坊</span><h2>A／B 指令對決</h2><p>同一個題目、兩種說法，看看 Claude Code 交出來的東西差多少。</p></div></div>
+      <div><span class="kicker mode mode-class">上課一起做</span><h2>A／B 指令對決</h2><p>同一個題目、兩種說法，看看 Claude Code 交出來的東西差多少。</p></div></div>
     <div class="ws-how card">
       <p><b>怎麼分組</b>兩人一組</p>
       <p><b>要準備</b>裝好的 Claude Code、一個練習用資料夾</p>
@@ -208,7 +229,7 @@
       <p class="muted">下面是時間表，講師會在每一段開始前說一次。跟不上也沒關係，重點是做出上面那個產出。</p>
     </div>
     <div class="workshop">
-      <p><span class="phase phase-in">課中．約 45 分</span>　用單元 1 選定的題目。</p>
+      <p><span class="phase phase-in">上課．約 45 分</span>　用單元 1 選定的題目。</p>
       <ol>
         <li><span class="time">0–5 分</span>兩人一組。A 只能用一句話下指令（例如「幫我做一個報名表」）；B 用五個零件寫完整指令，並開規劃模式。</li>
         <li><span class="time">5–25 分</span>兩人各自在自己的 Claude Code 操作，A 可以追加指令，但每次只能說一句話。</li>
@@ -235,7 +256,7 @@
 
   <section class="slide" id="homework">
     <div class="section-head"><span class="section-num">11</span>
-      <div><span class="phase phase-post">課後任務</span><h2>回家練習</h2></div></div>
+      <div><span class="phase phase-post">帶回家</span><h2>回家練習</h2></div></div>
     <div class="card"><ul class="checklist" data-checklist="m3-home">
       <li><label><input type="checkbox" value="md"> 把產生的 CLAUDE.md 放進你的練習專案，開新對話問它「你讀到了哪些規矩？」</label></li>
       <li><label><input type="checkbox" value="plan"> 用規劃模式請它規劃你的題目，只看計畫、先不要做，把計畫存下來</label></li>
@@ -245,18 +266,18 @@
 </main>
 
 <nav data-module-nav></nav>
-<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 03</div></footer>
+<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 7</div></footer>
 
-<script src="../assets/js/lib.js?v=202612281048"></script>
-<script src="../assets/js/quiz-bank.js?v=202612281048"></script>
-<script src="../assets/js/config.js?v=202612281048"></script>
-<script src="../assets/js/core.js?v=202612281048"></script>
-<script src="../assets/js/members.js?v=202612281048"></script>
-<script src="../assets/js/tour.js?v=202612281048"></script>
-<script src="../assets/js/glossary-data.js?v=202612281048"></script>
-<script src="../assets/js/glossary.js?v=202612281048"></script>
-<script src="../assets/js/workbench.js?v=202612281048"></script>
-<script src="../assets/js/sims/m3-brief.js?v=202612281048"></script>
-<script src="../assets/js/modules/m3.js?v=202612281048"></script>
+<script src="../assets/js/lib.js?v=202612281119"></script>
+<script src="../assets/js/quiz-bank.js?v=202612281119"></script>
+<script src="../assets/js/config.js?v=202612281119"></script>
+<script src="../assets/js/core.js?v=202612281119"></script>
+<script src="../assets/js/members.js?v=202612281119"></script>
+<script src="../assets/js/tour.js?v=202612281119"></script>
+<script src="../assets/js/glossary-data.js?v=202612281119"></script>
+<script src="../assets/js/glossary.js?v=202612281119"></script>
+<script src="../assets/js/workbench.js?v=202612281119"></script>
+<script src="../assets/js/sims/m3-brief.js?v=202612281119"></script>
+<script src="../assets/js/modules/m3.js?v=202612281119"></script>
 </body>
 </html>

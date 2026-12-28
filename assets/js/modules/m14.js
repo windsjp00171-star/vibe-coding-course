@@ -1,4 +1,4 @@
-/* m14.js — 單元 14：PWA（快取更新模擬） */
+/* m14.js — 單元 16：PWA（快取更新模擬） */
 (function () {
   'use strict';
   const { $, esc, mountQuiz, renderPrintQuiz } = window.Course;
@@ -50,6 +50,7 @@
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'install', title: '安裝方式', text: '切換 iPhone 或 Android，看各自怎麼把網站加到主畫面。' },
     { tour: 'cache', title: '快取模擬器', text: '選一種更新策略，發布新版後打開幾次 App，看使用者什麼時候才看到新版。' },
     { tour: 'pits', title: '真實事故', text: '講師做 PWA 時踩過的坑。' },

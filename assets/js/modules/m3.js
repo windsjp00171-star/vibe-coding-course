@@ -1,4 +1,4 @@
-/* m3.js — 單元 03：跟 Claude Code 合作 */
+/* m3.js — 單元 7：跟 Claude Code 合作 */
 (function () {
   'use strict';
   const { $, $$, esc, mountQuiz, renderPrintQuiz, mountOrder, initFlips } = window.Course;
@@ -117,6 +117,7 @@
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'sim', title: '先玩再學', text: '模擬的 Claude Code：跟著情境自己下指令、做判斷，玩壞了按「重來一次」。' },
     { tour: 'parts', title: '指令健檢', text: '在左邊輸入你的指令，右邊會即時檢查五個零件齊不齊。' },
     { tour: 'steps', title: '拆成小步驟', text: '用 ↑ ↓ 把步驟排好，再按「檢查順序」。' },

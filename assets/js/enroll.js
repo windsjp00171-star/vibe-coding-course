@@ -17,14 +17,13 @@
 
   const TODO = (what) => `<span class="en-todo">（待填：${esc(what)}）</span>`;
 
-  // 時數直接從課程資料算，不用手動維護。分開呈現：課中實作（實體上課時數）與課前自學
+  // 時數直接從課程資料算，不用手動維護。實體上課時數，和自己看教材的時間分開算
   const hours = (list, key) => Math.round(list.reduce((n, m) => n + (m[key] || 0), 0) / 6) / 10;
   const core = MODULES.filter((m) => m.ready && !/^D/.test(m.part));
   const elective = MODULES.filter((m) => m.ready && /^D/.test(m.part));
   // 同一個數字可能在頁面出現多次（例如課中時數），全部都要填
   const fact = (key, value) => document.querySelectorAll(`[data-fact="${key}"]`).forEach((el) => { el.textContent = value; });
   fact('inclass', hours(core, 'inClass'));
-  fact('pre', hours(core, 'minutes'));
   fact('total', hours(core, 'minutes') + hours(core, 'inClass') + hours(core, 'post'));
   fact('elective', hours(elective, 'minutes') + hours(elective, 'inClass') + hours(elective, 'post'));
 
@@ -34,7 +33,7 @@
     <div class="en-part">
       <h3>${esc(part)}</h3>
       <ol>${MODULES.filter((m) => m.ready && m.part === part).map((m) => `
-        <li><b>${m.id.slice(1)}</b> ${esc(m.title)}<span>課前 ${m.minutes}′／課中 ${m.inClass}′</span></li>`).join('')}</ol>
+        <li><b>${m.no}</b> ${esc(m.title)}<span>${m.needs === 'free' ? '免費' : '付費版'}．${m.inClass}′</span></li>`).join('')}</ol>
     </div>`).join('');
 
   // 費用與報名
@@ -77,14 +76,14 @@
   })();
 
   // 主題式套裝：同一批單元，換不同的組合賣給不同的人。
-  // 時數由單元的課中時間自動加總，改單元就會跟著變，不用手動維護。
+  // 時數由單元的上課時間自動加總，改單元就會跟著變，不用手動維護。
   const PACKS = [
     { id: 'security', icon: '🛡️', name: 'AI 資安意識包', who: '全體同仁．不用電腦',
       units: ['m0', 'm7', 'm19', 'm6'],
       value: '結訓帶走一條可以公告的匯款查核規則',
       note: '最親民的入門場，半天就能跑完。' },
     { id: 'build', icon: '🚀', name: '做出第一個工具包', who: '想自己動手做東西的人',
-      units: ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm8', 'm10', 'm9'],
+      units: ['m1', 'm0', 'm5', 'm2', 'm3', 'm4', 'm8', 'm10', 'm9'],
       value: '每個人結業時有一個真的在線上的作品',
       note: '這就是必修主線，建議排四個半天。' },
     { id: 'ops', icon: '🗄️', name: '維運與治理包', who: '已經有人在用 AI 做東西的單位',
@@ -107,7 +106,7 @@
       return `<article class="en-pack">
         <div class="en-pack-top"><span class="en-pack-icon" aria-hidden="true">${pack.icon}</span>
           <div><span class="en-pack-who">${esc(pack.who)}</span><h3>${esc(pack.name)}</h3></div></div>
-        <p class="en-pack-time"><b>課中約 ${h} 小時</b>（約 ${half} 個半天）．${list.length} 個單元</p>
+        <p class="en-pack-time"><b>上課約 ${h} 小時</b>（約 ${half} 個半天）．${list.length} 個單元</p>
         <ul class="en-pack-units">${list.map((m) => `<li>${m.emoji} ${esc(m.title)}</li>`).join('')}</ul>
         <p class="en-pack-value">🎁 ${esc(pack.value)}</p>
         <p class="muted">${esc(pack.note)}</p>

@@ -1,4 +1,4 @@
-/* m7.js — 單元 07：AI 被騙與門神 */
+/* m7.js — 單元 4：AI 被騙與門神 */
 (function () {
   'use strict';
   const { $, $$, esc, mountQuiz, renderPrintQuiz } = window.Course;
@@ -152,6 +152,7 @@
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'sim', title: '先玩再學', text: '模擬的 Claude Code：跟著情境自己下指令、做判斷，玩壞了按「重來一次」。' },
     { tour: 'secretary', title: '螢光筆照照看', text: '挑一份文件，按「螢光筆照照看」，看看人看不到、AI 卻讀得到的字藏在哪裡。' },
     { tour: 'keys', title: '權限滑桿', text: '拉動滑桿，看看給 AI 越大的權限，被騙時損失有多大。' },

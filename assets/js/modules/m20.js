@@ -1,4 +1,4 @@
-/* m20.js — 單元 20：三個月後還救得回來嗎（交接包、備份、還原演練） */
+/* m20.js — 單元 11：三個月後還救得回來嗎（交接包、備份、還原演練） */
 (function () {
   'use strict';
   const { $, esc, mountQuiz, renderPrintQuiz, initChecklists, getState, update } = window.Course;
@@ -53,6 +53,7 @@
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'future', title: '先承認會忘記', text: '用 AI 協作時很多決定沒留下痕跡，三個月後忘光是必然的，不是你記性不好。' },
     { tour: 'pack', title: '交接包', text: 'README、CLAUDE.md、commit 訊息，各回答一個未來的你會問的問題。三份都可以請 AI 起草，你負責挑錯。' },
     { tour: 'backup', title: '備份體檢', text: '勾你真的有的東西，下面會告訴你哪種災難救得回來。沒演練過的備份不算數。' },

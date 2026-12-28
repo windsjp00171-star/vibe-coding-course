@@ -41,7 +41,7 @@ test('按鈕還沒修好時，送出不會出現成功訊息（學員才會發�
   assert.ok(sim.buildSite({ diet: true, fixed: true, deadline: false }).includes("'submit-ok'"));
 });
 
-// ---- 單元 4：救回改壞的網頁 ----
+// ---- 單元 8：救回改壞的網頁 ----
 const m4 = require('../assets/js/sims/m4-rescue.js');
 
 test('存檔說明要寫出「改了什麼」，只寫「更新」不算', () => {
@@ -64,7 +64,7 @@ test('存檔點地圖：沒上傳過就不會出現在 GitHub 那一欄', () => 
   assert.ok(m4.buildBoard({ local: [], remote: [], broken: true }).includes('版面全跑掉'));
 });
 
-// ---- 單元 6：金鑰外洩 ----
+// ---- 單元 5：金鑰外洩 ----
 const m6 = require('../assets/js/sims/m6-leak.js');
 
 test('修法要講到「把金鑰放到程式外面」才算對', () => {
@@ -79,7 +79,7 @@ test('程式碼畫面：修好之後不能還看得到那串金鑰', () => {
   assert.ok(!m6.buildCode({ fixed: true, picked: 0 }).includes('sk-live'));
 });
 
-// ---- 單元 8：上線前體檢 ----
+// ---- 單元 9：上線前體檢 ----
 const m8 = require('../assets/js/sims/m8-launch.js');
 
 test('體檢報告分得出「會出事」和「可以晚點修」，而且 console.log 不擋上線', () => {
@@ -94,7 +94,7 @@ test('會出事的項目還沒修完，報告就不能顯示可以上線', () =>
   assert.ok(m8.buildReport({ done: ['key', 'input', 'pkg'], tested: true }).includes('可以上線'));
 });
 
-// ---- 單元 5：上線 ----
+// ---- 單元 3：上線 ----
 const m5 = require('../assets/js/sims/m5-ship.js');
 
 test('瀏覽器畫面會照著上線狀態變：本機、部署中、404、已上線', () => {
@@ -111,7 +111,7 @@ test('改標題要說得出改什麼，只說「改一下」不算', () => {
   assert.deepEqual(matchNeeds('幫我改一下', m5.NEEDS.edit).met, []);
 });
 
-// ---- 單元 12：LINE Bot ----
+// ---- 單元 14：LINE Bot ----
 const m12 = require('../assets/js/sims/m12-bot.js');
 
 test('排程選項只有一個是對的：台灣早上 8 點＝UTC 午夜', () => {
@@ -127,7 +127,7 @@ test('聊天畫面：還沒對話時顯示提示，有訊息時分得出誰說�
   assert.ok(chat.includes('me-b') && chat.includes('class="bot"'));
 });
 
-// ---- 單元 3：同一個需求講兩次 ----
+// ---- 單元 7：同一個需求講兩次 ----
 const m3 = require('../assets/js/sims/m3-brief.js');
 
 test('模糊版和清楚版做出來的東西要看得出差別', () => {
@@ -143,7 +143,7 @@ test('五個零件的打勾狀態會顯示在畫面上，學員才知道少講�
   assert.ok(html.includes('class="ok"'));
 });
 
-// ---- 單元 7：你是門神 ----
+// ---- 單元 4：你是門神 ----
 const m7 = require('../assets/js/sims/m7-gate.js');
 
 test('信裡藏的指令平常看不見，揭露後才標出來', () => {
@@ -154,7 +154,7 @@ test('信裡藏的指令平常看不見，揭露後才標出來', () => {
   assert.ok(plain.includes('collect@vendor-example.com'), '內容一直都在，只是看不見');
 });
 
-// ---- 單元 13：LINE 登入 ----
+// ---- 單元 15：LINE 登入 ----
 const m13 = require('../assets/js/sims/m13-login.js');
 
 test('四個坑各有對應的手機畫面，修好後是報名頁而不是首頁', () => {
@@ -164,7 +164,7 @@ test('四個坑各有對應的手機畫面，修好後是報名頁而不是首�
   assert.ok(m13.buildPhone({ scene: 'back' }).includes('你已登入'));
 });
 
-// ---- 單元 17：少掉兩列 ----
+// ---- 單元 19：少掉兩列 ----
 const m17 = require('../assets/js/sims/m17-sheet.js');
 
 test('整理結果少於原始筆數時，畫面要標成紅字警告', () => {

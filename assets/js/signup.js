@@ -175,7 +175,7 @@
         ? '有人取消時會依報名順序遞補，遞補到會用 Email 通知你。'
         : '講師會用 Email 與你確認上課細節。沒收到的話，記得看一下垃圾信匣。'}</p>
       <p class="muted">梯次：${esc(cohort.name)}${cohort.schedule_text ? `．${esc(cohort.schedule_text)}` : ''}</p>
-      <p><a class="btn" href="learn.html">先去看課前自學教材 →</a></p>
+      <p><a class="btn" href="learn.html">先玩第一個單元 →</a></p>
     </div>`;
   }
 

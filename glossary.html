@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/course.css?v=202612281048">
+  <link rel="stylesheet" href="assets/css/course.css?v=202612281119">
   <style>
     .gl-tools { display: grid; gap: 12px; margin-bottom: 22px; }
     .gl-search { font: inherit; width: 100%; padding: 12px 16px; border: 1.5px solid var(--line); border-radius: var(--radius-m); background: var(--card); color: var(--ink); }
@@ -427,12 +427,12 @@
 
 <footer class="site-footer"><div class="wrap"><a href="learn.html">回課程首頁</a>．<a href="privacy.html">隱私權政策</a>．Vibe Coding 實戰課</div></footer>
 
-<script src="assets/js/lib.js?v=202612281048"></script>
-<script src="assets/js/config.js?v=202612281048"></script>
-<script src="assets/js/core.js?v=202612281048"></script>
-<script src="assets/js/members.js?v=202612281048"></script>
-<script src="assets/js/tour.js?v=202612281048"></script>
-<script src="assets/js/glossary-data.js?v=202612281048"></script>
+<script src="assets/js/lib.js?v=202612281119"></script>
+<script src="assets/js/config.js?v=202612281119"></script>
+<script src="assets/js/core.js?v=202612281119"></script>
+<script src="assets/js/members.js?v=202612281119"></script>
+<script src="assets/js/tour.js?v=202612281119"></script>
+<script src="assets/js/glossary-data.js?v=202612281119"></script>
 <script>
   (function () {
     const { $, esc, MODULES } = window.Course;
@@ -450,7 +450,7 @@
       $('[data-gl-list]').innerHTML = shown.map((g) => {
         const m = g.m && moduleOf(g.m);
         return `<article class="card gl-card" id="${g.id}">
-          <div class="gl-meta"><span class="term-cat">${esc(g.cat)}</span>${m ? `<a href="${m.file}">單元 ${m.id.slice(1)} ${esc(m.title)} →</a>` : ''}</div>
+          <div class="gl-meta"><span class="term-cat">${esc(g.cat)}</span>${m ? `<a href="${m.file}">單元 ${m.no} ${esc(m.title)} →</a>` : ''}</div>
           <h3>${esc(g.term)}</h3>
           <p>${esc(g.plain)}</p>
           ${g.like ? `<p class="term-like">💡 ${esc(g.like)}</p>` : ''}
@@ -476,7 +476,7 @@
     if (back) {
       const el = $('[data-gl-back]');
       el.hidden = false;
-      el.innerHTML = `<a class="btn btn-sm" href="${back.file}">← 回到單元 ${back.id.slice(1)}：${esc(back.title)}</a>`;
+      el.innerHTML = `<a class="btn btn-sm" href="${back.file}">← 回到單元 ${back.no}：${esc(back.title)}</a>`;
     }
     // 從單元裡的「所有名詞」連過來時，捲到那個詞
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView({ block: 'center' });

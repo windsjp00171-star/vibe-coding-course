@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>做出你的工具與結業｜Vibe Coding 實戰課</title>
-  <meta name="description" content="Vibe Coding 實戰課結業：課中把自己的題目做出來並上線，再加上總測驗 80 分，就能列印結業證明。">
+  <meta name="description" content="Vibe Coding 實戰課結業：把自己的題目做出來並上線，再加上總測驗 80 分，就能列印結業證明。">
   <!-- 分享到 LINE／Facebook 時的預覽（標題、說明、圖） -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="EMMARK Vibe Coding 實戰課">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="做出你的工具與結業｜Vibe Coding 實戰課">
-  <meta property="og:description" content="Vibe Coding 實戰課結業：課中把自己的題目做出來並上線，再加上總測驗 80 分，就能列印結業證明。">
+  <meta property="og:description" content="Vibe Coding 實戰課結業：把自己的題目做出來並上線，再加上總測驗 80 分，就能列印結業證明。">
   <meta property="og:url" content="https://windsjp00171-star.github.io/vibe-coding-course/modules/09-final.html">
   <link rel="canonical" href="https://windsjp00171-star.github.io/vibe-coding-course/modules/09-final.html">
   <meta property="og:image" content="https://windsjp00171-star.github.io/vibe-coding-course/assets/img/og-course.jpg">
@@ -20,20 +20,41 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/course.css?v=202612281048">
-  <link rel="stylesheet" href="../assets/css/final.css?v=202612281048">
+  <link rel="stylesheet" href="../assets/css/course.css?v=202612281119">
+  <link rel="stylesheet" href="../assets/css/final.css?v=202612281119">
 </head>
 <body data-module="m9" data-base="../">
 <header data-course-header></header>
 
 <main class="wrap">
   <section class="module-hero slide">
-    <span class="eyebrow"><b>09</b> 結業</span>
+    <span class="eyebrow"><b>12</b> 結業</span>
     <h1>最後一哩：<br>做出<em>你自己的工具</em></h1>
-    <p class="lead">這門課的結業作品，是你從單元 01 開始想的那個題目。單元 10 已經裝好有登入、有門禁的登記系統，課中再用 90 分鐘把它改成你的題目、放上網路，然後上台發表。結業證明要三樣都有：<b>上線的作品</b>、<b>上線前檢查</b>、<b>總測驗 80 分</b>。</p>
+    <p class="lead">這門課的結業作品，是你從單元 1 開始想的那個題目。單元 10 已經裝好有登入、有門禁的登記系統，現在用 90 分鐘把它改成你的題目、放上網路，然後上台發表。結業證明要三樣都有：<b>上線的作品</b>、<b>上線前檢查</b>、<b>總測驗 80 分</b>。</p>
+    <p class="make-jump screen-only"><a class="btn btn-primary" href="#make">先做再說，5 分鐘 ↓</a></p>
     <div class="meta-row">
-      <span class="phase phase-pre">課前 總測驗 約 15 分</span>
-      <span class="phase phase-in">課中 做出你的工具＋成果發表 約 150 分</span>
+      <span class="phase phase-in">先做再說 約 5 分</span>
+      <span class="phase phase-in">上課一起做 約 150 分</span>
+      <span class="phase phase-pre">想多懂一點 約 15 分</span>
+    </div>
+  </section>
+
+  <section class="slide" id="make" data-tour="make">
+    <div class="section-head"><span class="section-num">做</span>
+      <div><span class="kicker mode mode-play">先做再說．5 分鐘</span><h2>先砍到只剩三件事</h2><p>用免費版的 Claude 就可以，不用付錢。</p></div></div>
+    <div class="card make-card">
+      <ol class="make-steps">
+        <li>把下面這段貼給 Claude。</li>
+        <li>它列的三件事，你不同意就改。</li>
+        <li>抄在紙上。今天只做這三件。</li>
+      </ol>
+      <pre class="gen-out" id="make-prompt">我今天只有 90 分鐘，要把「<span data-tool>聚餐點餐單</span>」做到可以給別人用。
+請先問我現在做到哪裡，然後幫我砍到只剩最重要的三件事，照順序排，每件估一下要幾分鐘。
+其他的列在「以後再說」。</pre>
+      <p><button type="button" class="btn btn-primary" data-copy="#make-prompt">📋 複製這段話</button></p>
+      <p class="make-ok"><b>做到這樣就成功：</b>紙上有三件事，加起來不超過 90 分鐘。</p>
+      <details><summary>卡住了？</summary><p>三件事都很大：跟它說「每一件再切小一點，30 分鐘內做得完」。</p></details>
+      <p class="make-done screen-only"><button type="button" class="btn" data-make-done aria-pressed="false">我做出來了</button> <span data-make-msg aria-live="polite"></span></p>
     </div>
   </section>
 
@@ -45,20 +66,20 @@
 
   <section class="slide" id="build" data-tour="build">
     <div class="section-head"><span class="section-num">02</span>
-      <div><span class="kicker mode mode-class">課中．90 分</span><h2>做出你的工具</h2><p>用這門課學到的方法，把你的題目做出<b>第一版</b>。不求完美，求「真的有人打得開、用得了」。</p></div></div>
+      <div><span class="kicker mode mode-class">上課．90 分</span><h2>做出你的工具</h2><p>用這門課學到的方法，把你的題目做出<b>第一版</b>。不求完美，求「真的有人打得開、用得了」。</p></div></div>
     <div class="ws-how card">
       <p><b>怎麼分組</b>三人一組互相幫忙，但每個人做自己的題目</p>
-      <p><b>要準備</b>單元 01 的題目卡、單元 10 裝好的登記系統（或你自己的專案）、你的 CLAUDE.md</p>
+      <p><b>要準備</b>單元 1 的題目卡、單元 10 裝好的登記系統（或你自己的專案）、你的 CLAUDE.md</p>
       <p><b>做完要交出</b>一個別人打得開的網址，並在下面登記</p>
-      <p class="muted">你的題目不需要存別人的資料（例如報表整理器、計算機）？不用範本也可以，照單元 05 的方式做。卡住超過 10 分鐘就舉手，或請同組的人看一下。講師會巡場。</p>
+      <p class="muted">你的題目不需要存別人的資料（例如報表整理器、計算機）？不用範本也可以，照單元 3 的方式做。卡住超過 10 分鐘就舉手，或請同組的人看一下。講師會巡場。</p>
     </div>
     <div class="workshop">
-      <p><span class="phase phase-in">課中．約 90 分</span></p>
+      <p><span class="phase phase-in">上課．約 90 分</span></p>
       <ol>
         <li><span class="time">0–10 分</span>打開單元 10 的登記系統，確認 CLAUDE.md 還在；用<b>規劃模式</b>請 Claude Code 讀你的題目卡，列出「第一版只做哪三件事」（例如：改欄位、改說明、加一個管理者）。多的先放進「之後再做」。</li>
         <li><span class="time">10–55 分</span>一次一小步：做一件事 → 自己打開來試 → 沒問題就請它存檔、push。每做完一件，在題目卡上打一個勾。<b>要改 setup.sql（權限）之前，一定先請它用白話說明誰會多什麼權限。</b></li>
         <li><span class="time">55–70 分</span>用自己的手機打開一次；請同組的人用<b>他的 Email</b> 登入、填一筆，確認他看不到你的資料。</li>
-        <li><span class="time">70–85 分</span>開一個新對話，跑一次全域稽核（單元 08），先處理最嚴重的那一項；再按一次「下載備份」。</li>
+        <li><span class="time">70–85 分</span>開一個新對話，跑一次全域稽核（單元 9），先處理最嚴重的那一項；再按一次「下載備份」。</li>
         <li><span class="time">85–90 分</span>請它寫一張收工紙條（Session Snapshot），把網址登記在下面。</li>
       </ol>
       <div data-teacher-slot="m9-build"></div>
@@ -109,13 +130,13 @@
 
   <section class="slide" id="growth" data-tour="growth">
     <div class="section-head"><span class="section-num">05</span>
-      <div><h2>上課前 vs 現在</h2><p>還記得單元 1 拉過的五種能力嗎？現在再拉一次，看看自己走了多遠。</p></div></div>
+      <div><h2>第一堂 vs 現在</h2><p>還記得單元 1 拉過的五種能力嗎？現在再拉一次，看看自己走了多遠。</p></div></div>
     <div class="split screen-only">
       <div class="card" data-meters-after></div>
       <div class="card" data-growth aria-live="polite"></div>
     </div>
     <div class="print-only card">
-      <table class="compare"><thead><tr><th>能力</th><th>上課前（1–5）</th><th>現在（1–5）</th></tr></thead>
+      <table class="compare"><thead><tr><th>能力</th><th>第一堂（1–5）</th><th>現在（1–5）</th></tr></thead>
         <tbody><tr><td>把需求講清楚</td><td></td><td></td></tr><tr><td>把大事拆成小步驟</td><td></td><td></td></tr><tr><td>看得出哪裡怪怪的</td><td></td><td></td></tr><tr><td>管好密碼和資料</td><td></td><td></td></tr><tr><td>遇到錯誤不慌張</td><td></td><td></td></tr></tbody></table>
     </div>
   </section>
@@ -134,7 +155,7 @@
 
   <section class="slide" id="workshop" data-tour="workshop">
     <div class="section-head"><span class="section-num">07</span>
-      <div><span class="kicker mode mode-class">課中</span><h2>成果發表會</h2><p>每個人三分鐘，讓大家看到你做出了什麼。沒做完也上台：說你做到哪、卡在哪，一樣有收穫。</p></div></div>
+      <div><span class="kicker mode mode-class">上課一起做</span><h2>成果發表會</h2><p>每個人三分鐘，讓大家看到你做出了什麼。沒做完也上台：說你做到哪、卡在哪，一樣有收穫。</p></div></div>
     <div class="ws-how card">
       <p><b>怎麼分組</b>全班</p>
       <p><b>要準備</b>你登記的作品網址，以及你的 CLAUDE.md（上課一路加的規則，就是你的「AI 員工手冊」）</p>
@@ -142,7 +163,7 @@
       <p class="muted">下面是時間表，講師會在每一段開始前說一次。跟不上也沒關係，重點是做出上面那個產出。</p>
     </div>
     <div class="workshop">
-      <p><span class="phase phase-in">課中．約 45 分</span></p>
+      <p><span class="phase phase-in">上課．約 45 分</span></p>
       <ol>
         <li><span class="time">每人 3 分鐘</span>打開自己上線的網址，說三件事：<b>解決了誰的什麼問題</b>、<b>卡最久的地方怎麼過的</b>、<b>Vibe Check 找到什麼問題</b>。有時間的話，給大家看一眼你的 CLAUDE.md。</li>
         <li><span class="time">每人 1 分鐘</span>台下每人用便利貼寫一個「我想借用的點子」，貼給發表者。</li>
@@ -154,16 +175,16 @@
 </main>
 
 <nav data-module-nav></nav>
-<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 09</div></footer>
+<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 12</div></footer>
 
-<script src="../assets/js/lib.js?v=202612281048"></script>
-<script src="../assets/js/quiz-bank.js?v=202612281048"></script>
-<script src="../assets/js/config.js?v=202612281048"></script>
-<script src="../assets/js/core.js?v=202612281048"></script>
-<script src="../assets/js/members.js?v=202612281048"></script>
-<script src="../assets/js/tour.js?v=202612281048"></script>
-<script src="../assets/js/glossary-data.js?v=202612281048"></script>
-<script src="../assets/js/glossary.js?v=202612281048"></script>
-<script src="../assets/js/modules/m9.js?v=202612281048"></script>
+<script src="../assets/js/lib.js?v=202612281119"></script>
+<script src="../assets/js/quiz-bank.js?v=202612281119"></script>
+<script src="../assets/js/config.js?v=202612281119"></script>
+<script src="../assets/js/core.js?v=202612281119"></script>
+<script src="../assets/js/members.js?v=202612281119"></script>
+<script src="../assets/js/tour.js?v=202612281119"></script>
+<script src="../assets/js/glossary-data.js?v=202612281119"></script>
+<script src="../assets/js/glossary.js?v=202612281119"></script>
+<script src="../assets/js/modules/m9.js?v=202612281119"></script>
 </body>
 </html>

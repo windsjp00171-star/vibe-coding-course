@@ -1,4 +1,4 @@
-/* m13.js — 單元 13：LINE 登入 */
+/* m13.js — 單元 15：LINE 登入 */
 (function () {
   'use strict';
   const { $, esc, mountQuiz, renderPrintQuiz, mountOrder, initFlips } = window.Course;
@@ -50,11 +50,12 @@
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'sim', title: '先玩再學', text: '模擬的 Claude Code：跟著情境自己下指令、做判斷，玩壞了按「重來一次」。' },
     { tour: 'flow', title: '登入流程', text: '用「去櫃台換證」的比喻，一步一步看 LINE 登入怎麼運作。' },
     { tour: 'pits', title: '五個隱形的坑', text: '從講師踩過的十個坑裡精選五個，點卡片看原因和解法。' },
     { tour: 'handoff', title: '交接文件', text: '把踩過的坑寫成文件交給 AI，是這個單元最重要的技巧。' },
     { tour: 'workshop', title: '工作坊', text: '課堂上寫一份你自己的交接文件。' },
-    { tour: 'line-session', title: '課後加裝', text: '上完 LINE 場之後，照這一段把 LINE 登入和狀態通知加到單元 10 的登記系統。' },
+    { tour: 'line-session', title: '結業後加裝', text: '上完 LINE 場之後，照這一段把 LINE 登入和狀態通知加到單元 10 的登記系統。' },
   ]);
 })();

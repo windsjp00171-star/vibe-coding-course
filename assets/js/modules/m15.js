@@ -1,4 +1,4 @@
-/* m15.js — 單元 15：推播通知（設計模擬器、正確的權限詢問） */
+/* m15.js — 單元 17：推播通知（設計模擬器、正確的權限詢問） */
 (function () {
   'use strict';
   const { $, esc, mountQuiz, renderPrintQuiz, toast } = window.Course;
@@ -58,6 +58,7 @@
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'designer', title: '推播設計模擬器', text: '一開始故意關掉大部分設計，打開每個開關，看小明這週會收到什麼。' },
     { tour: 'try', title: '親自體驗', text: '按按鈕試發一則通知，體驗「由使用者點擊才詢問」。' },
     { tour: 'twelve', title: '12 個坑', text: '講師推播工具包整理的坑，分成三種失敗的樣子。' },

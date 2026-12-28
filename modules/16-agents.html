@@ -20,17 +20,18 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/course.css?v=202612281048">
-  <link rel="stylesheet" href="../assets/css/electives.css?v=202612281048">
+  <link rel="stylesheet" href="../assets/css/course.css?v=202612281119">
+  <link rel="stylesheet" href="../assets/css/electives.css?v=202612281119">
 </head>
 <body data-module="m16" data-base="../">
 <header data-course-header></header>
 
 <main class="wrap">
   <section class="module-hero slide">
-    <span class="eyebrow"><b>16</b> D 進階選修．AI 的工具箱</span>
+    <span class="eyebrow"><b>18</b> D 進階選修．AI 的工具箱</span>
     <h1>它為什麼能<em>自己動手</em>？<br>Agent、MCP 和 Skill</h1>
     <p class="lead">你已經用 Claude Code 做出東西了。這個單元回頭解釋它背後的四個零件：會自己規劃的 Agent、讓它連上外部工具的 MCP、把你的做事方法打包起來的 Skill，以及讓它定時自己跑的排程。懂了這些，你才知道它的能力邊界在哪，也才知道該在哪裡踩煞車。</p>
+    <p class="make-jump screen-only"><a class="btn btn-primary" href="#make">先做再說，5 分鐘 ↓</a></p>
     <ul class="goals">
       <li>說得出 Agent 跟聊天機器人的差別</li>
       <li>知道 MCP 是什麼、裝之前要注意什麼</li>
@@ -39,11 +40,31 @@
       <li>判斷哪些事適合交給自動排程</li>
     </ul>
     <div class="meta-row">
-      <span class="phase phase-pre">課前自學 約 25 分</span>
-      <span class="phase phase-in">課中工作坊 約 35 分</span>
-      <span class="phase phase-post">課後任務 約 15 分</span>
+      <span class="phase phase-in">先做再說 約 5 分</span>
+      <span class="phase phase-in">上課一起做 約 35 分</span>
+      <span class="phase phase-pre">想多懂一點 約 25 分</span>
+      <span class="phase phase-post">帶回家 約 15 分</span>
     </div>
     <div data-teacher-slot="m16-1"></div>
+  </section>
+
+  <section class="slide" id="make" data-tour="make">
+    <div class="section-head"><span class="section-num">做</span>
+      <div><span class="kicker mode mode-play">先做再說．5 分鐘</span><h2>把一件常做的事，寫成手冊</h2><p>用免費版的 Claude 就可以，不用付錢。</p></div></div>
+    <div class="card make-card">
+      <ol class="make-steps">
+        <li>想一件你每個星期都在做的事，例如整理會議紀錄。</li>
+        <li>把下面這段貼給 Claude，空格填上那件事。</li>
+        <li>開一個新對話，先貼手冊，再請它做一次，看照不照規矩來。</li>
+      </ol>
+      <pre class="gen-out" id="make-prompt">我每個星期都要做這件事：＿＿＿＿。
+請先問我兩個問題，再寫成一份給 AI 看的工作手冊，分成四段：
+什麼時候用、照什麼步驟、不能做什麼、做完怎麼檢查。</pre>
+      <p><button type="button" class="btn btn-primary" data-copy="#make-prompt">📋 複製這段話</button></p>
+      <p class="make-ok"><b>做到這樣就成功：</b>換一個新對話，它照著手冊做出差不多的結果。</p>
+      <details><summary>卡住了？</summary><p>每次結果差很多：把做得好的那一次貼進手冊，當作範例。</p></details>
+      <p class="make-done screen-only"><button type="button" class="btn" data-make-done aria-pressed="false">我做出來了</button> <span data-make-msg aria-live="polite"></span></p>
+    </div>
   </section>
 
   <section class="slide" id="loop" data-tour="loop">
@@ -64,7 +85,7 @@
       <div>
         <div class="analogy">聊天型像顧問：給你建議，事還是你自己做。Agent 像請了一個助理：你說「幫我把這批報名表整理成統計表」，它自己開檔案、算、存檔，做完跟你回報。</div>
         <div class="callout">
-          <b>代價是：</b>它真的會動你的東西。所以 Claude Code 動手前會問「允許嗎？」——那個詢問不是囉唆，是你唯一的煞車（單元 2、單元 7 有練習）。
+          <b>代價是：</b>它真的會動你的東西。所以 Claude Code 動手前會問「允許嗎？」——那個詢問不是囉唆，是你唯一的煞車（單元 6、單元 4 有練習）。
         </div>
       </div>
     </div>
@@ -107,7 +128,7 @@
       <ul>
         <li><b>來源可信嗎？</b>裝一個 MCP 等於讓 AI 多一雙手，來路不明的別裝。</li>
         <li><b>它會拿到什麼權限？</b>能不能刪資料、能不能花錢、能不能寄信給別人。</li>
-        <li><b>它讀到的內容也可能在騙 AI。</b>網頁和文件裡可以藏指令（單元 7 的提示詞注入），所以權限要給最小的。</li>
+        <li><b>它讀到的內容也可能在騙 AI。</b>網頁和文件裡可以藏指令（單元 4 的提示詞注入），所以權限要給最小的。</li>
       </ul>
     </div>
     <div data-teacher-slot="m16-4"></div>
@@ -142,7 +163,7 @@
       </div>
     </div>
     <div class="callout">
-      <b>為什麼要分開？</b>因為 AI 的「桌子」就那麼大（單元 0）。守則每次都讀，所以要短；SOP 平常收起來，需要時才攤開，這樣既不佔空間，又不會漏步驟。
+      <b>為什麼要分開？</b>因為 AI 的「桌子」就那麼大（單元 2）。守則每次都讀，所以要短；SOP 平常收起來，需要時才攤開，這樣既不佔空間，又不會漏步驟。
     </div>
     <div class="print-only card">
       <h3>✍️ 學習單</h3>
@@ -225,14 +246,14 @@
         <li>你不會去看結果的事——沒人看的自動化，壞了也沒人知道</li></ul></div>
     </div>
     <div class="callout callout-warn">
-      自動排程最常見的坑是<b>時區</b>：平台大多用國際標準時間，台灣快 8 小時，設錯就會在半夜跑、半夜發通知（單元 12、15 都踩過這個坑）。
+      自動排程最常見的坑是<b>時區</b>：平台大多用國際標準時間，台灣快 8 小時，設錯就會在半夜跑、半夜發通知（單元 14、17 都踩過這個坑）。
     </div>
     <div data-teacher-slot="m16-7"></div>
   </section>
 
   <section class="slide" id="workshop" data-tour="workshop">
     <div class="section-head"><span class="section-num">08</span>
-      <div><span class="kicker mode mode-class">課中工作坊</span><h2>寫一個你自己的 Skill</h2>
+      <div><span class="kicker mode mode-class">上課一起做</span><h2>寫一個你自己的 Skill</h2>
         <p>挑一件你每個月都要重做一次的雜事，把它變成 AI 可以照做的 SOP。</p></div></div>
     <div class="ws-how card">
       <p><b>怎麼分組</b>個人做，兩人互測</p>
@@ -276,7 +297,7 @@
 
   <section class="slide" id="homework">
     <div class="section-head"><span class="section-num">10</span>
-      <div><span class="phase phase-post">課後任務</span><h2>回家做這三件事</h2></div></div>
+      <div><span class="phase phase-post">帶回家</span><h2>回家做這三件事</h2></div></div>
     <div class="card">
       <ul class="checklist" data-checklist="m16-home">
         <li><label><input type="checkbox" value="skill"> 把工作坊寫的 Skill 草稿，實際請 Claude Code 照做一次，並依它的提問補清楚</label></li>
@@ -288,16 +309,16 @@
 </main>
 
 <nav data-module-nav></nav>
-<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 16　內容以教學為目的簡化，實際功能與設定方式以官方文件為準。</div></footer>
+<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 18　內容以教學為目的簡化，實際功能與設定方式以官方文件為準。</div></footer>
 
-<script src="../assets/js/lib.js?v=202612281048"></script>
-<script src="../assets/js/quiz-bank.js?v=202612281048"></script>
-<script src="../assets/js/config.js?v=202612281048"></script>
-<script src="../assets/js/core.js?v=202612281048"></script>
-<script src="../assets/js/members.js?v=202612281048"></script>
-<script src="../assets/js/tour.js?v=202612281048"></script>
-<script src="../assets/js/glossary-data.js?v=202612281048"></script>
-<script src="../assets/js/glossary.js?v=202612281048"></script>
-<script src="../assets/js/modules/m16.js?v=202612281048"></script>
+<script src="../assets/js/lib.js?v=202612281119"></script>
+<script src="../assets/js/quiz-bank.js?v=202612281119"></script>
+<script src="../assets/js/config.js?v=202612281119"></script>
+<script src="../assets/js/core.js?v=202612281119"></script>
+<script src="../assets/js/members.js?v=202612281119"></script>
+<script src="../assets/js/tour.js?v=202612281119"></script>
+<script src="../assets/js/glossary-data.js?v=202612281119"></script>
+<script src="../assets/js/glossary.js?v=202612281119"></script>
+<script src="../assets/js/modules/m16.js?v=202612281119"></script>
 </body>
 </html>

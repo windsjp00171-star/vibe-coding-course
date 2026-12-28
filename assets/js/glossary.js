@@ -45,7 +45,7 @@
   function moduleLink(id) {
     const m = window.Course?.MODULES.find((x) => x.id === id);
     if (!m || m.id === document.body.dataset.module) return '';
-    return `<a href="${document.body.dataset.base || './'}${m.file}">在單元 ${m.id.slice(1)}「${window.Course.esc(m.title)}」學 →</a>`;
+    return `<a href="${document.body.dataset.base || './'}${m.file}">在單元 ${m.no}「${window.Course.esc(m.title)}」學 →</a>`;
   }
 
   function open(btn) {

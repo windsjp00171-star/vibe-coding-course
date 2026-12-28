@@ -150,7 +150,7 @@ A strictly counted marker set on cool white enamel: black, blue, red, green, and
 - **Blue Marker** (marker-blue): links, structure, section-number circles, analogy frames, focus rings, progress, selected magnets. Its deeper sibling (marker-blue-deep) is the hover state of filled blue magnets; the wash (marker-blue-wash) is the hover ground of header tools.
 
 ### Secondary
-- **Green Marker** (marker-green for text, marker-green-fill for solid fills with white text): correct answers, done states, 課後 phase, OK callouts.
+- **Green Marker** (marker-green for text, marker-green-fill for solid fills with white text): correct answers, done states, 帶回家 phase, OK callouts.
 - **Red Marker** (marker-red for text, marker-red-fill for solid fills): the hand-drawn circle around the h1 key phrase, wrong answers, danger callouts, unread dot, quiz streak.
 
 ### Tertiary
@@ -185,7 +185,7 @@ A strictly counted marker set on cool white enamel: black, blue, red, green, and
 - **Headline** (h2): section titles beside a blue-circled Kalam number.
 - **Title** (h3, print face, 800): card and block subheads.
 - **Body** (print face, line-height 1.75): all reading text; the lead runs 1.1 to 1.32rem at line-height 1.85, max 38em.
-- **Annotation** (WenKai 700, about 1.05rem): short marker notes, such as the goals label, the 課前/課中/課後 meta row, the analogy label, and the note under a section heading.
+- **Annotation** (WenKai 700, about 1.05rem): short marker notes, such as the goals label, the 先做再說／上課一起做／想多懂一點／帶回家 meta row, the analogy label, and the note under a section heading.
 - **Numeral** (Kalam 700): unit number (2rem, underlined 3px in black), section numbers (1.6rem, 1.25rem on mobile), quiz keys, step numbers and stats.
 
 ### Named Rules

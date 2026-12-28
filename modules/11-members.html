@@ -20,28 +20,49 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/course.css?v=202612281048">
-  <link rel="stylesheet" href="../assets/css/electives.css?v=202612281048">
+  <link rel="stylesheet" href="../assets/css/course.css?v=202612281119">
+  <link rel="stylesheet" href="../assets/css/electives.css?v=202612281119">
 </head>
 <body data-module="m11" data-base="../">
 <header data-course-header></header>
 
 <main class="wrap">
   <section class="module-hero slide">
-    <span class="eyebrow"><b>11</b> D 進階選修．會員</span>
+    <span class="eyebrow"><b>13</b> D 進階選修．會員</span>
     <h1>門禁卡證明你是誰，<br><em>樓層權限</em>決定你能去哪</h1>
     <p class="lead">幾乎每個「真的有人在用」的系統都需要會員：誰能報名、誰能看名單、誰能改設定。這個單元不教寫程式，教你怎麼<strong>把會員的規則想清楚</strong>，再交給 Claude Code 去做。</p>
+    <p class="make-jump screen-only"><a class="btn btn-primary" href="#make">先做再說，5 分鐘 ↓</a></p>
     <ul class="goals">
       <li>分清楚「登入」和「權限」</li>
       <li>依使用者選對登入方式</li>
       <li>設計出不會出事的權限矩陣</li>
     </ul>
     <div class="meta-row">
-      <span class="phase phase-pre">課前自學 約 20 分</span>
-      <span class="phase phase-in">課中工作坊 約 40 分</span>
-      <span class="phase phase-post">課後任務 約 15 分</span>
+      <span class="phase phase-in">先做再說 約 5 分</span>
+      <span class="phase phase-in">上課一起做 約 40 分</span>
+      <span class="phase phase-pre">想多懂一點 約 20 分</span>
+      <span class="phase phase-post">帶回家 約 15 分</span>
     </div>
     <div data-teacher-slot="m11-1"></div>
+  </section>
+
+  <section class="slide" id="make" data-tour="make">
+    <div class="section-head"><span class="section-num">做</span>
+      <div><span class="kicker mode mode-play">先做再說．5 分鐘</span><h2>同一個畫面，換三種身分看</h2><p>用免費版的 Claude 就可以，不用付錢。</p></div></div>
+    <div class="card make-card">
+      <ol class="make-steps">
+        <li>把下面這段貼給 Claude。</li>
+        <li>切換三種身分，看看畫面差在哪裡。</li>
+        <li>想一想：哪一個按鈕，訪客絕對不能看到？</li>
+      </ol>
+      <pre class="gen-out" id="make-prompt">請做一個可以操作的示範網頁（artifact）：「<span data-tool>聚餐點餐單</span>」有三種人，訪客、會員、管理者。
+上面放三個按鈕可以切換身分，切換之後，看得到的內容和按鈕要不一樣。
+這只是示範，不用真的做登入。</pre>
+      <p><button type="button" class="btn btn-primary" data-copy="#make-prompt">📋 複製這段話</button></p>
+      <p class="make-ok"><b>做到這樣就成功：</b>你說得出三種人各自能做什麼。</p>
+      <details><summary>卡住了？</summary><p>提醒：這只是畫面上的示範，不是真的門禁。真正的門禁要由資料庫把關。</p></details>
+      <p class="make-done screen-only"><button type="button" class="btn" data-make-done aria-pressed="false">我做出來了</button> <span data-make-msg aria-live="polite"></span></p>
+    </div>
   </section>
 
   <section class="slide" id="authn">
@@ -51,7 +72,7 @@
       <div class="card"><span class="pill pill-brand">登入 Authentication</span><h3>🪪 門禁卡</h3><p>確認「你就是你」。用密碼、Google、LINE……方法很多，目的都一樣：讓系統知道現在是誰在操作。</p></div>
       <div class="card"><span class="pill pill-warn">權限 Authorization</span><h3>🏢 樓層權限</h3><p>確認身分後，決定你能看什麼、改什麼、刪什麼。員工卡刷得進大門，不代表進得了財務室。</p></div>
     </div>
-    <div class="callout callout-warn" style="margin-top:16px"><b>最常見的錯：</b>只做了登入，沒做權限。結果「有登入的人什麼都看得到」。單元 8 講的全域稽核，講師就在自己的系統抓到過這種權限漏洞。</div>
+    <div class="callout callout-warn" style="margin-top:16px"><b>最常見的錯：</b>只做了登入，沒做權限。結果「有登入的人什麼都看得到」。單元 9 講的全域稽核，講師就在自己的系統抓到過這種權限漏洞。</div>
   </section>
 
   <section class="slide" id="methods" data-tour="methods">
@@ -63,7 +84,7 @@
         <tr><th>使用者要記的</th><td>一組密碼</td><td>什麼都不用記</td><td>什麼都不用記</td><td class="hl">什麼都不用記</td></tr>
         <tr><th>適合誰</th><td>習慣上網的人</td><td>有常用信箱的人</td><td>上班族、學生</td><td class="hl">長輩、社區、社團</td></tr>
         <tr><th>忘記密碼客服</th><td>很多</td><td>幾乎沒有</td><td>幾乎沒有</td><td class="hl">幾乎沒有</td></tr>
-        <tr><th>做起來</th><td>要處理重設密碼</td><td>簡單</td><td>要到 Google 申請憑證</td><td class="hl">要申請 LINE 頻道，坑最多（單元 13）</td></tr>
+        <tr><th>做起來</th><td>要處理重設密碼</td><td>簡單</td><td>要到 Google 申請憑證</td><td class="hl">要申請 LINE 頻道，坑最多（單元 15）</td></tr>
         <tr><th>講師用在</th><td>財務系統（有忘記密碼流程）</td><td>—</td><td>這個課程網站</td><td class="hl">報名、每週回報、日記等系統</td></tr>
       </tbody>
     </table></div>
@@ -98,7 +119,7 @@
 
   <section class="slide" id="workshop" data-tour="workshop">
     <div class="section-head"><span class="section-num">06</span>
-      <div><span class="kicker mode mode-class">課中工作坊</span><h2>設計你的題目的會員規則</h2></div></div>
+      <div><span class="kicker mode mode-class">上課一起做</span><h2>設計你的題目的會員規則</h2></div></div>
     <div class="ws-how card">
       <p><b>怎麼分組</b>兩人一組</p>
       <p><b>要準備</b>紙筆或試算表</p>
@@ -106,7 +127,7 @@
       <p class="muted">下面是時間表，講師會在每一段開始前說一次。跟不上也沒關係，重點是做出上面那個產出。</p>
     </div>
     <div class="workshop">
-      <p><span class="phase phase-in">課中．約 40 分</span>　3 人一組，用單元 1 選的題目。</p>
+      <p><span class="phase phase-in">上課．約 40 分</span>　3 人一組，用單元 1 選的題目。</p>
       <ol>
         <li><span class="time">0–10 分</span>列出會用這個系統的所有「身分」（例如：訪客、會員、組長、管理員）。</li>
         <li><span class="time">10–25 分</span>在學習單上畫權限矩陣，再用第 03 段的設計器檢查一次，有紅色警告就改。</li>
@@ -132,7 +153,7 @@
 
   <section class="slide" id="homework">
     <div class="section-head"><span class="section-num">08</span>
-      <div><span class="phase phase-post">課後任務</span><h2>回家練習</h2></div></div>
+      <div><span class="phase phase-post">帶回家</span><h2>回家練習</h2></div></div>
     <div class="card"><ul class="checklist" data-checklist="m11-home">
       <li><label><input type="checkbox" value="matrix"> 把工作坊的權限矩陣寫進 CLAUDE.md，當作專案的固定規則</label></li>
       <li><label><input type="checkbox" value="pending"> 在你的設計裡加上「新帳號預設待開通」</label></li>
@@ -142,18 +163,18 @@
 </main>
 
 <nav data-module-nav></nav>
-<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 11</div></footer>
+<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 13</div></footer>
 
-<script src="../assets/js/lib.js?v=202612281048"></script>
-<script src="../assets/js/quiz-bank.js?v=202612281048"></script>
-<script src="../assets/js/pitfalls-data.js?v=202612281048"></script>
-<script src="../assets/js/config.js?v=202612281048"></script>
-<script src="../assets/js/core.js?v=202612281048"></script>
-<script src="../assets/js/members.js?v=202612281048"></script>
-<script src="../assets/js/tour.js?v=202612281048"></script>
-<script src="../assets/js/glossary-data.js?v=202612281048"></script>
-<script src="../assets/js/glossary.js?v=202612281048"></script>
-<script src="../assets/js/modules/electives.js?v=202612281048"></script>
-<script src="../assets/js/modules/m11.js?v=202612281048"></script>
+<script src="../assets/js/lib.js?v=202612281119"></script>
+<script src="../assets/js/quiz-bank.js?v=202612281119"></script>
+<script src="../assets/js/pitfalls-data.js?v=202612281119"></script>
+<script src="../assets/js/config.js?v=202612281119"></script>
+<script src="../assets/js/core.js?v=202612281119"></script>
+<script src="../assets/js/members.js?v=202612281119"></script>
+<script src="../assets/js/tour.js?v=202612281119"></script>
+<script src="../assets/js/glossary-data.js?v=202612281119"></script>
+<script src="../assets/js/glossary.js?v=202612281119"></script>
+<script src="../assets/js/modules/electives.js?v=202612281119"></script>
+<script src="../assets/js/modules/m11.js?v=202612281119"></script>
 </body>
 </html>

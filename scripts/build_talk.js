@@ -257,7 +257,7 @@ function foot(s, label) {
   });
   s.addText('產出：一張大家都同意、可以公告的查核規則。', { x: M, y: 6.2, w: W - M * 2, h: 0.5, fontFace: FONT, fontSize: 17, bold: true, color: C.brand, align: 'center', margin: 0, isTextBox: true });
   foot(s, '負責人工作坊');
-  s.addNotes('分兩三組討論 8 分鐘，各組念出來，其他人挑漏洞 5 分鐘，最後彙整。\n網站上有規則產生器可以直接產生文字：security.html 的同一套工具在課程單元 19。\n重點：規則要寫「延遲造成的損失由規則承擔，不追究承辦人」，承辦人才敢拒絕。');
+  s.addNotes('分兩三組討論 8 分鐘，各組念出來，其他人挑漏洞 5 分鐘，最後彙整。\n網站上有規則產生器可以直接產生文字：security.html 的同一套工具在課程單元 21。\n重點：規則要寫「延遲造成的損失由規則承擔，不追究承辦人」，承辦人才敢拒絕。');
 }
 
 // ---------- 結尾 ----------

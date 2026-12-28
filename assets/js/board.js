@@ -37,7 +37,7 @@
     host.innerHTML = `
       <form class="card bd-form" data-bd-form data-tour="board-form">
         <label for="bd-text"><b>寫點什麼</b>${name ? '' : '　<span class="muted">（你還沒設定顯示名稱，會顯示成「學員」；到<a href="me.html">我的學習</a>可以改）</span>'}</label>
-        <textarea id="bd-text" name="body" rows="4" maxlength="${MAX}" required placeholder="例如：單元 05 部署完網址打開是 404，有人遇過嗎？"></textarea>
+        <textarea id="bd-text" name="body" rows="4" maxlength="${MAX}" required placeholder="例如：單元 3 部署完網址打開是 404，有人遇過嗎？"></textarea>
         <div class="bd-row"><span class="muted" data-bd-count>0／${MAX}</span>
           <span><button type="button" class="btn btn-ghost btn-sm" data-bd-refresh>重新整理</button>
           <button type="submit" class="btn btn-primary" data-bd-send>送出留言</button></span></div>

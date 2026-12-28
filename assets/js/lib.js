@@ -172,7 +172,7 @@
   const TAIWAN_OFFSET = 8;
   function utcToTaiwan(hour) { return (((hour + TAIWAN_OFFSET) % 24) + 24) % 24; }
 
-  // ---- 推播設計模擬（單元 15）----
+  // ---- 推播設計模擬（單元 17）----
   // 情境：排程每 15 分鐘跑一次；小明週一到週三沒交回報，週四交了。
   const RUNS_PER_DAY = 96;          // 24 小時 × 每小時 4 次
   const RUNS_IN_WINDOW = 44;        // 09:00–20:00 共 11 小時 × 4 次
@@ -296,7 +296,7 @@
     }).join(',')).join('\r\n');
   }
 
-  // ---- 資料整理（單元 17）----
+  // ---- 資料整理（單元 19）----
   // 只做「格式」的整理：去空白、全形轉半形、日期統一。金額一律不動，算錢交給試算表公式。
   const FULLWIDTH_OFFSET = 0xfee0;
 
@@ -328,7 +328,7 @@
     });
   }
 
-  // ---- 指令升級零件（單元 18）----
+  // ---- 指令升級零件（單元 20）----
   const PROMPT_UPGRADES = [
     { id: 'who', label: '說清楚給誰看', line: '讀的人是完全不懂這件事的同事，請用白話寫。' },
     { id: 'format', label: '限制輸出格式', line: '只輸出最後結果，不要說明你的想法，長度控制在 200 字以內。' },
@@ -600,14 +600,14 @@
   // 講師後台「新增／編輯梯次」：把表單的文字轉成資料庫的一列，並擋下明顯填錯的地方。
   // 日期用 toISO 轉（網頁傳 new Date(v).toISOString()），測試可以換成固定的轉法
   const COHORT_KINDS = { core: '實戰課', security: '半日資安課', custom: '客製場次' };
-  // ---- 上課前檢查：四個半天各要先預習哪些單元（和招生頁的課表一致） ----
+  // ---- 四個半天各上哪些單元（和招生頁的課表一致），講師後台用它看誰還沒完成 ----
   const CLASS_SESSIONS = [
-    { key: 'A', label: '半天 A 起步', units: ['m0', 'm1', 'm2', 'm3'] },
-    { key: 'B', label: '半天 B 上線與資安', units: ['m4', 'm5', 'm6', 'm7', 'm8'] },
+    { key: 'A', label: '半天 A 免費動手做', units: ['m1', 'm0', 'm5', 'm7', 'm6'] },
+    { key: 'B', label: '半天 B 升級', units: ['m2', 'm3', 'm4', 'm8'] },
     { key: 'C', label: '半天 C 存資料', units: ['m10'] },
     { key: 'D', label: '半天 D 做出你的工具', units: ['m20'] },
   ];
-  // 小測驗過關才算預習完成；回傳每位學員還沒完成的單元
+  // 小測驗過關才算完成；回傳每位學員還沒完成的單元
   function prepStatus(units, people = [], rows = []) {
     const done = new Set(rows.filter((r) => r.done).map((r) => `${r.user_id}|${r.module_id}`));
     return people.map((u) => ({ id: u.id, name: u.display_name || '（未命名）', missing: units.filter((m) => !done.has(`${u.id}|${m}`)) }));
@@ -617,7 +617,7 @@
   const PROJECT_CHECKS = [
     { key: 'claudemd', label: '專案裡有 CLAUDE.md，而且寫進了你在各單元加的規則' },
     { key: 'secrets', label: '密碼和金鑰都放在 .env，程式和 GitHub 上搜不到' },
-    { key: 'vibecheck', label: '跑過一次全域稽核（單元 08），最嚴重的問題已經處理' },
+    { key: 'vibecheck', label: '跑過一次全域稽核（單元 9），最嚴重的問題已經處理' },
     { key: 'phone', label: '用手機打開網址，主要功能都能用' },
     { key: 'access', label: '用第二個帳號登入過，確認看不到別人的資料和管理者區（沒有存資料的作品可以直接打勾）' },
   ];
@@ -651,7 +651,7 @@
       `1. 打開 ${url}`,
       '2. 按右上角「登入保存進度」，用 Google 帳號登入',
       `3. 在「加入你的班級」輸入加入碼：${code}（用上面的連結打開會自動填好）`,
-      '全部單元不用開通也能看；開通之後，進度會存到雲端，講師也看得到你卡在哪裡。建議上課前先看完第一個單元。有問題直接回覆這則訊息。',
+      '全部單元不用開通也能看；開通之後，進度會存到雲端，講師也看得到你卡在哪裡。上課前不用預習，帶筆電來就好。有問題直接回覆這則訊息。',
     ].join('\n');
   }
 

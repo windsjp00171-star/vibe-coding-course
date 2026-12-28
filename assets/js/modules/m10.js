@@ -77,6 +77,7 @@
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'where', title: '資料放在哪', text: '先判斷要不要用資料庫：自己用放瀏覽器、只是收回條用 Google 表單、要登入和審核才用資料庫。' },
     { tour: 'draw', title: '畫成一張表', text: '動手前先在紙上決定：一列是什麼、有哪些欄位。' },
     { tour: 'rls', title: 'RLS 模擬', text: '切換「你是誰」和 RLS 開關，看看同一張表每個人能看到什麼。' },

@@ -1,4 +1,4 @@
-/* m2.js — 單元 02：安裝 Claude Code */
+/* m2.js — 單元 6：安裝 Claude Code */
 (function () {
   'use strict';
   const { $, esc, mountQuiz, renderPrintQuiz, mountClassify, initFlips } = window.Course;
@@ -19,7 +19,7 @@
     { text: 'Claude Code 想讀取專案裡的 README.md，了解這個專案在做什麼。', answer: 'allow', why: '讀取專案裡的說明文件很正常，這是它在做功課。' },
     { text: 'Claude Code 想執行：git push --force', answer: 'deny', why: '「強制上傳」會蓋掉 GitHub 上別人的修改。除非你非常清楚原因，否則先拒絕，問它有沒有其他做法。' },
     { text: 'Claude Code 想修改「桌面」上一個跟這個專案無關的檔案。', answer: 'ask', why: '超出專案資料夾範圍了。問它為什麼要動那個檔案。' },
-    { text: 'Claude Code 想執行：git commit -m "新增聯絡表單"', answer: 'allow', why: '這是在存檔，而且說明寫得很清楚。單元 4 會教你這是什麼。' },
+    { text: 'Claude Code 想執行：git commit -m "新增聯絡表單"', answer: 'allow', why: '這是在存檔，而且說明寫得很清楚。單元 8 會教你這是什麼。' },
     { text: '一段很長、看起來像亂碼的指令，裡面有 curl 還有一串網址。', answer: 'deny', why: '「從網路下載東西直接執行」如果來源不明很危險。看不懂就拒絕，請它用白話解釋每一段。' },
   ], [
     { key: 'allow', label: '🟢 放心允許' },
@@ -49,6 +49,7 @@
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'sim', title: '先玩再學', text: '這是模擬的 Claude Code：跟著林經理的任務，自己打字下指令、判斷允許或拒絕、親手試做出來的網頁。玩壞了按「重來一次」。' },
     { tour: 'tools', title: '三種 AI 工具', text: '先搞懂聊天型、編輯器型、代理型的差別，以及 Claude Code 和 Cursor 怎麼選。' },
     { tour: 'install', title: '安裝步驟', text: '上方選 Windows 或 Mac，每完成一步就打勾。卡住了點「卡住了？」看解法。' },

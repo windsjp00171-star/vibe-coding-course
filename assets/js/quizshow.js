@@ -19,7 +19,7 @@
 
   // ---------- 設定畫面 ----------
   $('[data-qs-units]').innerHTML = units.map((m) => `
-    <button type="button" class="chip" data-unit="${m.id}" aria-pressed="false">${m.emoji} ${m.id.slice(1)} ${esc(m.title)}</button>`).join('')
+    <button type="button" class="chip" data-unit="${m.id}" aria-pressed="false">${m.emoji} ${m.no} ${esc(m.title)}</button>`).join('')
     + '<button type="button" class="chip" data-unit="all" aria-pressed="false">🎲 全部單元混合</button>';
 
   function refreshCount() {
@@ -88,7 +88,7 @@
     revealed = false;
     const mod = MODULES.find((m) => m.id === q.unit);
     $('[data-qs-progress]').textContent = `第 ${at + 1} ／ ${deck.length} 題`;
-    $('[data-qs-title]').textContent = mod ? `${mod.emoji} 單元 ${mod.id.slice(1)} ${mod.title}` : '';
+    $('[data-qs-title]').textContent = mod ? `${mod.emoji} 單元 ${mod.no} ${mod.title}` : '';
     $('[data-qs-q]').textContent = q.q;
     $('[data-qs-options]').innerHTML = q.options.map((o, i) => `
       <li class="qs-opt" data-opt="${i}"><span class="qs-letter">${'ABCD'[i]}</span><span>${esc(o)}</span></li>`).join('');

@@ -1,4 +1,4 @@
-/* m16.js — 單元 16：Agent、MCP 與 Skill */
+/* m16.js — 單元 18：Agent、MCP 與 Skill */
 (function () {
   'use strict';
   const { $, esc, mountQuiz, renderPrintQuiz, mountOrder, mountClassify, initChecklists } = window.Course;
@@ -60,6 +60,7 @@ ${never}
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'loop', title: 'Agent 的迴圈', text: '想、動手、看結果、修正。把步驟排成正確順序試試看。' },
     { tour: 'mcp', title: 'MCP', text: '讓 AI 連上瀏覽器、資料庫、行事曆的共通插座，裝之前要先想權限。' },
     { tour: 'skill', title: 'Skill', text: '把一種工作的做法打包給 AI，跟 CLAUDE.md 的差別看右邊的表。' },

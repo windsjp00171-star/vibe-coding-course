@@ -16,7 +16,7 @@
         const p = progress[m.id];
         const link = `<a class="btn btn-sm btn-ghost" href="${m.file}">${p?.done ? '複習' : '去上課'}</a>`;
         return `<li class="me-row ${p?.done ? 'is-done' : ''}">
-          <span class="me-num">${m.id.slice(1)}</span>
+          <span class="me-num">${m.no}</span>
           <span aria-hidden="true">${m.emoji}</span>
           <span class="me-title">${esc(m.title)}</span>
           <span class="me-score">${p?.done ? `✅ ${p.best} 分` : p?.best ? `${p.best} 分` : '—'}</span>

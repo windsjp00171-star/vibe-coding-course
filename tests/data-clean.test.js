@@ -1,4 +1,4 @@
-// 單元 17：把亂七八糟的資料交給 AI 整理。
+// 單元 19：把亂七八糟的資料交給 AI 整理。
 // 這裡的清洗規則要跟課程教的一致：整理格式可以放心交給 AI，但「算錢」不行。
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -32,7 +32,7 @@ test('沒勾的項目不會被偷偷改掉', () => {
   assert.equal(rows[0].amount, '1,200');
 });
 
-// 單元 18：把一句話升級成好指令
+// 單元 20：把一句話升級成好指令
 test('每個升級零件都會在改造後的指令裡留下對應的句子', () => {
   const base = '幫我寫公告';
   const out = upgradePrompt(base, ['who', 'format', 'ask']);

@@ -6,30 +6,33 @@
 (function () {
   'use strict';
 
+  // id 是固定的代號（檔名、學習紀錄、資料庫都用它，不能改）；no 是學員看到的單元編號，照上課順序排。
+  // needs：free＝免費版 Claude 就能做；code＝動手的部分需要 Claude Code（付費方案）。
+  // gain：做完這個單元的「先做再說」，學員自己的小工具多了什麼能力。
   const MODULES = [
-    { id: 'm0', part: 'A 起步', emoji: '🧠', title: 'AI 到底在做什麼？', file: 'modules/00-ai-basics.html', minutes: 25, inClass: 25, post: 10, must: ['hallucination', 'kinds', 'limits'], mustMin: 10 },
-    { id: 'm1', part: 'A 起步', emoji: '🚗', title: '什麼是 Vibe Coding？', file: 'modules/01-vibe-coding.html', minutes: 15, inClass: 30, post: 10, must: ['what', 'fit'], mustMin: 8 },
-    { id: 'm2', part: 'A 起步', emoji: '🧰', title: '安裝你的 AI 工程師', file: 'modules/02-install.html', minutes: 15, inClass: 40, post: 10, must: ['plan', 'permission'], mustMin: 8 },
-    { id: 'm3', part: 'A 起步', emoji: '🗣️', title: '怎麼跟 Claude Code 合作', file: 'modules/03-work-with-claude.html', minutes: 25, inClass: 45, post: 20, must: ['parts', 'small-steps', 'claude-md'], mustMin: 12 },
-    { id: 'm4', part: 'B 上線', emoji: '💾', title: 'Git 與 GitHub 白話講', file: 'modules/04-git-github.html', minutes: 20, inClass: 25, post: 15, must: ['git-vs-github', 'claude-git'], mustMin: 8 },
-    { id: 'm5', part: 'B 上線', emoji: '🚀', title: '把作品放上網路', file: 'modules/05-deploy.html', minutes: 20, inClass: 35, post: 15, must: ['static', 'pages'], mustMin: 10 },
-    { id: 'm6', part: 'C 資安與存資料', emoji: '🔑', title: '鑰匙與機密別外流', file: 'modules/06-secrets.html', minutes: 20, inClass: 30, post: 10, must: ['what', 'pack', 'leaked'], mustMin: 10 },
-    { id: 'm7', part: 'C 資安與存資料', emoji: '🛡️', title: 'AI 會被騙：你是門神', file: 'modules/07-ai-attacks.html', minutes: 20, inClass: 35, post: 10, must: ['sim', 'claude-code'], mustMin: 12 },
-    { id: 'm8', part: 'C 資安與存資料', emoji: '🩺', title: '上線前的 Vibe Check', file: 'modules/08-vibe-check.html', minutes: 25, inClass: 35, post: 15, must: ['traps', 'checklist'], mustMin: 10 },
-    { id: 'm10', part: 'C 資安與存資料', emoji: '🗄️', title: '存資料：放在哪、誰看得到', file: 'modules/10-supabase.html', minutes: 25, inClass: 150, post: 20, must: ['where', 'matrix', 'template'], mustMin: 12 },
-    { id: 'm20', part: 'C 資安與存資料', emoji: '🛟', title: '三個月後還救得回來嗎', file: 'modules/20-handover.html', minutes: 20, inClass: 35, post: 15, must: ['pack', 'drill'], mustMin: 10 },
-    { id: 'm9', part: '結業', emoji: '🎓', title: '做出你的工具與結業', file: 'modules/09-final.html', minutes: 15, inClass: 150, post: 0 },
-    { id: 'm11', part: 'D 進階選修', emoji: '🪪', title: '會員系統：註冊、登入、權限', file: 'modules/11-members.html', minutes: 20, inClass: 40, post: 15 },
-    { id: 'm12', part: 'D 進階選修', emoji: '🤖', title: 'LINE AI 小秘書（LINE 場）', file: 'modules/12-line-bot.html', minutes: 20, inClass: 180, post: 30, featured: true },
-    { id: 'm13', part: 'D 進階選修', emoji: '💚', title: 'LINE 登入：免記帳號密碼', file: 'modules/13-line-login.html', minutes: 20, inClass: 35, post: 15 },
-    { id: 'm14', part: 'D 進階選修', emoji: '📱', title: 'PWA：讓網站變成手機 App', file: 'modules/14-pwa.html', minutes: 15, inClass: 35, post: 10 },
-    { id: 'm15', part: 'D 進階選修', emoji: '🔔', title: '推播通知：主動提醒使用者', file: 'modules/15-push.html', minutes: 20, inClass: 30, post: 10 },
-    { id: 'm16', part: 'D 進階選修', emoji: '🧩', title: 'Agent、MCP 與 Skill', file: 'modules/16-agents.html', minutes: 25, inClass: 35, post: 15 },
-    { id: 'm17', part: 'D 進階選修', emoji: '📊', title: 'AI 時代的資料整理', file: 'modules/17-data.html', minutes: 25, inClass: 30, post: 15 },
-    { id: 'm18', part: 'D 進階選修', emoji: '💬', title: '怎麼問出好答案', file: 'modules/18-prompting.html', minutes: 25, inClass: 30, post: 10 },
-    { id: 'm19', part: 'D 進階選修', emoji: '🎭', title: 'AI 詐騙：變臉與變聲', file: 'modules/19-deepfake.html', minutes: 25, inClass: 30, post: 15 },
-    { id: 'm21', part: 'D 進階選修', emoji: '⚖️', title: '這東西能不能用？', file: 'modules/21-compliance.html', minutes: 25, inClass: 35, post: 15 },
-    { id: 'm22', part: 'D 進階選修', emoji: '💸', title: 'AI 要花多少錢', file: 'modules/22-cost.html', minutes: 20, inClass: 30, post: 10 },
+    { id: 'm1', no: 1, part: 'A 免費動手做', emoji: '🚗', title: '用說的，做出第一個小工具', file: 'modules/01-vibe-coding.html', minutes: 15, inClass: 30, post: 10, needs: 'free', gain: '有畫面，按得動' },
+    { id: 'm0', no: 2, part: 'A 免費動手做', emoji: '🧠', title: 'AI 到底在做什麼？', file: 'modules/00-ai-basics.html', minutes: 25, inClass: 25, post: 10, needs: 'free', gain: '有人幫它查證' },
+    { id: 'm5', no: 3, part: 'A 免費動手做', emoji: '🚀', title: '把作品放上網路', file: 'modules/05-deploy.html', minutes: 20, inClass: 35, post: 15, needs: 'free', gain: '有網址，傳得出去' },
+    { id: 'm7', no: 4, part: 'A 免費動手做', emoji: '🛡️', title: 'AI 會被騙：你是門神', file: 'modules/07-ai-attacks.html', minutes: 20, inClass: 35, post: 10, needs: 'free', gain: '不會亂聽別人的指令' },
+    { id: 'm6', no: 5, part: 'A 免費動手做', emoji: '🔑', title: '鑰匙與機密別外流', file: 'modules/06-secrets.html', minutes: 20, inClass: 30, post: 10, needs: 'free', gain: '不會把個資說出去' },
+    { id: 'm2', no: 6, part: 'B 升級', emoji: '🧰', title: '要不要升級？請 AI 住進你的電腦', file: 'modules/02-install.html', minutes: 15, inClass: 40, post: 10, needs: 'code', gain: '知道自己需不需要升級' },
+    { id: 'm3', no: 7, part: 'B 升級', emoji: '🗣️', title: '怎麼跟 Claude Code 合作', file: 'modules/03-work-with-claude.html', minutes: 25, inClass: 45, post: 20, needs: 'code', gain: '有一份清楚的需求' },
+    { id: 'm4', no: 8, part: 'B 升級', emoji: '💾', title: 'Git 與 GitHub 白話講', file: 'modules/04-git-github.html', minutes: 20, inClass: 25, post: 15, needs: 'free', gain: '改壞了救得回來' },
+    { id: 'm8', no: 9, part: 'B 升級', emoji: '🩺', title: '上線前的 Vibe Check', file: 'modules/08-vibe-check.html', minutes: 25, inClass: 35, post: 15, needs: 'code', gain: '被挑過毛病' },
+    { id: 'm10', no: 10, part: 'C 存資料', emoji: '🗄️', title: '存資料：放在哪、誰看得到', file: 'modules/10-supabase.html', minutes: 25, inClass: 150, post: 20, needs: 'code', gain: '記得住資料' },
+    { id: 'm20', no: 11, part: 'C 存資料', emoji: '🛟', title: '三個月後還救得回來嗎', file: 'modules/20-handover.html', minutes: 20, inClass: 35, post: 15, needs: 'code', gain: '有自己的說明書' },
+    { id: 'm9', no: 12, part: '結業', emoji: '🎓', title: '做出你的工具與結業', file: 'modules/09-final.html', minutes: 15, inClass: 150, post: 0, needs: 'code', gain: '可以交給別人用' },
+    { id: 'm11', no: 13, part: 'D 進階選修', emoji: '🪪', title: '會員系統：註冊、登入、權限', file: 'modules/11-members.html', minutes: 20, inClass: 40, post: 15, needs: 'free', gain: '認得出是誰在用' },
+    { id: 'm12', no: 14, part: 'D 進階選修', emoji: '🤖', title: 'LINE AI 小秘書（LINE 場）', file: 'modules/12-line-bot.html', minutes: 20, inClass: 180, post: 30, featured: true, needs: 'code', gain: '聽得懂一句話' },
+    { id: 'm13', no: 15, part: 'D 進階選修', emoji: '💚', title: 'LINE 登入：免記帳號密碼', file: 'modules/13-line-login.html', minutes: 20, inClass: 35, post: 15, needs: 'code', gain: '可以用 LINE 登入' },
+    { id: 'm14', no: 16, part: 'D 進階選修', emoji: '📱', title: 'PWA：讓網站變成手機 App', file: 'modules/14-pwa.html', minutes: 15, inClass: 35, post: 10, needs: 'code', gain: '住進手機桌面' },
+    { id: 'm15', no: 17, part: 'D 進階選修', emoji: '🔔', title: '推播通知：主動提醒使用者', file: 'modules/15-push.html', minutes: 20, inClass: 30, post: 10, needs: 'free', gain: '會提醒人' },
+    { id: 'm16', no: 18, part: 'D 進階選修', emoji: '🧩', title: 'Agent、MCP 與 Skill', file: 'modules/16-agents.html', minutes: 25, inClass: 35, post: 15, needs: 'code', gain: '會照著手冊做事' },
+    { id: 'm17', no: 19, part: 'D 進階選修', emoji: '📊', title: 'AI 時代的資料整理', file: 'modules/17-data.html', minutes: 25, inClass: 30, post: 15, needs: 'free', gain: '看得懂亂七八糟的資料' },
+    { id: 'm18', no: 20, part: 'D 進階選修', emoji: '💬', title: '怎麼問出好答案', file: 'modules/18-prompting.html', minutes: 25, inClass: 30, post: 10, needs: 'free', gain: '會好好介紹自己' },
+    { id: 'm19', no: 21, part: 'D 進階選修', emoji: '🎭', title: 'AI 詐騙：變臉與變聲', file: 'modules/19-deepfake.html', minutes: 25, inClass: 30, post: 15, needs: 'free', gain: '有一道防詐暗號' },
+    { id: 'm21', no: 22, part: 'D 進階選修', emoji: '⚖️', title: '這東西能不能用？', file: 'modules/21-compliance.html', minutes: 25, inClass: 35, post: 15, needs: 'free', gain: '知道界線在哪裡' },
+    { id: 'm22', no: 23, part: 'D 進階選修', emoji: '💸', title: 'AI 要花多少錢', file: 'modules/22-cost.html', minutes: 20, inClass: 30, post: 10, needs: 'free', gain: '算得出要花多少錢' },
   ];
   // 已經做好、可以點進去的單元（其餘在課程地圖上顯示「製作中」）
   const READY = new Set(['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15', 'm16', 'm17', 'm18', 'm19', 'm20', 'm21', 'm22']);
@@ -142,7 +145,7 @@
       'guide-supabase': '圖解：Supabase', 'guide-line': '圖解：LINE Developers', 'guide-vercel': '圖解：Vercel', board: '交流留言板',
     };
     const pageKey = (location.pathname.split('/').pop() || 'index').replace('.html', '') || 'index';
-    const where = current ? `單元 ${current.id.slice(1)}／${MODULES.length}` : (PAGE_NAMES[pageKey] || '課程網站');
+    const where = current ? `單元 ${current.no}／${MODULES.length}` : (PAGE_NAMES[pageKey] || '課程網站');
     host.className = 'site-header';
     host.innerHTML = `
       <div class="teacher-banner" hidden>講師模式：紫色虛線框是教學提示、討論題和時間建議，學員看不到。按 <kbd>P</kbd> 進入投影模式</div>
@@ -221,20 +224,6 @@
     chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
   };
   const ico = (name) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
-
-  // 最低預習：翻轉教室最怕沒預習就進教室，所以告訴沒時間的人「至少看哪幾段」
-  function renderMustRead() {
-    const unit = MODULES.find((m) => m.id === document.body.dataset.module);
-    const row = document.querySelector('.module-hero .meta-row');
-    if (!unit?.must || !row || document.querySelector('.must-read')) return;
-    const links = unit.must.map((id) => {
-      const h = document.querySelector(`#${id} h2`);
-      return h ? `<a href="#${id}">${esc(h.textContent)}</a>` : '';
-    }).filter(Boolean);
-    row.insertAdjacentHTML('afterend', `<div class="callout callout-warn must-read">
-      <b>${ico('clock')}時間不夠？至少看這 ${links.length} 段（約 ${unit.mustMin} 分鐘）</b>：${links.join('、')}，再做<a href="#quiz">隨堂小測驗</a>。
-      其他段落上課時會帶到；真的沒預習也照樣來，工作坊會安排你跟有預習的人同組。</div>`);
-  }
 
   // 單元開頭那排方塊就是「這個單元的目標」，補上標題免得看不懂
   function labelGoals() {
@@ -748,7 +737,7 @@
           li?.classList.remove('is-pop'); void li?.offsetWidth; li?.classList.add('is-pop');
           const host = list.closest('.card') || list;
           sparkBurst(box, 12, host);
-          if (values.length === boxes.length) { toast('🎉 課後任務全部完成！'); confetti(host, 60); }
+          if (values.length === boxes.length) { toast('🎉 帶回家的練習全部完成！'); confetti(host, 60); }
         });
       });
       paint();
@@ -925,6 +914,63 @@
     render(false);
   }
 
+  // ---------- 我的小工具：學員在單元 1 挑一個，之後每個單元的「先做再說」都是在幫它加一項能力 ----------
+  const TOOL_IDEAS = [['🍱', '聚餐點餐單'], ['💰', '記帳小工具'], ['🧹', '值日輪班表'], ['⏳', '倒數計時器']];
+  const DEFAULT_TOOL = TOOL_IDEAS[0][1];
+  const getTool = () => ({ name: '', gains: [], ...(getState().tool || {}) });
+  const saveTool = (patch) => { update({ tool: { ...getTool(), ...patch } }); paintTool(); };
+
+  function paintTool() {
+    const { name, gains } = getTool();
+    $$('[data-tool]').forEach((el) => { el.textContent = name || DEFAULT_TOOL; });
+    $$('[data-tool-pick]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.toolPick === name)));
+    const unit = MODULES.find((m) => m.id === document.body.dataset.module);
+    const btn = $('[data-make-done]');
+    if (btn && unit) {
+      const done = gains.includes(unit.id);
+      btn.setAttribute('aria-pressed', String(done));
+      btn.textContent = done ? '✓ 做出來了' : '我做出來了';
+      $('[data-make-msg]').textContent = done ? `你的「${name || DEFAULT_TOOL}」多了一項能力：${unit.gain}。` : '';
+    }
+    $$('[data-tool-card]').forEach((host) => {
+      const base = document.body.dataset.base || './';
+      const got = MODULES.filter((m) => gains.includes(m.id));
+      const next = MODULES.find((m) => !gains.includes(m.id));
+      host.innerHTML = name || got.length ? `
+        <h3>我的小工具：${esc(name || DEFAULT_TOOL)}</h3>
+        <p>${got.length ? `它現在會 ${got.length} 件事：` : '還沒有能力，從第一個單元開始吧。'}</p>
+        ${got.length ? `<ul class="tool-gains">${got.map((m) => `<li>${esc(m.gain)}</li>`).join('')}</ul>` : ''}
+        ${next ? `<p>下一項：<b>${esc(next.gain)}</b>　<a class="btn btn-sm btn-primary" href="${base}${next.file}#make">去做，5 分鐘 →</a></p>` : '<p><b>全部學會了！</b></p>'}` : `
+        <h3>先挑一個你想做的小工具</h3>
+        <p>整門課都在做同一個東西。每上一個單元，它就多會一件事。</p>
+        <p><a class="btn btn-primary" href="${base}${MODULES[0].file}#make">挑一個，5 分鐘做出來 →</a></p>`;
+    });
+  }
+
+  function initTool() {
+    const picker = $('[data-tool-picker]');
+    if (picker) {
+      picker.innerHTML = `${TOOL_IDEAS.map(([icon, name]) => `<button type="button" class="chip" data-tool-pick="${name}" aria-pressed="false">${icon} ${name}</button>`).join('')}
+        <label class="tool-own">或自己想一個<input type="text" maxlength="16" data-tool-own placeholder="例如：讀書會簽到"></label>`;
+      const own = $('[data-tool-own]', picker);
+      const { name } = getTool();
+      if (name && !TOOL_IDEAS.some(([, n]) => n === name)) own.value = name;
+      picker.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-tool-pick]');
+        if (b) { own.value = ''; saveTool({ name: b.dataset.toolPick }); }
+      });
+      own.addEventListener('input', () => saveTool({ name: own.value.trim() }));
+    }
+    $('[data-make-done]')?.addEventListener('click', (e) => {
+      const id = document.body.dataset.module;
+      const { gains } = getTool();
+      const had = gains.includes(id);
+      saveTool({ gains: had ? gains.filter((x) => x !== id) : [...gains, id] });
+      if (!had) sparkBurst(e.currentTarget, 12, e.currentTarget.closest('.card'));
+    });
+    paintTool();
+  }
+
   // ---------- 複製按鈕：<button data-copy="#目標元素"> ----------
   function initCopy(root = document) {
     root.addEventListener('click', async (e) => {
@@ -934,7 +980,7 @@
       const text = target ? (target.value ?? target.textContent) : '';
       try {
         await navigator.clipboard.writeText(text);
-        toast('已複製，可以貼到 Claude Code 了');
+        toast('已複製，貼給 Claude 就可以了');
         if (target) { target.classList.add('is-copied'); setTimeout(() => target.classList.remove('is-copied'), 900); }
         sparkBurst(btn, 12, btn.closest('.card'));
       } catch { toast('瀏覽器不讓我複製，請手動選取文字'); }
@@ -1012,12 +1058,12 @@
     renderTimer();
     applyMode(getState().mode);
     labelGoals();
-    renderMustRead();
     loadLocalTeacherNotes();
     initFlips();
     markShotCursors();
     initTabs();
     initChecklists();
+    initTool();
     initCopy();
     watchGenOut();
     initReveal();

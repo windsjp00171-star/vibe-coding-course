@@ -1,4 +1,4 @@
-/* m6.js — 單元 06：鑰匙與機密 */
+/* m6.js — 單元 5：鑰匙與機密 */
 (function () {
   'use strict';
   const { $, $$, esc, mountQuiz, renderPrintQuiz, mountClassify, mountOrder } = window.Course;
@@ -22,7 +22,7 @@
     { text: '會員名單.xlsx（真實會員的電話和地址）', answer: 'no', why: '真實個資不能放進程式專案。需要測試資料就請 AI 做「假資料」。' },
   ], [{ key: 'up', label: '⬆️ 可以上傳' }, { key: 'no', label: '🙈 放進禁帶清單' }], { title: '打包行李' });
 
-  // ---------- 找鑰匙：答案由 scanCode 判斷，和單元 8 的體檢器同一套規則 ----------
+  // ---------- 找鑰匙：答案由 scanCode 判斷，和單元 9 的體檢器同一套規則 ----------
   const SPOTS = [
     { name: '聊天機器人', code: [
       "import OpenAI from 'openai';",
@@ -133,6 +133,7 @@
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'sim', title: '先玩再學', text: '模擬的 Claude Code：跟著情境自己下指令、做判斷，玩壞了按「重來一次」。' },
     { tour: 'pack', title: '打包行李', text: '判斷哪些檔案可以上傳到 GitHub、哪些要放進禁帶清單。' },
     { tour: 'spot', title: '找出鑰匙', text: '點出程式碼裡把密碼寫死的那一行。上方可以切換三段程式。' },

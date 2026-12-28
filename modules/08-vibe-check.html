@@ -20,26 +20,47 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/course.css?v=202612281048">
-  <link rel="stylesheet" href="../assets/css/workbench.css?v=202612281048">
+  <link rel="stylesheet" href="../assets/css/course.css?v=202612281119">
+  <link rel="stylesheet" href="../assets/css/workbench.css?v=202612281119">
 </head>
 <body data-module="m8" data-base="../">
 <header data-course-header></header>
 
 <main class="wrap">
   <section class="module-hero slide">
-    <span class="eyebrow"><b>08</b> C 資安．上線前檢查</span>
+    <span class="eyebrow"><b>9</b> B 升級．上線前檢查</span>
     <h1>AI 說「做好了」，<br>你要說「<em>我檢查一下</em>」</h1>
     <p class="lead">Vibe Check 就是上線前的健康檢查。AI 寫的程式常常「看起來能跑」，底下卻藏著漏洞。這個單元給你一套不用看懂程式碼也能做的檢查方法。</p>
+    <p class="make-jump screen-only"><a class="btn btn-primary" href="#make">先做再說，5 分鐘 ↓</a></p>
     <ul class="goals">
       <li>認得 Vibe Coding 最常見的 5 個坑</li>
       <li>會用體檢工具和 AI 稽核找問題</li>
       <li>上線前照著檢查表走一遍</li>
     </ul>
     <div class="meta-row">
-      <span class="phase phase-pre">課前自學 約 25 分</span>
-      <span class="phase phase-in">課中工作坊 約 35 分</span>
-      <span class="phase phase-post">課後任務 約 15 分</span>
+      <span class="phase phase-in">先做再說 約 5 分</span>
+      <span class="phase phase-in">上課一起做 約 35 分</span>
+      <span class="phase phase-pre">想多懂一點 約 25 分</span>
+      <span class="phase phase-post">帶回家 約 15 分</span>
+    </div>
+  </section>
+
+  <section class="slide" id="make" data-tour="make">
+    <div class="section-head"><span class="section-num">做</span>
+      <div><span class="kicker mode mode-play">先做再說．5 分鐘</span><h2>請 AI 當挑剔的客人</h2><p>用免費版的 Claude 就可以，不用付錢。</p></div></div>
+    <div class="card make-card">
+      <ol class="make-steps">
+        <li>把「<span data-tool>聚餐點餐單</span>」的 <code>index.html</code> 拖進 Claude 的對話框（用 Claude Code 的人，直接在專案裡說）。</li>
+        <li>貼上下面這段。</li>
+        <li>三個問題裡挑一個最嚴重的，請它修好。</li>
+      </ol>
+      <pre class="gen-out" id="make-prompt">你是很挑剔的客人，第一次用「<span data-tool>聚餐點餐單</span>」，用的是手機。
+請找出三個最可能讓你用不下去的地方，用白話說，照嚴重程度排。
+先不要改，等我決定。</pre>
+      <p><button type="button" class="btn btn-primary" data-copy="#make-prompt">📋 複製這段話</button></p>
+      <p class="make-ok"><b>做到這樣就成功：</b>你發現了至少一個自己沒想到的問題。</p>
+      <details><summary>卡住了？</summary><p>它只說好話：跟它說「不要客氣，假設你很沒耐心」。</p></details>
+      <p class="make-done screen-only"><button type="button" class="btn" data-make-done aria-pressed="false">我做出來了</button> <span data-make-msg aria-live="polite"></span></p>
     </div>
   </section>
 
@@ -116,7 +137,7 @@
 
   <section class="slide" id="workshop" data-tour="workshop">
     <div class="section-head"><span class="section-num">06</span>
-      <div><span class="kicker mode mode-class">課中工作坊</span><h2>交換 Vibe Check</h2><p>自己的作品自己看不出問題。交換專案，互相當稽核員。</p></div></div>
+      <div><span class="kicker mode mode-class">上課一起做</span><h2>交換 Vibe Check</h2><p>自己的作品自己看不出問題。交換專案，互相當稽核員。</p></div></div>
     <div class="ws-how card">
       <p><b>怎麼分組</b>個人做，兩人互審</p>
       <p><b>要準備</b>你要上線的專案</p>
@@ -124,7 +145,7 @@
       <p class="muted">下面是時間表，講師會在每一段開始前說一次。跟不上也沒關係，重點是做出上面那個產出。</p>
     </div>
     <div class="workshop">
-      <p><span class="phase phase-in">課中．約 35 分</span>　兩人一組，交換網址（和 GitHub repo，如果是公開的）。</p>
+      <p><span class="phase phase-in">上課．約 35 分</span>　兩人一組，交換網址（和 GitHub repo，如果是公開的）。</p>
       <ol>
         <li><span class="time">0–10 分</span><b>第一關</b>：用手機打開對方的網站，照「上線前檢查表」的「使用者」段落實際操作，故意亂填亂按。</li>
         <li><span class="time">10–20 分</span><b>第二關</b>：在自己的專案用第 05 段的稽核指令跑一次，把 Claude Code 的報告存下來。</li>
@@ -149,7 +170,7 @@
 
   <section class="slide" id="homework">
     <div class="section-head"><span class="section-num">08</span>
-      <div><span class="phase phase-post">課後任務</span><h2>回家練習</h2></div></div>
+      <div><span class="phase phase-post">帶回家</span><h2>回家練習</h2></div></div>
     <div class="card"><ul class="checklist" data-checklist="m8-home">
       <li><label><input type="checkbox" value="audit"> 對你的練習專案跑一次全域稽核指令，把報告存成 AUDIT.md</label></li>
       <li><label><input type="checkbox" value="fix"> 挑報告中最嚴重的一個問題，請 Claude Code 修好並存檔</label></li>
@@ -160,18 +181,18 @@
 </main>
 
 <nav data-module-nav></nav>
-<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 08　OWASP 內容依據 OWASP Top 10 for LLM Applications 2025，白話改寫僅供教學。</div></footer>
+<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 9　OWASP 內容依據 OWASP Top 10 for LLM Applications 2025，白話改寫僅供教學。</div></footer>
 
-<script src="../assets/js/lib.js?v=202612281048"></script>
-<script src="../assets/js/quiz-bank.js?v=202612281048"></script>
-<script src="../assets/js/config.js?v=202612281048"></script>
-<script src="../assets/js/core.js?v=202612281048"></script>
-<script src="../assets/js/members.js?v=202612281048"></script>
-<script src="../assets/js/tour.js?v=202612281048"></script>
-<script src="../assets/js/glossary-data.js?v=202612281048"></script>
-<script src="../assets/js/glossary.js?v=202612281048"></script>
-<script src="../assets/js/workbench.js?v=202612281048"></script>
-<script src="../assets/js/sims/m8-launch.js?v=202612281048"></script>
-<script src="../assets/js/modules/m8.js?v=202612281048"></script>
+<script src="../assets/js/lib.js?v=202612281119"></script>
+<script src="../assets/js/quiz-bank.js?v=202612281119"></script>
+<script src="../assets/js/config.js?v=202612281119"></script>
+<script src="../assets/js/core.js?v=202612281119"></script>
+<script src="../assets/js/members.js?v=202612281119"></script>
+<script src="../assets/js/tour.js?v=202612281119"></script>
+<script src="../assets/js/glossary-data.js?v=202612281119"></script>
+<script src="../assets/js/glossary.js?v=202612281119"></script>
+<script src="../assets/js/workbench.js?v=202612281119"></script>
+<script src="../assets/js/sims/m8-launch.js?v=202612281119"></script>
+<script src="../assets/js/modules/m8.js?v=202612281119"></script>
 </body>
 </html>

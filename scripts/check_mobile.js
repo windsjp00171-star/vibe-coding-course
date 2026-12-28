@@ -16,7 +16,7 @@ const { chromium } = require('playwright');
 const { serve, allPages, unlock } = require('./browser_check_lib');
 
 const WIDTH = 375;
-// 故意的、不算問題的：單元 7 藏起來的攻擊示範字、證書與講義這類縮小顯示的列印文件
+// 故意的、不算問題的：單元 4 藏起來的攻擊示範字、證書與講義這類縮小顯示的列印文件
 const IGNORE = '.hidden-text, .cert, .cert-preview, [data-cert], .print-only, .handout-page, .ho-qr, .qt-paper, svg, .fx-sparks, .fx-confetti';
 
 (async () => {

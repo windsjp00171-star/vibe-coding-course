@@ -20,26 +20,46 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/course.css?v=202612281048">
-  <link rel="stylesheet" href="../assets/css/workbench.css?v=202612281048">
+  <link rel="stylesheet" href="../assets/css/course.css?v=202612281119">
+  <link rel="stylesheet" href="../assets/css/workbench.css?v=202612281119">
 </head>
 <body data-module="m5" data-base="../">
 <header data-course-header></header>
 
 <main class="wrap">
   <section class="module-hero slide">
-    <span class="eyebrow"><b>05</b> B 上線．部署</span>
+    <span class="eyebrow"><b>3</b> A 免費動手做．部署</span>
     <h1>從<em>自家廚房</em><br>到<em>開一家店</em></h1>
     <p class="lead">你電腦上的網頁，只有你看得到。「部署」就是把它搬到網路上的主機，給別人一個網址就能打開。這個單元教你選平台、搬上去，以及搬家時最常踩的坑。</p>
+    <p class="make-jump screen-only"><a class="btn btn-primary" href="#make">先做再說，5 分鐘 ↓</a></p>
     <ul class="goals">
       <li>分得出靜態網站和動態網站</li>
       <li>依照需求選一個合適的上線平台</li>
-      <li>把自己的網頁用 GitHub Pages 上線</li>
+      <li>把自己的小工具放上網路，拿到一個網址（免費）</li>
     </ul>
     <div class="meta-row">
-      <span class="phase phase-pre">課前自學 約 20 分</span>
-      <span class="phase phase-in">課中工作坊 約 35 分</span>
-      <span class="phase phase-post">課後任務 約 15 分</span>
+      <span class="phase phase-in">先做再說 約 5 分</span>
+      <span class="phase phase-in">上課一起做 約 35 分</span>
+      <span class="phase phase-pre">想多懂一點 約 20 分</span>
+      <span class="phase phase-post">帶回家 約 15 分</span>
+    </div>
+  </section>
+
+  <section class="slide" id="make" data-tour="make">
+    <div class="section-head"><span class="section-num">做</span>
+      <div><span class="kicker mode mode-play">先做再說．5 分鐘</span><h2>把小工具變成你電腦裡真的檔案</h2><p>用免費版的 Claude 就可以，不用付錢。</p></div></div>
+    <div class="card make-card">
+      <ol class="make-steps">
+        <li>回到單元 1 做「<span data-tool>聚餐點餐單</span>」的那個對話，貼上下面這段。</li>
+        <li>按下載，把 <code>index.html</code> 存到桌面。</li>
+        <li>關掉 Claude。用滑鼠點兩下那個檔案。</li>
+        <li>把檔案用 LINE 傳給一個朋友，問他打不打得開。</li>
+      </ol>
+      <pre class="gen-out" id="make-prompt">請把「<span data-tool>聚餐點餐單</span>」存成一個檔案給我下載，檔名叫 index.html。所有內容都放在這一個檔案裡，不要拆開。</pre>
+      <p><button type="button" class="btn btn-primary" data-copy="#make-prompt">📋 複製這段話</button></p>
+      <p class="make-ok"><b>做到這樣就成功：</b>不開 Claude，點兩下就能用。朋友那邊多半打不開或很難用，這就是為什麼要「上線」。</p>
+      <details><summary>卡住了？</summary><p>找不到對話：在 Claude 左邊的對話紀錄裡找。點兩下跑出一堆程式碼：對檔案按右鍵，選「開啟檔案」，改用 Chrome 或 Edge。</p></details>
+      <p class="make-done screen-only"><button type="button" class="btn" data-make-done aria-pressed="false">我做出來了</button> <span data-make-msg aria-live="polite"></span></p>
     </div>
   </section>
 
@@ -55,17 +75,17 @@
       <div><h2>部署是什麼？</h2></div></div>
     <div class="split">
       <div>
-        <div class="analogy"><strong>自家廚房（本機）：</strong>你做的菜只有家人吃得到。Claude Code 幫你開的預覽網址像 <code>localhost:5173</code>，意思是「這台電腦自己」，別人打不開。</div>
+        <div class="analogy"><strong>自家廚房（本機）：</strong>你做的菜只有家人吃得到。你剛剛存在桌面的 <code>index.html</code> 就是這樣，只有這台電腦打得開。</div>
         <div class="analogy"><strong>開一家店（部署）：</strong>把菜單和廚房搬到大街上的店面（網路主機），給大家一個地址（網址），誰都能來。</div>
       </div>
       <div class="card">
         <h3>整個流程只有三步</h3>
         <ol class="steps" style="padding:0">
-          <li class="step is-on" style="list-style:none">在自己電腦做好、測好</li>
-          <li class="step is-on" style="list-style:none">push 上 GitHub（單元 4 學過）</li>
-          <li class="step is-on" style="list-style:none">上線平台自動從 GitHub 抓下來，給你一個網址</li>
+          <li class="step is-on" style="list-style:none">在自己電腦打開，每個按鈕都按過</li>
+          <li class="step is-on" style="list-style:none">上傳到 GitHub（雲端的檔案櫃）</li>
+          <li class="step is-on" style="list-style:none">GitHub Pages 把它變成網站，給你一個網址</li>
         </ol>
-        <p class="muted" style="margin-top:12px">設定好之後，以後每次 push，網站就會自動更新。這就是為什麼要先學 GitHub。</p>
+        <p class="muted" style="margin-top:12px">設定好之後，以後上傳新的檔案蓋掉舊的，網站就會自動更新。</p>
       </div>
     </div>
   </section>
@@ -104,12 +124,12 @@
   <section class="slide" id="pages" data-tour="pages">
     <div class="section-head"><span class="section-num">04</span>
       <div><h2>用 GitHub Pages 上線（免費）</h2><p>適合靜態網站。這個課程網站就是這樣上線的。</p></div></div>
-    <div data-tabs data-default="say">
+    <div data-tabs data-default="click">
       <div class="tab-row screen-only" role="group" aria-label="選擇方式">
-        <button type="button" data-tab="say">🤖 請 Claude Code 做</button>
-        <button type="button" data-tab="click">🖱️ 自己在網頁上點</button>
+        <button type="button" data-tab="click">🖱️ 自己在網頁上點（免費）</button>
+        <button type="button" data-tab="say">🤖 請 Claude Code 做（單元 6 之後）</button>
       </div>
-      <div data-panel="say">
+      <div data-panel="say" hidden>
         <div class="card">
           <p>在你的專案資料夾對 Claude Code 說：</p>
           <pre class="gen-out" id="pages-prompt">請幫我把這個網站用 GitHub Pages 上線：
@@ -118,17 +138,21 @@
 3. 等它建置完成，給我網址，並確認網址打得開
 每一步做之前先告訴我要做什麼。</pre>
           <p style="margin-top:10px"><button type="button" class="btn btn-primary" data-copy="#pages-prompt">📋 複製</button></p>
-          <p class="muted">注意：免費帳號的 GitHub Pages 需要 repo 設成 Public（公開）。所以<b>絕對不能有密碼在裡面</b>（單元 6）。</p>
+          <p class="muted">注意：免費帳號的 GitHub Pages 需要 repo 設成 Public（公開）。所以<b>絕對不能有密碼在裡面</b>（單元 5）。</p>
         </div>
       </div>
-      <div data-panel="click" hidden>
+      <div data-panel="click">
         <ol class="install-steps">
-          <li><strong class="step-title">打開你在 GitHub 上的 repo</strong>確認網站檔案已經 push 上去，而且首頁檔名是 <code>index.html</code>。</li>
+          <li><strong class="step-title">到 <a href="https://github.com/signup" target="_blank" rel="noopener">github.com</a> 註冊帳號</strong>免費。使用者名稱會出現在你的網址裡，取一個不介意別人看到的。</li>
+          <li><strong class="step-title">按右上角「＋」→「New repository」</strong>名稱用英文，例如 <code>my-tool</code>。選 <b>Public</b>，勾選「Add a README file」，按「Create repository」。</li>
+          <li><strong class="step-title">按「Add file」→「Upload files」</strong>把桌面的 <code>index.html</code> 拖進去，按「Commit changes」。檔名一定要是 <code>index.html</code>。</li>
           <li><strong class="step-title">點上方的「Settings」</strong>再點左邊選單的「Pages」。</li>
           <li><strong class="step-title">在「Branch」選 main，資料夾選 / (root)，按 Save</strong>等一到兩分鐘。</li>
           <li><strong class="step-title">重新整理頁面，上方會出現網址</strong>格式是 <code>https://你的帳號.github.io/repo名稱/</code></li>
           <li><strong class="step-title">用手機打開這個網址</strong>在別的裝置能打開，才算真的上線成功。</li>
         </ol>
+        <p class="callout callout-warn">Public 的意思是<b>全世界都看得到</b>。上傳之前看一眼：裡面不能有密碼、真實姓名和電話（單元 5）。</p>
+        <p class="muted">GitHub 的畫面偶爾會調整，按鈕名稱以網站當下為準。</p>
       </div>
     </div>
   </section>
@@ -165,7 +189,7 @@
       </div></div>
       <div class="flip"><div class="flip-inner">
         <div class="flip-face flip-front"><div class="emoji">🪪</div><h3>部署一直失敗，連試四次</h3><p>一個記帳系統的程式明明沒問題，推上去卻一直部署失敗。存檔紀錄裡連續出現四次「用不同身分重新觸發部署」。</p><span class="flip-hint">點我看解法 ↻</span></div>
-        <div class="flip-face flip-back"><span class="pill pill-danger">原因</span><p>上線平台會檢查「是誰存檔的」。存檔者的帳號跟平台的專案擁有者對不上，平台就拒絕部署。</p><span class="pill pill-ok">學到</span><p>部署失敗時，<b>先打開平台的錯誤紀錄（log）</b>，整段複製貼給 Claude Code：「這是部署錯誤，請用白話說明原因」。不要瞎猜。</p></div>
+        <div class="flip-face flip-back"><span class="pill pill-danger">原因</span><p>上線平台會檢查「是誰存檔的」。存檔者的帳號跟平台的專案擁有者對不上，平台就拒絕部署。</p><span class="pill pill-ok">學到</span><p>部署失敗時，<b>先打開平台的錯誤紀錄（log）</b>，整段複製貼給 Claude：「這是部署錯誤，請用白話說明原因」。不要瞎猜。</p></div>
       </div></div>
       <div class="flip"><div class="flip-inner">
         <div class="flip-face flip-front"><div class="emoji">📦</div><h3>什麼都沒改，網站自己壞了</h3><p>PitchPal 放在 Hugging Face 上好好的，某天突然啟動不了，卡在載入畫面。</p><span class="flip-hint">點我看解法 ↻</span></div>
@@ -184,34 +208,33 @@
     <div class="card screen-only" data-order></div>
     <div class="print-only card">
       <h3>✍️ 上線順序（填入 1～6）</h3>
-      <p>（　）push 到 GitHub　（　）在自己電腦測試　（　）用手機打開網址實測</p>
-      <p>（　）存檔 commit　（　）平台自動部署　（　）請朋友試用、回報問題</p>
+      <p>（　）上傳到 GitHub　（　）在自己電腦測試　（　）用手機打開網址實測</p>
+      <p>（　）檢查沒有密碼和個資　（　）平台自動上線　（　）請朋友試用、回報問題</p>
     </div>
   </section>
 
   <section class="slide" id="workshop" data-tour="workshop">
     <div class="section-head"><span class="section-num">08</span>
-      <div><span class="kicker mode mode-class">課中工作坊</span><h2>30 分鐘上線挑戰</h2><p>先用自我介紹網頁暖身、走一次上線流程，再把<b>你的題目</b>做出第一個畫面，也放上網路。</p></div></div>
+      <div><span class="kicker mode mode-class">上課一起做</span><h2>30 分鐘上線挑戰</h2><p>把<b>你的小工具</b>放上網路，讓同組的人用自己的手機打開。</p></div></div>
     <div class="ws-how card">
       <p><b>怎麼分組</b>個人做，同組互測</p>
-      <p><b>要準備</b>做好的自我介紹網頁、GitHub 帳號、單元 01 的題目卡</p>
-      <p><b>做完要交出</b>你的題目的第一個畫面，真的能用網址打開，並請同組的人用他的手機開一次</p>
+      <p><b>要準備</b>剛剛存在桌面的 <code>index.html</code>、一個收得到信的 Email（註冊 GitHub 用）</p>
+      <p><b>做完要交出</b>你的小工具，真的能用網址打開，並請同組的人用他的手機開一次</p>
       <p class="muted">下面是時間表，講師會在每一段開始前說一次。跟不上也沒關係，重點是做出上面那個產出。</p>
     </div>
     <div class="workshop">
-      <p><span class="phase phase-in">課中．約 35 分</span></p>
+      <p><span class="phase phase-in">上課．約 35 分</span></p>
       <ol>
-        <li><span class="time">0–10 分</span>暖身：用第 04 段的指令請 Claude Code 把自我介紹網頁上線（記得 repo 要 Public，而且裡面沒有任何密碼）。</li>
-        <li><span class="time">10–25 分</span>開一個新資料夾給你的題目，把 CLAUDE.md 放進去。請 Claude Code 照題目卡做出<b>第一個畫面</b>：標題、一句說明、主要的按鈕或表單長什麼樣子。先「看得到」就好，還不用真的能用。做好一樣上線。</li>
-        <li><span class="time">25–30 分</span>把題目的網址貼到課程群組，用<b>手機</b>打開同組兩位的網址，各找一個問題（字太小、按鈕按不到、看不懂要做什麼），留言給對方。</li>
-        <li><span class="time">30–35 分</span>把收到的問題貼給 Claude Code 修好，再 push 一次，看網站自動更新。</li>
+        <li><span class="time">0–10 分</span>註冊 GitHub 帳號，建一個 Public 的 repo（照第 04 段的步驟）。先註冊好的人去幫旁邊的人。</li>
+        <li><span class="time">10–25 分</span>上傳 <code>index.html</code>，打開 GitHub Pages，等一兩分鐘拿到<b>網址</b>。網址打開是 404 的話，先等一下再重新整理。</li>
+        <li><span class="time">25–30 分</span>把網址貼到課程群組，用<b>手機</b>打開同組兩位的網址，各找一個問題（字太小、按鈕按不到、看不懂要做什麼），留言給對方。</li>
+        <li><span class="time">30–35 分</span>把收到的問題貼回 Claude 修好，重新下載、重新上傳，看網站更新。<b>記住這個有點麻煩的感覺</b>，單元 6 會用到。</li>
       </ol>
       <div data-teacher-slot="m5-1"></div>
     </div>
     <div class="print-only card">
       <h3>✍️ 我的網站</h3>
-      <p>自我介紹：<span class="blank" style="min-width:22em"></span></p>
-      <p>我的題目：<span class="blank" style="min-width:22em"></span></p>
+      <p>我的小工具網址：<span class="blank" style="min-width:22em"></span></p>
       <p>同學幫我找到的問題：</p><div class="write-lines"></div>
     </div>
   </section>
@@ -225,28 +248,28 @@
 
   <section class="slide" id="homework">
     <div class="section-head"><span class="section-num">10</span>
-      <div><span class="phase phase-post">課後任務</span><h2>回家練習</h2></div></div>
+      <div><span class="phase phase-post">帶回家</span><h2>回家練習</h2></div></div>
     <div class="card"><ul class="checklist" data-checklist="m5-home">
-      <li><label><input type="checkbox" value="live"> 自我介紹網頁和題目的第一個畫面都已經上線，而且用手機打得開</label></li>
-      <li><label><input type="checkbox" value="update"> 請 Claude Code 改一個地方、push，確認網站在幾分鐘內自動更新</label></li>
-      <li><label><input type="checkbox" value="plan"> 想一想：你的題目需要把資料存起來嗎（靜態還是動態）？如果是動態，會放在哪個平台？寫進題目卡，單元 09 會用到</label></li>
+      <li><label><input type="checkbox" value="live"> 小工具已經上線，而且用手機打得開</label></li>
+      <li><label><input type="checkbox" value="update"> 請 Claude 改一個地方，重新上傳，確認網站在幾分鐘內更新</label></li>
+      <li><label><input type="checkbox" value="plan"> 想一想：你的題目需要把資料存起來嗎（靜態還是動態）？如果是動態，會放在哪個平台？寫進題目卡，單元 12 會用到</label></li>
     </ul></div>
   </section>
 </main>
 
 <nav data-module-nav></nav>
-<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 05　各平台的方案與介面以官方最新說明為準。</div></footer>
+<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 3　各平台的方案與介面以官方最新說明為準。</div></footer>
 
-<script src="../assets/js/lib.js?v=202612281048"></script>
-<script src="../assets/js/quiz-bank.js?v=202612281048"></script>
-<script src="../assets/js/config.js?v=202612281048"></script>
-<script src="../assets/js/core.js?v=202612281048"></script>
-<script src="../assets/js/members.js?v=202612281048"></script>
-<script src="../assets/js/tour.js?v=202612281048"></script>
-<script src="../assets/js/glossary-data.js?v=202612281048"></script>
-<script src="../assets/js/glossary.js?v=202612281048"></script>
-<script src="../assets/js/workbench.js?v=202612281048"></script>
-<script src="../assets/js/sims/m5-ship.js?v=202612281048"></script>
-<script src="../assets/js/modules/m5.js?v=202612281048"></script>
+<script src="../assets/js/lib.js?v=202612281119"></script>
+<script src="../assets/js/quiz-bank.js?v=202612281119"></script>
+<script src="../assets/js/config.js?v=202612281119"></script>
+<script src="../assets/js/core.js?v=202612281119"></script>
+<script src="../assets/js/members.js?v=202612281119"></script>
+<script src="../assets/js/tour.js?v=202612281119"></script>
+<script src="../assets/js/glossary-data.js?v=202612281119"></script>
+<script src="../assets/js/glossary.js?v=202612281119"></script>
+<script src="../assets/js/workbench.js?v=202612281119"></script>
+<script src="../assets/js/sims/m5-ship.js?v=202612281119"></script>
+<script src="../assets/js/modules/m5.js?v=202612281119"></script>
 </body>
 </html>

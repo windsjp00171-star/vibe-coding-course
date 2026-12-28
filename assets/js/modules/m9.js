@@ -1,4 +1,4 @@
-/* m9.js — 單元 09：做出你的工具與結業（作品登記、總測驗、結業證明） */
+/* m9.js — 單元 12：做出你的工具與結業（作品登記、總測驗、結業證明） */
 (function () {
   'use strict';
   const { $, esc, MODULES, getState, update, mountQuiz, mountMeters } = window.Course;
@@ -155,7 +155,7 @@
   startExam();
   renderCert();
 
-  // ---------- 上課前 vs 現在 ----------
+  // ---------- 第一堂 vs 現在 ----------
   function renderGrowth(after) {
     const { rows, hasBefore } = window.CourseLib.compareRatings(getState().selfRating || {}, after);
     const sign = (d) => (d > 0 ? `<b style="color:var(--ok)">▲ ${d}</b>` : d < 0 ? `<b style="color:var(--warn)">▼ ${-d}</b>` : '<span class="muted">持平</span>');
@@ -166,19 +166,20 @@
     const grew = rows.filter((r) => r.delta > 0).length;
     $('[data-growth]').innerHTML = hasBefore
       ? `<h3>你的變化${grew ? `：${grew} 項長大了 🎉` : ''}</h3>
-        <div class="table-wrap"><table class="compare growth-table"><thead><tr><th>能力</th><th>上課前</th><th></th><th>現在</th><th>變化</th></tr></thead><tbody>${rows.map((r) => `
+        <div class="table-wrap"><table class="compare growth-table"><thead><tr><th>能力</th><th>第一堂</th><th></th><th>現在</th><th>變化</th></tr></thead><tbody>${rows.map((r) => `
           <tr><td>${esc(r.name)}</td><td>${stage(r.before)}</td><td class="muted" aria-hidden="true">→</td><td>${stage(r.after)}</td><td>${r.delta === null ? '<span class="muted">單元 1 沒拉</span>' : sign(r.delta)}</td></tr>`).join('')}</tbody></table></div>
         <p class="muted" style="margin-top:10px">分數變低也很正常：知道得越多，越清楚自己還不會什麼。</p>`
-      : '<h3>還沒有起點</h3><p>你在單元 1 沒有拉過這五項，所以這次拉的分數就是你的紀錄。可以回單元 1 補拉「上課前」的感覺，再回來比較。</p>';
+      : '<h3>還沒有起點</h3><p>你在單元 1 沒有拉過這五項，所以這次拉的分數就是你的紀錄。可以回單元 1 補拉「第一堂」的感覺，再回來比較。</p>';
   }
   mountMeters($('[data-meters-after]'), 'selfRatingAfter', renderGrowth);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'review', title: '學習紀錄', text: '十一個必修單元的小測驗成績。沒過的可以點進去重做。' },
-    { tour: 'build', title: '做出你的工具', text: '課中用 90 分鐘把你的題目做出第一版並上線。做完把網址填進「作品登記」，四項檢查都打勾。' },
+    { tour: 'build', title: '做出你的工具', text: '用 90 分鐘把你的題目做出第一版並上線。做完把網址填進「作品登記」，四項檢查都打勾。' },
     { tour: 'exam', title: '總測驗', text: '12 題、80 分過關。每次都會重新抽題、打亂選項。' },
     { tour: 'cert', title: '結業證明', text: '通過總測驗、輸入名字後，就能列印結業證明或存成 PDF。作品登記是選填：有登記會印在證明上，網址要不要公開由你決定。' },
-    { tour: 'growth', title: '上課前 vs 現在', text: '把單元 1 拉過的五種能力再拉一次，右邊會顯示每一項進步了幾分。' },
+    { tour: 'growth', title: '第一堂 vs 現在', text: '把單元 1 拉過的五種能力再拉一次，右邊會顯示每一項進步了幾分。' },
     { tour: 'next', title: '結業之後', text: '明天就能做的五件事，做完打勾。' },
   ]);
 })();

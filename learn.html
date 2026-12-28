@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>課程教材｜Vibe Coding 實戰課</title>
-  <meta name="description" content="給非軟體背景上班族的 Vibe Coding 課程：安裝 Claude Code、Git 與 GitHub、部署上線、AI 資安，翻轉教室互動教材。">
+  <meta name="description" content="給非軟體背景上班族的 Vibe Coding 課程：安裝 Claude Code、Git 與 GitHub、部署上線、AI 資安，先動手做、再講道理的互動教材。">
   <!-- 分享到 LINE／Facebook 時的預覽（標題、說明、圖） -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="EMMARK Vibe Coding 實戰課">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="課程教材｜Vibe Coding 實戰課">
-  <meta property="og:description" content="給非軟體背景上班族的 Vibe Coding 課程：安裝 Claude Code、Git 與 GitHub、部署上線、AI 資安，翻轉教室互動教材。">
+  <meta property="og:description" content="給非軟體背景上班族的 Vibe Coding 課程：安裝 Claude Code、Git 與 GitHub、部署上線、AI 資安，先動手做、再講道理的互動教材。">
   <meta property="og:url" content="https://windsjp00171-star.github.io/vibe-coding-course/learn.html">
   <link rel="canonical" href="https://windsjp00171-star.github.io/vibe-coding-course/learn.html">
   <meta property="og:image" content="https://windsjp00171-star.github.io/vibe-coding-course/assets/img/og-course.jpg">
@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/course.css?v=202612281048">
-  <link rel="stylesheet" href="assets/css/home.css?v=202612281048">
+  <link rel="stylesheet" href="assets/css/course.css?v=202612281119">
+  <link rel="stylesheet" href="assets/css/home.css?v=202612281119">
 </head>
 <body data-base="./">
 <header data-course-header></header>
@@ -33,9 +33,9 @@
     <div>
       <span class="eyebrow">給非工程師的 AI 寫程式課</span>
       <h1>不會寫程式，<br>也能做出<br><em class="rotator" data-rotator>自己的網站</em></h1>
-      <p class="lead"><b>這裡是上課的地方</b>：課前自學的單元、互動練習、小測驗都在下面的課程地圖裡。想知道上課方式、時數與費用，請看<a href="enroll.html">課程介紹</a>。</p>
+      <p class="lead"><b>挑一個你想做的小工具，5 分鐘做出第一版。</b>不用預習、不用付費。之後每上一個單元，它就多會一件事。</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="modules/00-ai-basics.html" data-tour="start" data-continue>從第 0 單元開始 →</a>
+        <a class="btn btn-primary" href="modules/01-vibe-coding.html#make" data-tour="start" data-continue>開始做第一個 →</a>
         <a class="btn btn-ghost" href="enroll.html">課程介紹與報名</a>
         <a class="btn btn-ghost" href="board.html">🗨️ 交流留言板</a>
         <span class="muted" data-progress-text></span>
@@ -57,6 +57,10 @@
     <div class="stat"><b data-count="27">27</b><span>個真實踩過的坑</span></div>
     <div class="stat"><b>0</b><span>行程式要背</span></div>
   </div>
+
+  <section class="slide" id="mytool" data-nav="我的小工具" data-tour="mytool">
+    <div class="card tool-card" data-tool-card></div>
+  </section>
 
   <section class="slide" id="map" data-nav="課程地圖" data-tour="map">
     <div class="section-head"><span class="section-num">⌘</span>
@@ -83,12 +87,12 @@
     </form>
   </section>
 
-  <section class="slide" id="prep" data-nav="上課前準備">
+  <section class="slide" id="prep" data-nav="要準備什麼">
     <div class="section-head"><span class="section-num">?</span>
-      <div><span class="kicker">上課前</span><h2>你需要準備什麼？</h2></div></div>
+      <div><span class="kicker">開始之前</span><h2>你需要準備什麼？</h2></div></div>
     <div class="grid grid-3">
-      <div class="card"><h3>💻 一台電腦</h3><p>Windows 或 Mac 都可以。平板和手機不行，因為要安裝軟體。</p></div>
-      <div class="card"><h3>💳 Claude 付費方案</h3><p>Claude Code 需要 Pro 以上的方案。單元 2 會說明怎麼選。</p></div>
+      <div class="card"><h3>💻 一台電腦</h3><p>Windows 或 Mac 都可以。單元 1 用手機也能做，之後要存檔案，用電腦比較順。</p></div>
+      <div class="card"><h3>🆓 免費的 Claude 帳號</h3><p>單元 1 到 5 用免費版就能做完。要不要升級付費，單元 6 再決定。</p></div>
       <div class="card"><h3>🙋 一個想解決的小問題</h3><p>例如：社團報名表、家庭記帳、公司內部的常見問答頁。有自己的題目，學起來最快。</p></div>
     </div>
   </section>
@@ -119,15 +123,15 @@
 
 <footer class="site-footer"><div class="wrap"><a href="index.html">首頁</a>．<a href="enroll.html">課程介紹與報名</a>．<a href="works.html">學員作品牆</a>．<a href="verify.html">結業證明查證</a>．<a href="security.html">半日資安課</a>．<a href="me.html">我的學習</a>．<a href="quizshow.html">課堂搶答</a>．<a href="glossary.html">名詞小辭典</a>．<a href="teacher.html" data-teacher-only hidden>講師後台</a><a href="privacy.html">隱私權政策</a>．Vibe Coding 實戰課．進度會存在這台電腦的瀏覽器；登入後會同步到雲端，換電腦也能接著學。</div></footer>
 
-<script src="assets/js/lib.js?v=202612281048"></script>
-<script src="assets/js/config.js?v=202612281048"></script>
-<script src="assets/js/core.js?v=202612281048"></script>
-<script src="assets/js/members.js?v=202612281048"></script>
-<script src="assets/js/tour.js?v=202612281048"></script>
-<script src="assets/js/glossary-data.js?v=202612281048"></script>
-<script src="assets/js/glossary.js?v=202612281048"></script>
-<script src="assets/js/home.js?v=202612281048"></script>
-<script src="assets/js/contact.js?v=202612281048"></script>
+<script src="assets/js/lib.js?v=202612281119"></script>
+<script src="assets/js/config.js?v=202612281119"></script>
+<script src="assets/js/core.js?v=202612281119"></script>
+<script src="assets/js/members.js?v=202612281119"></script>
+<script src="assets/js/tour.js?v=202612281119"></script>
+<script src="assets/js/glossary-data.js?v=202612281119"></script>
+<script src="assets/js/glossary.js?v=202612281119"></script>
+<script src="assets/js/home.js?v=202612281119"></script>
+<script src="assets/js/contact.js?v=202612281119"></script>
 <script>
   (function () {
     const { MODULES, getState, esc, $, completedCount } = window.Course;
@@ -150,7 +154,7 @@
           const d = progress[m.id]?.done;
           const cls = [d ? 'is-done' : '', m.id === nextId ? 'is-next' : '', built.has(m.id) ? '' : 'is-soon',
             k && d && progress[list[k - 1].id]?.done ? 'is-linked' : ''].join(' ');
-          const name = `${m.id.slice(1)}．${m.title}${d ? '（已完成）' : m.id === nextId ? '（下一關）' : ''}`;
+          const name = `${m.no}．${m.title}${d ? '（已完成）' : m.id === nextId ? '（下一關）' : ''}`;
           return `<li class="mp-node ${cls}" style="--i:${k}"><a href="${m.file}" title="${esc(name)}" aria-label="${esc(name)}"><span aria-hidden="true">${m.emoji}</span></a>${m.id === nextId ? '<em class="mp-here" aria-hidden="true">下一關</em>' : ''}</li>`;
         }).join('')}</ol></div>`;
     };
@@ -164,9 +168,9 @@
         <ol class="map-list">${MODULES.filter((m) => m.part === part).map((m) => {
           const done = progress[m.id]?.done;
           const ready = built.has(m.id);
-          const inner = `<span class="map-num">${m.id.slice(1)}</span>
+          const inner = `<span class="map-num">${m.no}</span>
             <span class="map-emoji" aria-hidden="true">${m.emoji}</span>
-            <span class="map-title">${esc(m.title)}<small>課前 ${m.minutes} 分${done ? `．最佳 ${progress[m.id].best} 分` : ''}</small></span>
+            <span class="map-title">${esc(m.title)}<small>${m.needs === 'free' ? '免費版可做' : '需要 Claude Code'}${done ? `．最佳 ${progress[m.id].best} 分` : ''}</small></span>
             <span class="map-state">${stateOf(m, done, ready)}</span>`;
           return `<li>${ready ? `<a id="map-${m.id}" class="map-item ${m.featured ? 'is-featured' : ''} ${done ? 'is-done' : ''} ${m.id === nextId ? 'is-next' : ''}" href="${m.file}">${inner}</a>` : `<div class="map-item is-soon">${inner}</div>`}</li>`;
         }).join('')}</ol>
@@ -179,7 +183,7 @@
     document.addEventListener('course:auth', renderMap);
 
     const count = completedCount();
-    $('[data-progress-text]').textContent = count ? `已完成 ${count}／${MODULES.length} 個單元` : `必修的課前自學約 4 小時，可以分次看完；時間不夠的話，每個單元開頭都有「至少看這幾段」，合計約 ${Math.round(MODULES.reduce((n, m) => n + (m.mustMin || 0), 0) / 6) / 10} 小時`;
+    $('[data-progress-text]').textContent = count ? `已完成 ${count}／${MODULES.length} 個單元` : '第一個單元 5 分鐘就能做出東西';
     const next = MODULES.find((m) => !progress[m.id]?.done && built.has(m.id));
     if (count && next) { const a = $('[data-continue]'); a.href = next.file; a.textContent = `繼續：${next.emoji} ${next.title} →`; }
 
@@ -206,14 +210,14 @@
     }
 
     window.Tour.register([
-      { tour: 'start', title: '從這裡開始', text: '第一次來就從單元 0 開始。之後回來，這個按鈕會變成「繼續上次的進度」。' },
-      { tour: 'demo', title: 'Vibe Coding 長這樣', text: '你用一句話說要什麼，Claude Code 動手做、回報每一步。這個視窗只是示意，單元 2 會帶你裝好真的。' },
-      { tour: 'flow', title: '翻轉教室', text: '這門課要先在家自學，上課時做工作坊。每個單元都分成課前、課中、課後三段。' },
+      { tour: 'start', title: '從這裡開始', text: '第一次來就按這裡，5 分鐘做出第一個小工具。之後回來，這個按鈕會變成「繼續上次的進度」。' },
+      { tour: 'demo', title: 'Vibe Coding 長這樣', text: '你用一句話說要什麼，Claude Code 動手做、回報每一步。這個視窗只是示意，單元 6 會帶你裝好真的。' },
+      { tour: 'mytool', title: '我的小工具', text: '你在單元 1 挑的小工具。每做完一個單元的「先做再說」，它就多一項能力，都記在這裡。紀錄只存在這台電腦的瀏覽器。' },
       { tour: 'roles', title: '你和 AI 怎麼分工', text: '程式交給 AI 寫，你負責說清楚、做決定、驗收。這門課教的就是左邊這些能力。' },
       { tour: 'pitfalls', title: '踩坑圖鑑', text: '講師真實踩過的坑，可以玩「看症狀猜原因」。' },
       { tour: 'path', title: '你的關卡路線', text: '每個圓圈是一個單元。做完小測驗過關就會點亮，會閃的那一個是你的下一關，點圓圈可以直接進去。' },
       { tour: 'feedback', title: '意見回饋', text: '試上之後的感想、卡住的地方寫在這裡，只有講師看得到。想跟其他學員聊，到交流留言板。' },
-      { tour: 'map', title: '課程地圖', text: 'A 到 C 是必修，最後在結業單元做出你自己的工具；D 是進階選修（資料庫、LINE、手機 App、防詐騙）。做完小測驗過關的單元會打勾。' },
+      { tour: 'map', title: '課程地圖', text: 'A 段用免費版 Claude 就能做完；B 段開始介紹付費的 Claude Code；C 段存資料，最後結業。D 是進階選修。每個單元下面都寫了要不要付費。做完小測驗過關的單元會打勾。' },
       { tour: 'showcase', title: '講師的作品', text: '這些都是用同一套方法做出來的，還在線上的可以點開來玩。卡片下方告訴你用到的技術在哪個單元學。' },
     ]);
   })();
