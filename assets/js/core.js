@@ -136,7 +136,7 @@
     // 每一頁都要說得出自己是誰。原本每一頁都寫「課程首頁」，
     // 逛起來會分不出「介紹頁」和「教材頁」的差別。
     const PAGE_NAMES = {
-      index: '首頁', learn: '課程教材', enroll: '課程介紹與報名', security: '半日資安課', 'data-guard': '全員資安習慣課', church: 'AI 資安講座',
+      index: '首頁', learn: '課程教材', enroll: '課程介紹與報名', security: '半日資安課', 'data-guard': '全員資安習慣課', talk: 'AI 資安講座', checkup: '團隊程式健檢', privacy: '隱私權政策',
       works: '學員作品牆', verify: '結業證明查證', me: '我的學習', glossary: '名詞小辭典', scan: '金鑰體檢站',
       pitfalls: '踩坑圖鑑', quizshow: '課堂搶答', handout: '紙本講義', teacher: '管理後台', quote: '內訓報價單',
       'guide-supabase': '圖解：Supabase', 'guide-line': '圖解：LINE Developers', 'guide-vercel': '圖解：Vercel', board: '交流留言板',
@@ -147,7 +147,7 @@
     host.innerHTML = `
       <div class="teacher-banner" hidden>講師模式：紫色虛線框是教學提示、討論題和時間建議，學員看不到。按 <kbd>P</kbd> 進入投影模式</div>
       <div class="wrap">
-        <a class="brand" href="${base}learn.html" data-tour="home">
+        <a class="brand" href="${base}index.html" data-tour="home" title="回首頁">
           <span class="brand-mark" aria-hidden="true">V</span>
           <span><span class="brand-org">EMMARK </span>Vibe Coding 實戰課<small>${esc(where)}</small></span>
         </a>
@@ -157,6 +157,7 @@
             <button type="button" data-mode="teacher" aria-pressed="false">講師</button>
           </div>
           <a class="btn btn-sm btn-ghost${pageKey === 'learn' ? ' is-here' : ''}" href="${base}learn.html#map" data-tour="map-link"${pageKey === 'learn' ? ' aria-current="page"' : ''} title="所有單元的清單，可以跳著上">${ico('map')}課程地圖</a>
+          <a class="btn btn-sm btn-ghost${pageKey === 'security' ? ' is-here' : ''}" href="${base}security.html" data-tour="security-link"${pageKey === 'security' ? ' aria-current="page"' : ''} title="半日資安課：防 AI 詐騙，不用電腦、不用寫程式">${ico('shield')}資安課</a>
           <button type="button" class="btn btn-sm btn-ghost" data-action="present" data-tour="present" data-teacher-only hidden title="投影模式（快捷鍵 P）">${ico('screen')}投影</button>
           <button type="button" class="btn btn-sm btn-ghost" data-action="presenter" data-teacher-only hidden title="開一個只有你看得到的提詞視窗：講師提示、下一段、計時（快捷鍵 S）">${ico('mic')}提詞</button>
           <a class="btn btn-sm btn-ghost${pageKey === 'quizshow' ? ' is-here' : ''}" href="${base}quizshow.html" data-tour="quizshow" data-teacher-only hidden${pageKey === 'quizshow' ? ' aria-current="page"' : ''} title="課堂搶答：投影出來，學員舉手作答">${ico('target')}搶答</a>
@@ -185,11 +186,32 @@
     markOverflow();
     refreshProgressBar();
     renderPageNav();
+    trackBarHeights();
+  }
+
+  // 錨點跳轉要讓開頂端固定的列。高度用量的寫進 CSS 變數，不寫死：
+  // 頁首的按鈕會折行、講師模式會多一條橫幅、手機上頁首不固定，寫死的數字一定會跟實際差一截。
+  function trackBarHeights() {
+    const root = document.documentElement;
+    const header = $('.site-header');
+    const nav = $('.page-nav');
+    const measure = () => {
+      const pinned = header && getComputedStyle(header).position === 'sticky';
+      root.style.setProperty('--header-h', `${pinned ? header.offsetHeight : 0}px`);
+      root.style.setProperty('--nav-h', `${nav ? nav.offsetHeight : 0}px`);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(measure);
+      [header, nav].filter(Boolean).forEach((el) => ro.observe(el));
+    }
   }
 
   // 頁首工具的小圖示：白板筆畫的線條圖（取代 emoji，全站同一種粗細）
   const ICONS = {
     map: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+    shield: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/>',
     screen: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/>',
     mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
     target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>',
@@ -275,14 +297,20 @@
     // 捲到哪一段，目錄就標哪一項
     const links = new Map($$('a', host).map((a) => [a.getAttribute('href').slice(1), a]));
     const mark = (id) => links.forEach((a, key) => a.classList.toggle('is-here', key === id));
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((entries) => {
-        const seen = entries.filter((e) => e.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (seen) mark(seen.target.id);
-      }, { rootMargin: '-96px 0px -60% 0px' });
-      items.forEach((item) => { const el = document.getElementById(item.id); if (el) io.observe(el); });
-    }
+    // 看「哪一段的開頭已經捲到固定列底下」，跟錨點停的位置用同一條線，點哪一項就亮哪一項
+    const secs = items.map((item) => document.getElementById(item.id));
+    let queued = false;
+    const update = () => {
+      queued = false;
+      const line = host.getBoundingClientRect().bottom + 40;
+      const atEnd = window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      const passed = secs.filter((sec) => sec.getBoundingClientRect().top <= line);
+      const wanted = atEnd && secs.find((sec) => `#${sec.id}` === location.hash && sec.getBoundingClientRect().top > 0);
+      mark((wanted || passed[passed.length - 1])?.id);
+    };
+    window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener('hashchange', update);
+    update();
   }
 
   // ---------- 投影模式：一段一頁，方向鍵換頁 ----------

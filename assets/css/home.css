@@ -112,7 +112,6 @@ body { position: relative; isolation: isolate; }
 }
 .map-jump a:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-1px); }
 .map-jump small { color: var(--muted); font-weight: 600; font-size: .78rem; }
-.map-part { scroll-margin-top: 130px; }
 
 /* ---------- 關卡路線：完成的單元點亮，下一關閃爍 ---------- */
 .map-path { display: grid; gap: 14px; margin-bottom: 22px; padding: clamp(14px, 3vw, 22px); border-radius: var(--radius-l);
@@ -198,4 +197,3 @@ body { position: relative; isolation: isolate; }
 
 /* 主打的單元（LINE 場）：在一堆選修裡要一眼找得到 */
 .map-item.is-featured { border: 2px solid var(--brand); background: var(--brand-soft); box-shadow: 0 0 0 3px var(--brand-soft); }
-.map-item { scroll-margin-top: 130px; }

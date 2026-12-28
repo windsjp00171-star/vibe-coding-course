@@ -30,15 +30,24 @@
     </div>`;
   }
 
+  // 連不上資料庫 ≠ 沒有梯次。說成「沒有開放」會讓想報名的人直接離開，也沒有人知道系統壞了
+  function offline() {
+    host.innerHTML = `<div class="su-empty">
+      <b>報名系統暫時連不上</b>
+      <p>不是沒有梯次，是系統現在讀不到資料。請過幾分鐘再重新整理；課程單元不受影響，照常可以看。</p>
+    </div>`;
+  }
+
   async function load() {
     if (!window.Members?.enabled) { notReady('（報名系統尚未啟用）'); return; }
     await window.Members.ready; // client 是在這之後才建立的
     const client = window.Members.client;
-    if (!client) { notReady('（報名系統尚未啟用）'); return; }
+    if (!client) { offline(); return; }
     const { data, error } = await client.from('cohorts').select('*').eq('is_open', true).order('sort_order');
     if (error) {
       const needSql = /relation|does not exist|schema cache/i.test(error.message);
-      notReady(needSql ? '（報名資料表尚未建立）' : '');
+      if (needSql) notReady('（報名資料表尚未建立）');
+      else offline();
       return;
     }
     cohorts = data || [];

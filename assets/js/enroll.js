@@ -62,9 +62,11 @@
     if (!window.Members?.enabled) { none(); return; }
     await window.Members.ready;
     const client = window.Members.client;
-    if (!client) { none(); return; }
-    const { data } = await client.from('cohorts').select('name, kind, schedule_text, place, price, capacity, waitlist_enabled, note')
+    const offline = () => { none(); fill('schedule', '現在讀不到梯次資料，請過幾分鐘再重新整理。'); };
+    if (!client) { offline(); return; }
+    const { data, error } = await client.from('cohorts').select('name, kind, schedule_text, place, price, capacity, waitlist_enabled, note')
       .eq('is_open', true).eq('kind', 'core').order('sort_order');
+    if (error) { offline(); return; }
     const list = data || [];
     if (!list.length) { none(); return; }
     const many = list.length > 1;

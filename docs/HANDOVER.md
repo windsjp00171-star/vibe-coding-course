@@ -68,7 +68,7 @@
 | 狀況 | 可能原因 | 怎麼處理 |
 |---|---|---|
 | 網站打不開 | GitHub Pages 暫時故障，或儲存庫被改成私人 | 到 GitHub 的 `vibe-coding-course` → Settings → Pages，確認有開啟 |
-| 網站打得開，但登入、報名、進度都不能用，頁面出現「會員功能載入失敗」 | Supabase 免費方案**一段時間沒人使用會自動暫停** | 登入 Supabase → 選課程專案 → 按「Restore」恢復，等幾分鐘 |
+| 網站打得開，但登入、報名、進度都不能用，頁面出現「會員功能載入失敗」 | Supabase 免費方案**一週沒什麼人使用會自動暫停**。平常由 GitHub 的「資料庫喚醒」每天自動讀幾次資料來避免 | 登入 Supabase → 選課程專案 → 按「Restore」（或「Resume」）恢復，等幾分鐘。再到 GitHub 的 `vibe-coding-course` → Actions →「資料庫喚醒」，看是不是失敗或被停用；被停用就按「Enable workflow」，再按「Run workflow」跑一次 |
 | 按 Google 登入出現錯誤 | Google 登入的設定被改動或過期 | 請懂技術的人對照 `docs/SETUP-MEMBERS.md` 第 3 節檢查 |
 | 學員按「產生可驗證的證書編號」出現「證書功能正在更新」 | 發證書的資料庫函式還沒建立 | 在 Supabase SQL Editor（課程專案）執行 `supabase/fix-security.sql` |
 | 聯絡表單顯示「尚未啟用」 | 資料表還沒建立 | 在 Supabase SQL Editor（課程專案）執行 `supabase/add-contact.sql` |
