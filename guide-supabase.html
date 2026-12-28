@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/course.css?v=202612281048">
-  <link rel="stylesheet" href="assets/css/guide.css?v=202612281048">
+  <link rel="stylesheet" href="assets/css/course.css?v=202612281119">
+  <link rel="stylesheet" href="assets/css/guide.css?v=202612281119">
 </head>
 <body data-base="./">
 <header data-course-header></header>
@@ -48,10 +48,10 @@
       <div><b>Supabase</b>一個雲端服務：幫你放資料（資料庫）、管登入、跑後端小程式。免費方案就夠上課用。</div>
       <div><b>專案（Project）</b>一個系統開一個專案。登記系統一個、小秘書一個，<b>不要混在一起</b>，更不要用到公司或單位的正式專案。</div>
       <div><b>SQL</b>跟資料庫說話的語言。你不用會寫，範本都寫好了，只要「貼上、按 Run」。</div>
-      <div><b>兩把鑰匙</b>公開鑰匙（publishable／anon）可以放網頁；萬能鑰匙（secret／service_role）<b>絕對不能給任何人</b>（單元 06、10）。</div>
+      <div><b>兩把鑰匙</b>公開鑰匙（publishable／anon）可以放網頁；萬能鑰匙（secret／service_role）<b>絕對不能給任何人</b>（單元 5、10）。</div>
       <div><b>Edge Function（後端小程式）</b>放在 Supabase 上跑的程式，需要秘密鑰匙的事在這裡做，網頁看不到鑰匙。登記系統加裝 LINE 登入時才用得到；小秘書的程式放在 Vercel。</div>
     </div>
-    <div class="callout callout-warn" style="margin-top:14px"><b>要準備：</b>一個 GitHub 帳號（單元 04 註冊過的）、大約 30～60 分鐘、一個可以記密碼的地方（密碼管理器或手機的備忘錄都可以，<b>不要記在會公開的地方</b>）。</div>
+    <div class="callout callout-warn" style="margin-top:14px"><b>要準備：</b>一個 GitHub 帳號（單元 3 註冊過的）、大約 30～60 分鐘、一個可以記密碼的地方（密碼管理器或手機的備忘錄都可以，<b>不要記在會公開的地方</b>）。</div>
     <div class="callout callout-ok" style="margin-top:10px"><b>做 LINE 小秘書的人：</b>只要做第 1～4 步和第 6 步。第 3 步貼的是小秘書的 <code>supabase/schema.sql</code>，第 4 步拿的是另一把鑰匙，看清楚那一步的說明。</div>
   </section>
 
@@ -230,7 +230,7 @@
           <li><b>Name</b> 填名稱 ③（例如 <code>LINE_CHANNEL_SECRET</code>，<b>大小寫、底線一個字都不能錯</b>），<b>Value</b> 貼上值</li>
           <li>按 <b>Save</b> ④。範本的 <code>LINE.md</code> 列了要放哪幾把，一把一把加</li>
         </ol>
-        <p class="gd-why">秘密鑰匙放這裡，後端小程式讀得到，網頁、GitHub、別人都看不到（單元 06）。</p>
+        <p class="gd-why">秘密鑰匙放這裡，後端小程式讀得到，網頁、GitHub、別人都看不到（單元 5）。</p>
         <p class="gd-ai">🤖 <b>卡住時對 Claude Code 說：</b>「請讀 LINE.md，列出我要在 Supabase Secrets 新增哪幾個名稱，每一個的值要去哪裡找。只列名稱，不要叫我把值貼給你。」</p>
         <ul class="checklist gd-done" data-checklist="gd-sb-7"><li><label><input type="checkbox" value="done"> 我做完了</label></li></ul>
       </div>
@@ -301,7 +301,7 @@
     <div class="card">
       <ul>
         <li>登記系統：回<a href="modules/10-supabase.html#template">單元 10</a>，照範本 README 繼續</li>
-        <li>LINE 小秘書：接著看 <a href="guide-line.html">圖解：LINE Developers</a> 和 <a href="guide-vercel.html">圖解：Vercel</a>，再回<a href="modules/12-line-bot.html#template">單元 12</a></li>
+        <li>LINE 小秘書：接著看 <a href="guide-line.html">圖解：LINE Developers</a> 和 <a href="guide-vercel.html">圖解：Vercel</a>，再回<a href="modules/12-line-bot.html#template">單元 14</a></li>
       </ul>
     </div>
   </section>
@@ -309,13 +309,13 @@
 
 <footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．圖解設定　示意圖為簡化畫面，按鈕名稱以 Supabase 實際畫面為準。</div></footer>
 
-<script src="assets/js/lib.js?v=202612281048"></script>
-<script src="assets/js/config.js?v=202612281048"></script>
-<script src="assets/js/core.js?v=202612281048"></script>
-<script src="assets/js/members.js?v=202612281048"></script>
-<script src="assets/js/tour.js?v=202612281048"></script>
-<script src="assets/js/glossary-data.js?v=202612281048"></script>
-<script src="assets/js/glossary.js?v=202612281048"></script>
+<script src="assets/js/lib.js?v=202612281119"></script>
+<script src="assets/js/config.js?v=202612281119"></script>
+<script src="assets/js/core.js?v=202612281119"></script>
+<script src="assets/js/members.js?v=202612281119"></script>
+<script src="assets/js/tour.js?v=202612281119"></script>
+<script src="assets/js/glossary-data.js?v=202612281119"></script>
+<script src="assets/js/glossary.js?v=202612281119"></script>
 <script>
   window.Tour.register([
     { tour: 'toc', title: '目錄', text: '點號碼直接跳到那一步。第一次用就從「先認識 5 個名詞」開始。' },

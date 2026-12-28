@@ -1,4 +1,4 @@
-/* m11.js — 單元 11：會員系統（權限矩陣設計器） */
+/* m11.js — 單元 13：會員系統（權限矩陣設計器） */
 (function () {
   'use strict';
   const { $, $$, esc, mountQuiz, renderPrintQuiz } = window.Course;
@@ -85,6 +85,7 @@
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'methods', title: '四種登入方式', text: '依照你的使用者，選一種最順的登入方式。' },
     { tour: 'matrix', title: '權限矩陣設計器', text: '一開始故意放了幾個錯誤設定，試著把紅色警告都修掉。卡住可以按「看建議的設定」。' },
     { tour: 'pits', title: '真實事故', text: '講師的會員系統踩過的坑。' },

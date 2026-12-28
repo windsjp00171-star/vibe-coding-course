@@ -7,7 +7,7 @@
 - 管理者把登記改成「已確認」或「已取消」時，本人會收到 LINE 訊息
 
 **為什麼要多兩支「後端小程式」**
-LINE 登入和推播都要用到**秘密金鑰**（Channel secret、存取權杖），秘密金鑰不能放在網頁裡（單元 06）。
+LINE 登入和推播都要用到**秘密金鑰**（Channel secret、存取權杖），秘密金鑰不能放在網頁裡（單元 5）。
 所以把它們放在 Supabase 的 Edge Functions：程式在 Supabase 的伺服器上跑，金鑰只存在那裡。
 
 - `functions/line-login`：拿 LINE 給的一次性代碼換成登入身分

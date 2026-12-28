@@ -1,4 +1,4 @@
-/* m17.js — 單元 17：AI 時代的資料整理 */
+/* m17.js — 單元 19：AI 時代的資料整理 */
 (function () {
   'use strict';
   const { $, $$, esc, mountQuiz, renderPrintQuiz, initChecklists } = window.Course;
@@ -12,7 +12,7 @@
   });
   const { maskPII, cleanRows } = window.CourseLib;
 
-  // ---------- 個資遮罩（和單元 6 共用同一套規則）----------
+  // ---------- 個資遮罩（和單元 5 共用同一套規則）----------
   const input = $('[data-mask-input]');
   function renderMask() {
     const { masked, found } = maskPII(input.value);
@@ -60,6 +60,7 @@
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'sim', title: '先玩再學', text: '模擬的 Claude Code：跟著情境自己下指令、做判斷，玩壞了按「重來一次」。' },
     { tour: 'fit', title: '能交／不能交', text: '格式整理和分類交給 AI，算錢交給試算表公式。' },
     { tour: 'mask', title: '個資遮罩', text: '貼資料給 AI 之前，先在這裡把電話、Email 換成代號。' },

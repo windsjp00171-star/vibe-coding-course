@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/course.css?v=202612281048">
+  <link rel="stylesheet" href="../assets/css/course.css?v=202612281119">
   <style>
     .hv-layers { display: grid; gap: 12px; }
     .hv-layer { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 14px 18px; border-radius: var(--radius-m); border: 1.5px solid var(--line); background: var(--card); }
@@ -44,9 +44,10 @@
 
 <main class="wrap">
   <section class="module-hero slide">
-    <span class="eyebrow"><b>20</b> C 資安．維運</span>
+    <span class="eyebrow"><b>11</b> C 存資料．維運</span>
     <h1>三個月後，<br>你還<em>救得回來</em>嗎？</h1>
     <p class="lead">做出來、放上線，只是開始。真正會讓人放棄的，是三個月後打開自己的專案看不懂、電腦壞掉才發現備份是空的、或是某個免費服務突然收攤。這個單元把這三件事一次處理掉。</p>
+    <p class="make-jump screen-only"><a class="btn btn-primary" href="#make">先做再說，5 分鐘 ↓</a></p>
     <ul class="goals">
       <li>做得出一份「三個月後的自己看得懂」的交接包</li>
       <li>分得清楚「有備份」和「救得回來」不是同一件事</li>
@@ -54,11 +55,31 @@
       <li>知道服務下架或漲價時，怎麼把東西搬走</li>
     </ul>
     <div class="meta-row">
-      <span class="phase phase-pre">課前自學 約 20 分</span>
-      <span class="phase phase-in">課中工作坊 約 35 分</span>
-      <span class="phase phase-post">課後任務 約 15 分</span>
+      <span class="phase phase-in">先做再說 約 5 分</span>
+      <span class="phase phase-in">上課一起做 約 35 分</span>
+      <span class="phase phase-pre">想多懂一點 約 20 分</span>
+      <span class="phase phase-post">帶回家 約 15 分</span>
     </div>
     <div data-teacher-slot="m20-1"></div>
+  </section>
+
+  <section class="slide" id="make" data-tour="make">
+    <div class="section-head"><span class="section-num">做</span>
+      <div><span class="kicker mode mode-play">先做再說．5 分鐘</span><h2>寫一張紙條，給三個月後的自己</h2><p>用免費版的 Claude 就可以，不用付錢。</p></div></div>
+    <div class="card make-card">
+      <ol class="make-steps">
+        <li>把「<span data-tool>聚餐點餐單</span>」的 <code>index.html</code> 交給 Claude，貼上下面這段。</li>
+        <li>看完之後，把你看不懂的地方圈出來，請它改寫。</li>
+        <li>跟檔案放在同一個資料夾，檔名叫 <code>README</code>。</li>
+      </ol>
+      <pre class="gen-out" id="make-prompt">請幫「<span data-tool>聚餐點餐單</span>」寫一份說明，給三個月後已經忘光的我看。
+只要三段：這是做什麼的、檔案放在哪裡、想改東西要怎麼開始。
+不要用專業名詞。你不知道的地方請留空格，讓我自己填。</pre>
+      <p><button type="button" class="btn btn-primary" data-copy="#make-prompt">📋 複製這段話</button></p>
+      <p class="make-ok"><b>做到這樣就成功：</b>拿給完全沒看過的人，他說得出這是做什麼的。</p>
+      <details><summary>卡住了？</summary><p>寫太長：跟它說「縮成一半」。</p></details>
+      <p class="make-done screen-only"><button type="button" class="btn" data-make-done aria-pressed="false">我做出來了</button> <span data-make-msg aria-live="polite"></span></p>
+    </div>
   </section>
 
   <section class="slide" id="future" data-tour="future">
@@ -86,7 +107,7 @@
         <tbody>
           <tr><th>README.md</th><td>這是什麼、給誰用、怎麼跑起來</td><td>一句話介紹、安裝步驟、上線步驟、聯絡人</td></tr>
           <tr><th>CLAUDE.md</th><td>下次叫 AI 改的時候，要注意什麼</td><td>專案慣例、不能動的東西、踩過的坑</td></tr>
-          <tr><th>commit 訊息</th><td>為什麼改成這樣</td><td>改了什麼＋為什麼（單元 4 練過）</td></tr>
+          <tr><th>commit 訊息</th><td>為什麼改成這樣</td><td>改了什麼＋為什麼（單元 8 練過）</td></tr>
         </tbody>
       </table>
     </div>
@@ -120,7 +141,7 @@
         <li><span class="time">步驟 1</span><span class="step-title">開一個新資料夾</span>不要用原本的專案資料夾。假裝這是一台新電腦。</li>
         <li><span class="time">步驟 2</span><span class="step-title">只用 GitHub 上的東西把它拉下來</span>不准從舊資料夾複製任何檔案。拉不下來的東西，就是你其實沒有備份的東西。</li>
         <li><span class="time">步驟 3</span><span class="step-title">照 README 一步一步跑</span>卡住的地方，就是 README 漏寫的地方——當場補進去。</li>
-        <li><span class="time">步驟 4</span><span class="step-title">補上不在 GitHub 的東西</span>金鑰、環境變數、資料庫內容。這些本來就不該進 GitHub（單元 6），所以要另外記「它們放在哪、怎麼拿」。</li>
+        <li><span class="time">步驟 4</span><span class="step-title">補上不在 GitHub 的東西</span>金鑰、環境變數、資料庫內容。這些本來就不該進 GitHub（單元 5），所以要另外記「它們放在哪、怎麼拿」。</li>
         <li><span class="time">步驟 5</span><span class="step-title">打開來確認真的會動</span>跟正式版對一次。會動，才算演練成功。</li>
       </ol>
     </div>
@@ -164,7 +185,7 @@
 
   <section class="slide" id="workshop" data-tour="workshop">
     <div class="section-head"><span class="section-num">06</span>
-      <div><span class="kicker mode mode-class">課中工作坊</span><h2>做一次真的還原演練</h2><p>用你自己上線的那個作品，當場演練一次。</p></div></div>
+      <div><span class="kicker mode mode-class">上課一起做</span><h2>做一次真的還原演練</h2><p>用你自己上線的那個作品，當場演練一次。</p></div></div>
     <div class="ws-how card">
       <p><b>怎麼分組</b>兩人一組，互相當對方的「三個月後的自己」</p>
       <p><b>要準備</b>你上線的作品、你的 GitHub 帳號、一個空資料夾</p>
@@ -191,7 +212,7 @@
 
   <section class="slide" id="homework">
     <div class="section-head"><span class="section-num">08</span>
-      <div><span class="phase phase-post">課後任務</span><h2>回家做這兩件事</h2></div></div>
+      <div><span class="phase phase-post">帶回家</span><h2>回家做這兩件事</h2></div></div>
     <div class="card">
       <ul class="checklist" data-checklist="m20-home">
         <li><label><input type="checkbox" value="drill"> 在自己的電腦上，完整做一次第 04 段的還原演練</label></li>
@@ -208,16 +229,16 @@
 </main>
 
 <nav data-module-nav></nav>
-<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 20　備份與還原牽涉公司資料時，請先確認公司的相關規定。</div></footer>
+<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 11　備份與還原牽涉公司資料時，請先確認公司的相關規定。</div></footer>
 
-<script src="../assets/js/lib.js?v=202612281048"></script>
-<script src="../assets/js/quiz-bank.js?v=202612281048"></script>
-<script src="../assets/js/config.js?v=202612281048"></script>
-<script src="../assets/js/core.js?v=202612281048"></script>
-<script src="../assets/js/members.js?v=202612281048"></script>
-<script src="../assets/js/tour.js?v=202612281048"></script>
-<script src="../assets/js/glossary-data.js?v=202612281048"></script>
-<script src="../assets/js/glossary.js?v=202612281048"></script>
-<script src="../assets/js/modules/m20.js?v=202612281048"></script>
+<script src="../assets/js/lib.js?v=202612281119"></script>
+<script src="../assets/js/quiz-bank.js?v=202612281119"></script>
+<script src="../assets/js/config.js?v=202612281119"></script>
+<script src="../assets/js/core.js?v=202612281119"></script>
+<script src="../assets/js/members.js?v=202612281119"></script>
+<script src="../assets/js/tour.js?v=202612281119"></script>
+<script src="../assets/js/glossary-data.js?v=202612281119"></script>
+<script src="../assets/js/glossary.js?v=202612281119"></script>
+<script src="../assets/js/modules/m20.js?v=202612281119"></script>
 </body>
 </html>

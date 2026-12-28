@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/course.css?v=202612281048">
+  <link rel="stylesheet" href="assets/css/course.css?v=202612281119">
 </head>
 <body data-base="./">
 <header data-course-header></header>
@@ -53,21 +53,21 @@
 
 <footer class="site-footer"><div class="wrap"><a href="learn.html">回課程首頁</a>．<a href="privacy.html">隱私權政策</a>．Vibe Coding 實戰課</div></footer>
 
-<script src="assets/js/lib.js?v=202612281048"></script>
-<script src="assets/js/config.js?v=202612281048"></script>
-<script src="assets/js/core.js?v=202612281048"></script>
-<script src="assets/js/members.js?v=202612281048"></script>
-<script src="assets/js/tour.js?v=202612281048"></script>
+<script src="assets/js/lib.js?v=202612281119"></script>
+<script src="assets/js/config.js?v=202612281119"></script>
+<script src="assets/js/core.js?v=202612281119"></script>
+<script src="assets/js/members.js?v=202612281119"></script>
+<script src="assets/js/tour.js?v=202612281119"></script>
 <script>
   (function () {
     const { $, $$, esc } = window.Course;
     const { scanCode } = window.CourseLib;
     // 每一種問題對應到教它怎麼修的單元
     const FIX_UNIT = {
-      secret: { file: 'modules/06-secrets.html', name: '單元 06 鑰匙與機密別外流' },
-      shell: { file: 'modules/08-vibe-check.html', name: '單元 08 上線前的 Vibe Check' },
-      sql: { file: 'modules/08-vibe-check.html', name: '單元 08 上線前的 Vibe Check' },
-      package: { file: 'modules/08-vibe-check.html', name: '單元 08 上線前的 Vibe Check' },
+      secret: { file: 'modules/06-secrets.html', name: '單元 5 鑰匙與機密別外流' },
+      shell: { file: 'modules/08-vibe-check.html', name: '單元 9 上線前的 Vibe Check' },
+      sql: { file: 'modules/08-vibe-check.html', name: '單元 9 上線前的 Vibe Check' },
+      package: { file: 'modules/08-vibe-check.html', name: '單元 9 上線前的 Vibe Check' },
     };
     const PRESETS = [
       { name: '🚨 金鑰寫死', code: "import OpenAI from 'openai';\n\nconst openai = new OpenAI({\n  apiKey: \"sk-proj-7890abcdef1234567890\",\n});" },

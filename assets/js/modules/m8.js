@@ -1,4 +1,4 @@
-/* m8.js — 單元 08：上線前的 Vibe Check */
+/* m8.js — 單元 9：上線前的 Vibe Check */
 (function () {
   'use strict';
   const { $, $$, esc, mountQuiz, renderPrintQuiz, initFlips, toast } = window.Course;
@@ -15,10 +15,10 @@
   // ---------- 五個坑 ----------
   const TRAPS = [
     { icon: '📦', t: '幻覺套件', front: 'AI 推薦了一個聽起來很合理、但其實不存在的套件名稱。', back: '壞人會觀察 AI 常編出哪些名字，搶先註冊成有毒的套件。你一安裝就中毒。', fix: '新套件先查官方網站；請 Claude Code 說明套件用途、下載量。' },
-    { icon: '🔑', t: '密碼裸奔', front: '為了「先跑起來」，AI 把金鑰直接寫在程式裡。', back: '一上傳到 GitHub，幾分鐘內就可能被掃描程式撿走。', fix: '單元 6：.env 加 .gitignore，外流就作廢換新。' },
+    { icon: '🔑', t: '密碼裸奔', front: '為了「先跑起來」，AI 把金鑰直接寫在程式裡。', back: '一上傳到 GitHub，幾分鐘內就可能被掃描程式撿走。', fix: '單元 5：.env 加 .gitignore，外流就作廢換新。' },
     { icon: '🧱', t: '看起來能跑的漏洞', front: 'AI 寫的程式功能正常，但沒檢查使用者輸入的內容。', back: '壞人在輸入框打特殊文字，就能把資料庫翻出來（SQL 注入）或在網頁上插入惡意程式。', fix: '稽核指令第 3 點；請 AI 用「參數化查詢」。' },
     { icon: '🚪', t: '門沒鎖', front: '頁面做好了，卻忘了檢查「這個人有沒有權限看」。', back: '只要知道網址，任何人都看得到後台或別人的資料。講師的系統就在稽核時抓到過。', fix: '稽核指令第 2 點；每個頁面都問「誰可以看？」' },
-    { icon: '💣', t: '自動執行危險指令', front: '為了省事，讓 AI 不經同意就自動執行所有指令。', back: 'AI 誤判或被騙時，可能直接刪檔、下載惡意程式。', fix: '單元 7：不要關掉門神，危險動作一定要真人同意。' },
+    { icon: '💣', t: '自動執行危險指令', front: '為了省事，讓 AI 不經同意就自動執行所有指令。', back: 'AI 誤判或被騙時，可能直接刪檔、下載惡意程式。', fix: '單元 4：不要關掉門神，危險動作一定要真人同意。' },
   ];
   $('[data-traps]').innerHTML = TRAPS.map((x) => `
     <div class="flip" style="min-height:250px"><div class="flip-inner">
@@ -60,16 +60,16 @@
 
   // ---------- OWASP LLM Top 10（2025）白話版 ----------
   const OWASP = [
-    { id: 'LLM01', name: '提示詞注入', plain: '在文件或對話裡藏指令，讓 AI 被帶偏。', like: '實習生照著信裡的陌生人指示做事。', unit: '單元 7' },
-    { id: 'LLM02', name: '敏感資訊外洩', plain: 'AI 把不該說的個資、機密說了出來。', like: '櫃台人員把別的客人的資料念給你聽。', unit: '單元 6' },
+    { id: 'LLM01', name: '提示詞注入', plain: '在文件或對話裡藏指令，讓 AI 被帶偏。', like: '實習生照著信裡的陌生人指示做事。', unit: '單元 4' },
+    { id: 'LLM02', name: '敏感資訊外洩', plain: 'AI 把不該說的個資、機密說了出來。', like: '櫃台人員把別的客人的資料念給你聽。', unit: '單元 5' },
     { id: 'LLM03', name: '供應鏈風險', plain: '用到的套件、模型或工具本身有問題。', like: '餐廳進的食材在源頭就被下毒。', unit: '本單元：幻覺套件' },
     { id: 'LLM04', name: '資料與模型被下毒', plain: '壞人在 AI 學習或查詢的資料裡混入錯誤內容。', like: '有人偷偷改了員工訓練手冊。', unit: '' },
     { id: 'LLM05', name: '沒檢查就用 AI 的輸出', plain: '把 AI 產生的內容直接拿去執行或顯示，沒有把關。', like: '秘書寫的公文，主管沒看就蓋章發出去。', unit: '本單元：看起來能跑的漏洞' },
-    { id: 'LLM06', name: '權限給太大', plain: 'AI 代理人能做的事太多，被騙時損失就大。', like: '把公司大小章和保險箱密碼都交給實習生。', unit: '單元 7' },
+    { id: 'LLM06', name: '權限給太大', plain: 'AI 代理人能做的事太多，被騙時損失就大。', like: '把公司大小章和保險箱密碼都交給實習生。', unit: '單元 4' },
     { id: 'LLM07', name: '系統提示詞外洩', plain: '寫給 AI 的內部指示被使用者套出來。', like: '客人問一問，店員就把內部作業手冊拿給他看。', unit: '' },
     { id: 'LLM08', name: '向量資料庫的弱點', plain: 'AI 的「知識庫」沒分好權限，A 客戶查到 B 客戶的文件。', like: '共用檔案櫃沒上鎖，誰都能翻別人的抽屜。', unit: '' },
     { id: 'LLM09', name: '錯誤資訊（幻覺）', plain: 'AI 一本正經地說出錯的內容，大家卻信了。', like: '很有自信但搞錯事實的同事。', unit: '' },
-    { id: 'LLM10', name: '資源無限消耗', plain: '有人讓 AI 一直跑，帳單或主機被拖垮。', like: '有人一直叫外送到你家，全部記在你帳上。', unit: '單元 6：金鑰外流' },
+    { id: 'LLM10', name: '資源無限消耗', plain: '有人讓 AI 一直跑，帳單或主機被拖垮。', like: '有人一直叫外送到你家，全部記在你帳上。', unit: '單元 5：金鑰外流' },
   ];
   $('[data-owasp]').innerHTML = OWASP.map((o) => `
     <div class="card" style="padding:16px 18px"><span class="pill pill-brand">${o.id}</span> <b>${esc(o.name)}</b>
@@ -135,6 +135,7 @@
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'sim', title: '先玩再學', text: '模擬的 Claude Code：跟著情境自己下指令、做判斷，玩壞了按「重來一次」。' },
     { tour: 'traps', title: '五個坑', text: 'Vibe Coding 最常掉進去的五個坑，點卡片看後果和解法。' },
     { tour: 'scanner', title: '體檢器', text: '選一段程式或自己修改，按「開始體檢」看找到哪些問題。' },

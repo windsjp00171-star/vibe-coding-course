@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/course.css?v=202612281048">
+  <link rel="stylesheet" href="../assets/css/course.css?v=202612281119">
   <style>
     .cp-opts { display: grid; gap: 10px; margin-bottom: 16px; }
     .cp-opts label { display: flex; gap: 10px; align-items: flex-start; font-weight: 700; }
@@ -40,9 +40,10 @@
 
 <main class="wrap">
   <section class="module-hero slide">
-    <span class="eyebrow"><b>21</b> D 進階選修．職場實務</span>
+    <span class="eyebrow"><b>22</b> D 進階選修．職場實務</span>
     <h1>這東西<em>能不能用</em>？</h1>
     <p class="lead">做得出來是一回事，能不能拿去用是另一回事。公司的資料可以丟給 AI 嗎？AI 寫出來的東西算誰的？出事誰扛？這個單元不談技術，談你在公司裡會被問到的那幾個問題，並且當場寫出一頁可以公告的守則。</p>
+    <p class="make-jump screen-only"><a class="btn btn-primary" href="#make">先做再說，5 分鐘 ↓</a></p>
     <ul class="goals">
       <li>分得出哪些資料可以貼給 AI、哪些絕對不行</li>
       <li>講得出 AI 產出的內容在著作權上的基本處境</li>
@@ -50,14 +51,35 @@
       <li>寫得出一頁部門可以直接公告的 AI 使用守則</li>
     </ul>
     <div class="meta-row">
-      <span class="phase phase-pre">課前自學 約 25 分</span>
-      <span class="phase phase-in">課中工作坊 約 35 分</span>
-      <span class="phase phase-post">課後任務 約 15 分</span>
+      <span class="phase phase-in">先做再說 約 5 分</span>
+      <span class="phase phase-in">上課一起做 約 35 分</span>
+      <span class="phase phase-pre">想多懂一點 約 25 分</span>
+      <span class="phase phase-post">帶回家 約 15 分</span>
     </div>
     <div class="callout callout-warn">
       <b>先講清楚：</b>這個單元是<b>實務常識，不是法律意見</b>。真的遇到爭議、或要簽對外合約，請找法務或律師。這裡教你的是「什麼時候該去問人」。
     </div>
     <div data-teacher-slot="m21-1"></div>
+  </section>
+
+  <section class="slide" id="make" data-tour="make">
+    <div class="section-head"><span class="section-num">做</span>
+      <div><span class="kicker mode mode-play">先做再說．5 分鐘</span><h2>三個問題，看你的工具能不能給別人用</h2><p>用免費版的 Claude 就可以，不用付錢。</p></div></div>
+    <div class="card make-card">
+      <ol class="make-steps">
+        <li>把下面這段貼給 Claude。</li>
+        <li>老實回答它的三個問題。</li>
+        <li>看它給的是紅燈、黃燈還是綠燈，理由合不合理。</li>
+      </ol>
+      <pre class="gen-out" id="make-prompt">我想把「<span data-tool>聚餐點餐單</span>」拿給同事用。
+請一次問我一題，總共三題：裡面有誰的資料、誰看得到、出錯了誰負責。
+問完給我紅燈、黃燈或綠燈，加一句理由。
+你不是律師，不確定的地方請直接說不確定。</pre>
+      <p><button type="button" class="btn btn-primary" data-copy="#make-prompt">📋 複製這段話</button></p>
+      <p class="make-ok"><b>做到這樣就成功：</b>你知道下一步是直接用、先改，還是先問公司。</p>
+      <details><summary>卡住了？</summary><p>它只叫你去問律師：跟它說「先告訴我最該擔心的是哪一點」。</p></details>
+      <p class="make-done screen-only"><button type="button" class="btn" data-make-done aria-pressed="false">我做出來了</button> <span data-make-msg aria-live="polite"></span></p>
+    </div>
   </section>
 
   <section class="slide" id="three" data-tour="three">
@@ -113,7 +135,7 @@
       <div class="card"><h3>3️⃣ 人家要查、要刪，要做得到</h3><p>當事人可以要求看、改、刪自己的資料。設計工具時要想「怎麼刪掉一個人」。</p></div>
     </div>
     <div class="callout callout-ok">
-      <b>跟單元 6、17 怎麼接：</b>單元 6 教你金鑰別外流（技術面），單元 17 教你貼資料前先遮罩（操作面），這裡是<b>規則面</b>——哪些本來就不該收。三個一起做才完整。
+      <b>跟單元 5、19 怎麼接：</b>單元 5 教你金鑰別外流（技術面），單元 19 教你貼資料前先遮罩（操作面），這裡是<b>規則面</b>——哪些本來就不該收。三個一起做才完整。
     </div>
     <div data-teacher-slot="m21-5"></div>
   </section>
@@ -133,7 +155,7 @@
 
   <section class="slide" id="workshop" data-tour="workshop">
     <div class="section-head"><span class="section-num">06</span>
-      <div><span class="kicker mode mode-class">課中工作坊</span><h2>寫出你們單位真的能用的守則</h2></div></div>
+      <div><span class="kicker mode mode-class">上課一起做</span><h2>寫出你們單位真的能用的守則</h2></div></div>
     <div class="ws-how card">
       <p><b>怎麼分組</b>同單位的坐一起，3～5 人一組</p>
       <p><b>要準備</b>想一想你們部門平常會處理哪些資料</p>
@@ -160,7 +182,7 @@
 
   <section class="slide" id="homework">
     <div class="section-head"><span class="section-num">08</span>
-      <div><span class="phase phase-post">課後任務</span><h2>回家做這兩件事</h2></div></div>
+      <div><span class="phase phase-post">帶回家</span><h2>回家做這兩件事</h2></div></div>
     <div class="card">
       <ul class="checklist" data-checklist="m21-home">
         <li><label><input type="checkbox" value="ask"> 問一次你公司有沒有 AI 使用規定；沒有的話，把你的守則寄給主管</label></li>
@@ -176,16 +198,16 @@
 </main>
 
 <nav data-module-nav></nav>
-<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 21　本單元為實務常識整理，非法律意見；個案請洽法務或律師。</div></footer>
+<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 22　本單元為實務常識整理，非法律意見；個案請洽法務或律師。</div></footer>
 
-<script src="../assets/js/lib.js?v=202612281048"></script>
-<script src="../assets/js/quiz-bank.js?v=202612281048"></script>
-<script src="../assets/js/config.js?v=202612281048"></script>
-<script src="../assets/js/core.js?v=202612281048"></script>
-<script src="../assets/js/members.js?v=202612281048"></script>
-<script src="../assets/js/tour.js?v=202612281048"></script>
-<script src="../assets/js/glossary-data.js?v=202612281048"></script>
-<script src="../assets/js/glossary.js?v=202612281048"></script>
-<script src="../assets/js/modules/m21.js?v=202612281048"></script>
+<script src="../assets/js/lib.js?v=202612281119"></script>
+<script src="../assets/js/quiz-bank.js?v=202612281119"></script>
+<script src="../assets/js/config.js?v=202612281119"></script>
+<script src="../assets/js/core.js?v=202612281119"></script>
+<script src="../assets/js/members.js?v=202612281119"></script>
+<script src="../assets/js/tour.js?v=202612281119"></script>
+<script src="../assets/js/glossary-data.js?v=202612281119"></script>
+<script src="../assets/js/glossary.js?v=202612281119"></script>
+<script src="../assets/js/modules/m21.js?v=202612281119"></script>
 </body>
 </html>

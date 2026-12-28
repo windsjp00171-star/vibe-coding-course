@@ -1,4 +1,4 @@
-/* m4.js — 單元 04：Git 與 GitHub（術語卡、存檔點模擬器、測驗） */
+/* m4.js — 單元 8：Git 與 GitHub（術語卡、存檔點模擬器、測驗） */
 (function () {
   'use strict';
   const { $, $$, esc, toast, mountQuiz, renderPrintQuiz, initFlips } = window.Course;
@@ -177,12 +177,13 @@
 
   // ---------- 導覽 ----------
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'sim', title: '先玩再學', text: '模擬的 Claude Code：跟著情境自己下指令、做判斷，玩壞了按「重來一次」。' },
     { tour: 'glossary', title: '術語翻牌卡', text: '12 個 Git 術語做成卡片，點一下翻面看白話解釋。上方可以先篩出「一定要會的 6 個」。' },
     { tour: 'sim', title: '存檔點模擬器', text: '照左邊的任務清單按按鈕。完成的任務會自動打勾，左右兩邊會顯示你的電腦和 GitHub 發生了什麼變化。' },
     { tour: 'translate', title: '說人話就好', text: '這張表告訴你，對 Claude Code 說哪句話，它就會幫你做哪個 Git 動作。' },
-    { tour: 'workshop', title: '課中工作坊', text: '上課時全班一起做的活動。講師模式下會多顯示收尾討論題。' },
+    { tour: 'workshop', title: '上課一起做', text: '上課時全班一起做的活動。講師模式下會多顯示收尾討論題。' },
     { tour: 'quiz', title: '隨堂小測驗', text: '5 題選擇題，答對 70% 就算過關，進度會顯示在頁面最上方的進度條。' },
-    { tour: 'homework', title: '課後任務', text: '回家要做的事，打勾之後會記住，下次打開還在。' },
+    { tour: 'homework', title: '帶回家', text: '回家要做的事，打勾之後會記住，下次打開還在。' },
   ]);
 })();

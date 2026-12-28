@@ -1,5 +1,5 @@
 /*
- * sims/m4-rescue.js — 單元 4 沉浸式任務「把改壞的網頁救回來」。
+ * sims/m4-rescue.js — 單元 8 沉浸式任務「把改壞的網頁救回來」。
  * 五關：開工先存檔 → 寫清楚的存檔說明 → 改壞了回到上一個存檔 → 上傳 GitHub → 同事也改了要先下載。
  * NEEDS 與 buildBoard 是純邏輯，tests/workbench.test.js 會測。
  */

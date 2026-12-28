@@ -1,4 +1,4 @@
-/* m19.js — 單元 19：AI 詐騙（深偽變臉、變聲） */
+/* m19.js — 單元 21：AI 詐騙（深偽變臉、變聲） */
 (function () {
   'use strict';
   const { $, esc, mountQuiz, renderPrintQuiz, initChecklists } = window.Course;
@@ -155,6 +155,7 @@
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'tells', title: '破綻退役表', text: '六個常聽到的「AI 假影片破綻」，一個一個判斷還靠不靠得住。答完會發現只剩一個有效。' },
     { tour: 'realcases', title: '真實案例', text: '先猜幾件是真的，再按看答案。共同點不是眼力不好，是沒有換管道確認。' },
     { tour: 'sim', title: '先玩再學', text: '模擬一次變臉詐騙：你會接到視訊和訊息，每一步都要自己決定怎麼做。' },

@@ -1,4 +1,4 @@
-/* m0.js — 單元 00：AI 到底在做什麼 */
+/* m0.js — 單元 2：AI 到底在做什麼 */
 (function () {
   'use strict';
   const { $, esc, mountQuiz, renderPrintQuiz, mountClassify, initFlips } = window.Course;
@@ -80,6 +80,7 @@
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'nextword', title: '接話遊戲', text: '自己挑字接下去，體會 AI 是怎麼一個字一個字生出答案的。' },
     { tour: 'halluc', title: '幻覺', text: '判斷哪些回答可以直接相信、哪些一定要查證。' },
     { tour: 'context', title: '上下文', text: '拉滑桿看對話變長之後會發生什麼事，以及什麼時候該開新對話。' },

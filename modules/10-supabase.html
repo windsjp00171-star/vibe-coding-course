@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/course.css?v=202612281048">
-  <link rel="stylesheet" href="../assets/css/electives.css?v=202612281048">
+  <link rel="stylesheet" href="../assets/css/course.css?v=202612281119">
+  <link rel="stylesheet" href="../assets/css/electives.css?v=202612281119">
 </head>
 <body data-module="m10" data-base="../">
 <header data-course-header></header>
@@ -31,6 +31,7 @@
     <span class="eyebrow"><b>10</b> C 存資料</span>
     <h1>資料要放在哪？<br>誰<em>看得到</em>？</h1>
     <p class="lead">報名、請假、借設備、訂便當……上班族想做的工具，大多要「把大家填的東西存起來」。這個單元從最根本的問題開始：資料到底要放在哪、長什麼樣、誰可以看。最後用講師準備好的範本，做出一個真的有登入、有門禁的登記系統。</p>
+    <p class="make-jump screen-only"><a class="btn btn-primary" href="#make">先做再說，5 分鐘 ↓</a></p>
     <ul class="goals">
       <li>判斷資料該放在瀏覽器、Google 表單，還是資料庫</li>
       <li>把自己的題目畫成一張表，說得出誰能看、誰能改</li>
@@ -38,11 +39,31 @@
       <li>分清楚可以公開和絕對不能公開的金鑰</li>
     </ul>
     <div class="meta-row">
-      <span class="phase phase-pre">課前自學 約 25 分</span>
-      <span class="phase phase-in">課中工作坊 約 150 分</span>
-      <span class="phase phase-post">課後任務 約 20 分</span>
+      <span class="phase phase-in">先做再說 約 5 分</span>
+      <span class="phase phase-in">上課一起做 約 150 分</span>
+      <span class="phase phase-pre">想多懂一點 約 25 分</span>
+      <span class="phase phase-post">帶回家 約 20 分</span>
     </div>
     <div data-teacher-slot="m10-1"></div>
+  </section>
+
+  <section class="slide" id="make" data-tour="make">
+    <div class="section-head"><span class="section-num">做</span>
+      <div><span class="kicker mode mode-play">先做再說．5 分鐘</span><h2>換一個瀏覽器，資料就不見了</h2><p>用免費版的 Claude 就可以，不用付錢。</p></div></div>
+    <div class="card make-card">
+      <ol class="make-steps">
+        <li>把「<span data-tool>聚餐點餐單</span>」的 <code>index.html</code> 交給 Claude，貼上下面這段。</li>
+        <li>下載新的檔案，點兩下打開，輸入一筆資料。</li>
+        <li>重新整理。資料還在。</li>
+        <li>換另一個瀏覽器打開同一個檔案。剛剛那筆資料不見了。</li>
+      </ol>
+      <pre class="gen-out" id="make-prompt">請讓「<span data-tool>聚餐點餐單</span>」記得我輸入的資料：存在瀏覽器裡（localStorage），重新整理之後還在。
+改好之後，存成 index.html 給我下載。</pre>
+      <p><button type="button" class="btn btn-primary" data-copy="#make-prompt">📋 複製這段話</button></p>
+      <p class="make-ok"><b>做到這樣就成功：</b>你親眼看到資料「留在這個瀏覽器裡」。要讓大家看到同一份，就需要這個單元教的資料庫。</p>
+      <details><summary>卡住了？</summary><p>重新整理就不見：把這個情況直接告訴它，請它修。</p></details>
+      <p class="make-done screen-only"><button type="button" class="btn" data-make-done aria-pressed="false">我做出來了</button> <span data-make-msg aria-live="polite"></span></p>
+    </div>
   </section>
 
   <section class="slide" id="where" data-tour="where">
@@ -93,7 +114,7 @@
       <div>
         <p><b>三個好習慣</b></p>
         <ul>
-          <li><b>只收用得到的</b>：用不到的欄位不要收，尤其是身分證字號、生日、住址（單元 21）</li>
+          <li><b>只收用得到的</b>：用不到的欄位不要收，尤其是身分證字號、生日、住址（單元 22）</li>
           <li><b>能選就不要打字</b>：葷素、部門、設備用下拉選單，資料才整齊</li>
           <li><b>欄位名稱用白話</b>：之後匯出給主管看，一看就懂</li>
         </ul>
@@ -176,7 +197,7 @@
           <li>SQL Editor 貼上 <code>setup.sql</code>，最後一行換成你的 Email，按 Run</li>
           <li>Authentication → URL Configuration 填上你的網站網址</li>
           <li>把 Project URL 和 <b>publishable</b> key 貼進 <code>config.js</code></li>
-          <li>push、開 GitHub Pages（單元 05）</li>
+          <li>push、開 GitHub Pages（單元 3）</li>
         </ol>
         <div class="callout callout-warn"><b>免費方案寄登入信有數量限制</b>：一小時只能寄幾封。上課時不要一直重寄，第二個帳號可以回家再測。</div>
       </div>
@@ -191,15 +212,15 @@
 
   <section class="slide" id="workshop" data-tour="workshop">
     <div class="section-head"><span class="section-num">09</span>
-      <div><span class="kicker mode mode-class">課中工作坊</span><h2>裝好範本，用第二個帳號驗證門禁</h2></div></div>
+      <div><span class="kicker mode mode-class">上課一起做</span><h2>裝好範本，用第二個帳號驗證門禁</h2></div></div>
     <div class="ws-how card">
-      <p><b>怎麼分組</b>三人一組（和單元 01 同一組），每個人做自己的</p>
-      <p><b>要準備</b>Supabase 免費帳號（課前先註冊）、GitHub 帳號、兩個能收信的 Email</p>
+      <p><b>怎麼分組</b>三人一組（和單元 1 同一組），每個人做自己的</p>
+      <p><b>要準備</b>Supabase 免費帳號（上課當天註冊也可以）、GitHub 帳號、兩個能收信的 Email</p>
       <p><b>做完要交出</b>自己的登記系統網址，並用第二個 Email 確認看不到第一個 Email 的資料</p>
       <p class="muted">下面是時間表，講師會在每一段開始前說一次。跟不上也沒關係，重點是做出上面那個產出。</p>
     </div>
     <div class="workshop">
-      <p><span class="phase phase-in">課中．約 150 分（中間休息 10 分）</span></p>
+      <p><span class="phase phase-in">上課．約 150 分（中間休息 10 分）</span></p>
       <ol>
         <li><span class="time">0–25 分</span>在紙上把你的題目畫成一張表（第 03 段），再照第 05 段填一張權限矩陣。組員互相問：這個欄位真的需要嗎？這個人真的要看得到嗎？</li>
         <li><span class="time">25–40 分</span>下載範本、解壓縮，用 Claude Code 打開資料夾，請它「讀 README.md 和 CLAUDE.md，用白話跟我說這個專案在做什麼」。</li>
@@ -215,7 +236,7 @@
 - 先用規劃模式告訴我你要改哪些檔案，等我說好再改
 - 改完用白話說明改了什麼，並告訴我要怎麼測試</pre>
       <p style="margin-top:10px"><button type="button" class="btn btn-primary" data-copy="#m10-custom-prompt">📋 複製這段指令</button></p>
-      <div class="callout callout-warn" style="margin-top:12px"><b>AI 說「做好了」不算數，你測過才算（單元 01）。</b>每改一次都要自己驗收：手機打得開、填得進去、第二個帳號看不到別人的資料、下載的 CSV 欄位是對的。</div>
+      <div class="callout callout-warn" style="margin-top:12px"><b>AI 說「做好了」不算數，你測過才算（單元 1）。</b>每改一次都要自己驗收：手機打得開、填得進去、第二個帳號看不到別人的資料、下載的 CSV 欄位是對的。</div>
       <div data-teacher-slot="m10-2"></div>
     </div>
     <div class="print-only card">
@@ -237,7 +258,7 @@
       <div class="card"><h3>💡 你自己想的</h3><p>用你第 03 段畫的表想一個：「如果多了＿＿，會更好用」。</p></div>
     </div>
     <div class="card" style="margin-top:16px">
-      <h3>怎麼開口（單元 03 的五個零件）</h3>
+      <h3>怎麼開口（單元 7 的五個零件）</h3>
       <pre class="gen-out" id="m10-challenge-prompt">我想在登記系統加一個功能：＿＿＿（要做什麼）
 - 給誰用：＿＿（管理者／登記的人）
 - 限制：照 CLAUDE.md 的規則；要改 setup.sql 的話先用白話說明權限怎麼變，等我同意
@@ -257,7 +278,7 @@
 
   <section class="slide" id="homework">
     <div class="section-head"><span class="section-num">12</span>
-      <div><span class="phase phase-post">課後任務</span><h2>回家練習</h2></div></div>
+      <div><span class="phase phase-post">帶回家</span><h2>回家練習</h2></div></div>
     <div class="card"><ul class="checklist" data-checklist="m10-home">
       <li><label><input type="checkbox" value="second"> 課堂上沒測完的話：用第二個 Email 登入，確認看不到你的資料和「全部登記」</label></li>
       <li><label><input type="checkbox" value="fields"> 把 config.js 的欄位改成你的題目，請一位同事或家人實際填一次</label></li>
@@ -271,16 +292,16 @@
 <nav data-module-nav></nav>
 <footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 10　Supabase 介面與方案以官方最新說明為準。</div></footer>
 
-<script src="../assets/js/lib.js?v=202612281048"></script>
-<script src="../assets/js/quiz-bank.js?v=202612281048"></script>
-<script src="../assets/js/pitfalls-data.js?v=202612281048"></script>
-<script src="../assets/js/config.js?v=202612281048"></script>
-<script src="../assets/js/core.js?v=202612281048"></script>
-<script src="../assets/js/members.js?v=202612281048"></script>
-<script src="../assets/js/tour.js?v=202612281048"></script>
-<script src="../assets/js/glossary-data.js?v=202612281048"></script>
-<script src="../assets/js/glossary.js?v=202612281048"></script>
-<script src="../assets/js/modules/electives.js?v=202612281048"></script>
-<script src="../assets/js/modules/m10.js?v=202612281048"></script>
+<script src="../assets/js/lib.js?v=202612281119"></script>
+<script src="../assets/js/quiz-bank.js?v=202612281119"></script>
+<script src="../assets/js/pitfalls-data.js?v=202612281119"></script>
+<script src="../assets/js/config.js?v=202612281119"></script>
+<script src="../assets/js/core.js?v=202612281119"></script>
+<script src="../assets/js/members.js?v=202612281119"></script>
+<script src="../assets/js/tour.js?v=202612281119"></script>
+<script src="../assets/js/glossary-data.js?v=202612281119"></script>
+<script src="../assets/js/glossary.js?v=202612281119"></script>
+<script src="../assets/js/modules/electives.js?v=202612281119"></script>
+<script src="../assets/js/modules/m10.js?v=202612281119"></script>
 </body>
 </html>

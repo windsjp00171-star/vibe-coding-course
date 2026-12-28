@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/course.css?v=202612281048">
+  <link rel="stylesheet" href="../assets/css/course.css?v=202612281119">
   <style>
     .nw-sentence { font-size: clamp(1.1rem, 1rem + .8vw, 1.6rem); font-weight: 800; line-height: 1.8; min-height: 2.4em; }
     .nw-caret { color: var(--brand); animation: nw-blink 1s steps(1) infinite; }
@@ -41,9 +41,10 @@
 
 <main class="wrap">
   <section class="module-hero slide">
-    <span class="eyebrow"><b>00</b> A 起步．AI 常識</span>
+    <span class="eyebrow"><b>2</b> A 免費動手做．AI 常識</span>
     <h1>AI 不是<em>知道答案</em>，<br>它是在<em>猜下一個字</em></h1>
-    <p class="lead">開始用 AI 寫程式之前，先花 25 分鐘搞懂它到底在做什麼。懂了這件事，你就會知道它什麼時候可靠、什麼時候會唬爛，以及為什麼有時候它會突然「忘記」你剛剛講過的話。完全不用背任何技術名詞。</p>
+    <p class="lead">你已經用它做出第一個小工具了。現在來搞懂，它到底在做什麼。懂了這件事，你就會知道它什麼時候可靠、什麼時候會唬爛，以及為什麼有時候它會突然「忘記」你剛剛講過的話。完全不用背任何技術名詞。</p>
+    <p class="make-jump screen-only"><a class="btn btn-primary" href="#make">先做再說，5 分鐘 ↓</a></p>
     <ul class="goals">
       <li>用一句話解釋 AI 在做什麼</li>
       <li>知道它為什麼會一本正經地胡說八道</li>
@@ -51,11 +52,30 @@
       <li>分得出聊天型 AI 和會動手的代理型 AI</li>
     </ul>
     <div class="meta-row">
-      <span class="phase phase-pre">課前自學 約 25 分</span>
-      <span class="phase phase-in">課中工作坊 約 25 分</span>
-      <span class="phase phase-post">課後任務 約 10 分</span>
+      <span class="phase phase-in">先做再說 約 5 分</span>
+      <span class="phase phase-in">上課一起做 約 25 分</span>
+      <span class="phase phase-pre">想多懂一點 約 25 分</span>
+      <span class="phase phase-post">帶回家 約 10 分</span>
     </div>
     <div data-teacher-slot="m0-1"></div>
+  </section>
+
+  <section class="slide" id="make" data-tour="make">
+    <div class="section-head"><span class="section-num">做</span>
+      <div><span class="kicker mode mode-play">先做再說．5 分鐘</span><h2>同一個問題問兩次，抓它唬爛</h2><p>用免費版的 Claude 就可以，不用付錢。</p></div></div>
+    <div class="card make-card">
+      <ol class="make-steps">
+        <li>在 Claude 開一個新對話，貼上下面這段。</li>
+        <li>再開一個新對話，貼上一模一樣的話。</li>
+        <li>把兩次的答案放在一起比。</li>
+        <li>挑一個營業時間，自己上網查，看對不對。</li>
+      </ol>
+      <pre class="gen-out" id="make-prompt">不要上網查，直接回答：推薦三個適合帶長輩去的台南景點，每個都要寫出確切的營業時間和公休日。</pre>
+      <p><button type="button" class="btn btn-primary" data-copy="#make-prompt">📋 複製這段話</button></p>
+      <p class="make-ok"><b>做到這樣就成功：</b>兩次的答案不完全一樣，或是有營業時間跟官網對不上。</p>
+      <details><summary>卡住了？</summary><p>它說「我不確定營業時間」：這是比較誠實的回答。換成問你很熟的店，再試一次。</p></details>
+      <p class="make-done screen-only"><button type="button" class="btn" data-make-done aria-pressed="false">我做出來了</button> <span data-make-msg aria-live="polite"></span></p>
+    </div>
   </section>
 
   <section class="slide" id="nextword" data-tour="nextword">
@@ -128,7 +148,7 @@
       </div>
     </div>
     <div class="callout">
-      <b>實用做法：</b>一個任務做完就開新對話；重要的決定寫進檔案（單元 3 會教 CLAUDE.md 和收工紙條），不要指望它記得三小時前講過的話。
+      <b>實用做法：</b>一個任務做完就開新對話；重要的決定寫進檔案（單元 7 會教 CLAUDE.md 和收工紙條），不要指望它記得三小時前講過的話。
     </div>
     <div class="print-only card">
       <h3>✍️ 學習單</h3>
@@ -172,11 +192,11 @@
       </div></div>
       <div class="flip" tabindex="0"><div class="flip-inner">
         <div class="flip-face flip-front"><h3>🛠️ 代理型（Agent）</h3><p>像會動手的助理</p><span class="flip-hint">點一下</span></div>
-        <div class="flip-face flip-back"><p>你交代任務，它<b>自己規劃步驟、開檔案、執行指令、檢查結果</b>，做之前會問你「允許嗎？」。</p><p class="muted">例如：Claude Code，這門課的主角。</p></div>
+        <div class="flip-face flip-back"><p>你交代任務，它<b>自己規劃步驟、開檔案、執行指令、檢查結果</b>，做之前會問你「允許嗎？」。</p><p class="muted">例如：Claude Code，單元 6 會認識它。</p></div>
       </div></div>
     </div>
     <div class="callout">
-      這門課選代理型，因為對不會寫程式的人來說，「我不用自己動手」正是重點。代價是它真的會動你的檔案，所以<b>權限判斷</b>變得很重要——單元 2 和單元 7 會專門練這件事。選修單元 16 會再深入講 Agent、MCP 和 Skill。
+      單元 1 到 5 用<b>聊天型</b>就夠了，免費。單元 6 開始介紹<b>代理型</b>：它會自己動手，你不用再複製貼上。代價是它真的會動你的檔案，所以<b>權限判斷</b>變得很重要，單元 4 和單元 6 會練這件事。選修單元 18 會再深入講 Agent、MCP 和 Skill。
     </div>
     <div class="print-only card">
       <h3>✍️ 學習單：連連看</h3>
@@ -190,7 +210,7 @@
     <div class="section-head"><span class="section-num">06</span>
       <div><h2>哪些事不要交給 AI</h2></div></div>
     <div class="grid grid-3">
-      <div class="card"><h3>🙅 不要貼個資</h3><p>身分證字號、電話、地址、病歷、客戶名單，不要整份貼給 AI。要用的話先把個資換成假的（單元 6 會教）。</p></div>
+      <div class="card"><h3>🙅 不要貼個資</h3><p>身分證字號、電話、地址、病歷、客戶名單，不要整份貼給 AI。要用的話先把個資換成假的（單元 5 會教）。</p></div>
       <div class="card"><h3>🙅 不要當專業判斷</h3><p>醫療、法律、財務這種會影響別人的決定，AI 的話只能當參考，最後要有專業的人看過。</p></div>
       <div class="card"><h3>🙅 不要無條件相信</h3><p>越是「聽起來很專業、很肯定」的回答，越要查。它不會說「我不確定」，除非你問它。</p></div>
     </div>
@@ -202,7 +222,7 @@
 
   <section class="slide" id="workshop" data-tour="workshop">
     <div class="section-head"><span class="section-num">07</span>
-      <div><span class="kicker mode mode-class">課中工作坊</span><h2>抓唬爛大賽</h2><p>兩人一組。每個人用自己最熟的領域出題，看誰先抓到 AI 講錯的地方。</p></div></div>
+      <div><span class="kicker mode mode-class">上課一起做</span><h2>抓唬爛大賽</h2><p>兩人一組。每個人用自己最熟的領域出題，看誰先抓到 AI 講錯的地方。</p></div></div>
     <div class="ws-how card">
       <p><b>怎麼分組</b>兩人一組</p>
       <p><b>要準備</b>你的手機或筆電，能打開任一個 AI 聊天視窗</p>
@@ -229,7 +249,7 @@
 
   <section class="slide" id="homework">
     <div class="section-head"><span class="section-num">09</span>
-      <div><span class="phase phase-post">課後任務</span><h2>回家做這兩件事</h2></div></div>
+      <div><span class="phase phase-post">帶回家</span><h2>回家做這兩件事</h2></div></div>
     <div class="card">
       <ul class="checklist" data-checklist="m0-home">
         <li><label><input type="checkbox" value="ask"> 找一件你這週真的要做的小事（寫公告、整理表格、想活動名稱），交給 AI 做一次，然後自己檢查一遍</label></li>
@@ -245,16 +265,16 @@
 </main>
 
 <nav data-module-nav></nav>
-<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 00　內容以教學為目的簡化，實際功能與費用以官方說明為準。</div></footer>
+<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 2　內容以教學為目的簡化，實際功能與費用以官方說明為準。</div></footer>
 
-<script src="../assets/js/lib.js?v=202612281048"></script>
-<script src="../assets/js/quiz-bank.js?v=202612281048"></script>
-<script src="../assets/js/config.js?v=202612281048"></script>
-<script src="../assets/js/core.js?v=202612281048"></script>
-<script src="../assets/js/members.js?v=202612281048"></script>
-<script src="../assets/js/tour.js?v=202612281048"></script>
-<script src="../assets/js/glossary-data.js?v=202612281048"></script>
-<script src="../assets/js/glossary.js?v=202612281048"></script>
-<script src="../assets/js/modules/m0.js?v=202612281048"></script>
+<script src="../assets/js/lib.js?v=202612281119"></script>
+<script src="../assets/js/quiz-bank.js?v=202612281119"></script>
+<script src="../assets/js/config.js?v=202612281119"></script>
+<script src="../assets/js/core.js?v=202612281119"></script>
+<script src="../assets/js/members.js?v=202612281119"></script>
+<script src="../assets/js/tour.js?v=202612281119"></script>
+<script src="../assets/js/glossary-data.js?v=202612281119"></script>
+<script src="../assets/js/glossary.js?v=202612281119"></script>
+<script src="../assets/js/modules/m0.js?v=202612281119"></script>
 </body>
 </html>

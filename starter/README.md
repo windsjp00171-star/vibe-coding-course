@@ -26,7 +26,7 @@
 4. **把鑰匙填進 config.js**
    Project Settings → API：複製 Project URL 和 **anon／publishable** key，貼到 `config.js` 的 `supabaseUrl`、`supabaseKey`。
    ⚠️ 不要貼 service_role／secret 那一把。那把鑰匙可以繞過所有權限。
-5. **上線**：push 到 GitHub，開 GitHub Pages（課程單元 05）。
+5. **上線**：push 到 GitHub，開 GitHub Pages（課程單元 3）。
 
 ## 想改成用 LINE 登入、狀態改變時 LINE 通知本人？
 

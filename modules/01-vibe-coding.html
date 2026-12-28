@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>什麼是 Vibe Coding？｜Vibe Coding 實戰課</title>
-  <meta name="description" content="不會寫程式也能做出網站？用開車、拍電影的比喻，認識 Vibe Coding、AI 能做什麼、你的新角色。">
+  <title>用說的，做出第一個小工具｜Vibe Coding 實戰課</title>
+  <meta name="description" content="用免費版 Claude，5 分鐘用說的做出第一個能按的小工具。再用開車、拍電影的比喻，認識 Vibe Coding、AI 能做什麼、你的新角色。">
   <!-- 分享到 LINE／Facebook 時的預覽（標題、說明、圖） -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="EMMARK Vibe Coding 實戰課">
   <meta property="og:locale" content="zh_TW">
-  <meta property="og:title" content="什麼是 Vibe Coding？｜Vibe Coding 實戰課">
-  <meta property="og:description" content="不會寫程式也能做出網站？用開車、拍電影的比喻，認識 Vibe Coding、AI 能做什麼、你的新角色。">
+  <meta property="og:title" content="用說的，做出第一個小工具｜Vibe Coding 實戰課">
+  <meta property="og:description" content="用免費版 Claude，5 分鐘用說的做出第一個能按的小工具。再用開車、拍電影的比喻，認識 Vibe Coding、AI 能做什麼、你的新角色。">
   <meta property="og:url" content="https://windsjp00171-star.github.io/vibe-coding-course/modules/01-vibe-coding.html">
   <link rel="canonical" href="https://windsjp00171-star.github.io/vibe-coding-course/modules/01-vibe-coding.html">
   <meta property="og:image" content="https://windsjp00171-star.github.io/vibe-coding-course/assets/img/og-course.jpg">
@@ -20,27 +20,51 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/course.css?v=202612281048">
+  <link rel="stylesheet" href="../assets/css/course.css?v=202612281119">
 </head>
 <body data-module="m1" data-base="../">
 <header data-course-header></header>
 
 <main class="wrap">
   <section class="module-hero slide">
-    <span class="eyebrow"><b>01</b> A 起步．觀念</span>
+    <span class="eyebrow"><b>1</b> A 免費動手做．觀念</span>
     <h1>你不用會寫程式，<br>你要會<em>當導演</em></h1>
-    <p class="lead">Vibe Coding 是用「講話」的方式請 AI 幫你寫程式。聽起來像魔法，但真正厲害的人，都在做同一件事：把要什麼講清楚，然後仔細檢查 AI 交回來的東西。</p>
+    <p class="lead">Vibe Coding 是用「講話」的方式請 AI 幫你寫程式。聽起來像魔法，但真正厲害的人，都在做同一件事：把要什麼講清楚，然後仔細檢查 AI 交回來的東西。先別急著懂，往下動手做一個。</p>
+    <p class="make-jump screen-only"><a class="btn btn-primary" href="#make">先做再說，5 分鐘 ↓</a></p>
     <ul class="goals">
+      <li>用說的，做出一個真的能按的小工具</li>
       <li>用一句話說出 Vibe Coding 是什麼</li>
       <li>分得出什麼事適合交給 AI、什麼要特別小心</li>
-      <li>寫下一個你自己想解決的小問題</li>
-    </ul>
+          </ul>
     <div class="meta-row">
-      <span class="phase phase-pre">課前自學 約 15 分</span>
-      <span class="phase phase-in">課中工作坊 約 30 分</span>
-      <span class="phase phase-post">課後任務 約 10 分</span>
+      <span class="phase phase-in">先做再說 約 5 分</span>
+      <span class="phase phase-in">上課一起做 約 30 分</span>
+      <span class="phase phase-pre">想多懂一點 約 15 分</span>
+      <span class="phase phase-post">帶回家 約 10 分</span>
     </div>
     <div data-teacher-slot="m1-1"></div>
+  </section>
+
+  <section class="slide" id="make" data-tour="make">
+    <div class="section-head"><span class="section-num">做</span>
+      <div><span class="kicker mode mode-play">先做再說．5 分鐘</span><h2>用一句話，做出你的第一個小工具</h2><p>用免費版的 Claude 就可以，不用付錢。</p></div></div>
+    <div class="card make-card">
+      <ol class="make-steps">
+        <li>先挑一個你想做的：<div class="tool-pick" data-tool-picker></div></li>
+        <li>打開 <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>，用 Email 或 Google 登入，選免費版。</li>
+        <li>複製下面這段，貼上去送出。</li>
+        <li>東西出現之後，每個按鈕都按按看。</li>
+        <li>再跟它說一句：「換一個顏色，字再大一點」。看它當場改給你看。</li>
+      </ol>
+      <pre class="gen-out" id="make-prompt">請幫我做一個「<span data-tool>聚餐點餐單</span>」，做成可以直接在畫面上操作的小網頁（artifact），全部寫在一個 HTML 檔裡。
+給手機用的，字要大、按鈕要大。
+先放幾筆假的範例資料，讓我看得到效果。
+不用先問我問題，直接做一版出來。</pre>
+      <p><button type="button" class="btn btn-primary" data-copy="#make-prompt">📋 複製這段話</button></p>
+      <p class="make-ok"><b>做到這樣就成功：</b>畫面上有一個能按的小工具，而且你一行程式都沒寫。</p>
+      <details><summary>卡住了？</summary><p>只出現一堆程式碼：跟它說「請做成 artifact，讓我直接操作」。還是沒有：到 Claude 的設定找「Capabilities」，把建立檔案和執行程式的功能打開。出現用量已滿：免費版有使用上限，過幾個小時再來，或先跟旁邊的人看同一台。</p></details>
+      <p class="make-done screen-only"><button type="button" class="btn" data-make-done aria-pressed="false">我做出來了</button> <span data-make-msg aria-live="polite"></span></p>
+    </div>
   </section>
 
   <section class="slide" id="what">
@@ -136,7 +160,7 @@
 
   <section class="slide" id="workshop" data-tour="workshop">
     <div class="section-head"><span class="section-num">07</span>
-      <div><span class="kicker mode mode-class">課中工作坊</span><h2>把煩惱變成題目</h2><p>三人一組互相幫忙，但每個人都要帶走<b>自己的</b>題目：它會跟著你走完整門課，最後在單元 09 做出來、上台發表。</p></div></div>
+      <div><span class="kicker mode mode-class">上課一起做</span><h2>把小工具變成你的題目</h2><p>三人一組互相幫忙，但每個人都要帶走<b>自己的</b>題目：它會跟著你走完整門課，最後在單元 12 做出來、上台發表。</p></div></div>
     <div class="ws-how card">
       <p><b>怎麼分組</b>三人一組（之後的工作坊也是同一組）</p>
       <p><b>要準備</b>紙筆或便利貼</p>
@@ -144,7 +168,7 @@
       <p class="muted">下面是時間表，講師會在每一段開始前說一次。跟不上也沒關係，重點是做出上面那個產出。</p>
     </div>
     <div class="workshop">
-      <p><span class="phase phase-in">課中．約 30 分</span></p>
+      <p><span class="phase phase-in">上課．約 30 分</span></p>
       <ol>
         <li><span class="time">0–5 分</span>每人從白板拿回自己的便利貼，跟組員說明這件事有多煩。</li>
         <li><span class="time">5–15 分</span>用這個句型改寫：<b>「我想做一個 ＿＿＿，讓 ＿＿＿（誰）可以 ＿＿＿（做到什麼），不用再 ＿＿＿（原本的痛）。」</b></li>
@@ -171,26 +195,26 @@
 
   <section class="slide" id="homework">
     <div class="section-head"><span class="section-num">09</span>
-      <div><span class="phase phase-post">課後任務</span><h2>下次上課前</h2></div></div>
+      <div><span class="phase phase-post">帶回家</span><h2>回家做這三件事</h2></div></div>
     <div class="card"><ul class="checklist" data-checklist="m1-home">
-      <li><label><input type="checkbox" value="topic"> 把你的題目寫成一句話存在手機備忘錄（單元 09 會用它做出你的結業作品）</label></li>
-      <li><label><input type="checkbox" value="account"> 到 <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> 註冊帳號（先用免費版也可以，單元 2 再決定要不要升級）</label></li>
-      <li><label><input type="checkbox" value="chat"> 在 claude.ai 聊天視窗問：「我想做 ＿＿＿，你會建議我分成哪幾個步驟？」看看它怎麼回答</label></li>
+      <li><label><input type="checkbox" value="topic"> 把你的題目寫成一句話存在手機備忘錄（單元 12 會用它做出你的結業作品）</label></li>
+      <li><label><input type="checkbox" value="account"> 再請 Claude 把「<span data-tool>聚餐點餐單</span>」改三次，每次只說一件事（免費版就可以，要不要升級，單元 6 再談）</label></li>
+      <li><label><input type="checkbox" value="chat"> 在 claude.ai 聊天視窗問：「我想做 ＿＿＿，你會建議我先做哪一個功能？」看看它怎麼回答</label></li>
     </ul></div>
   </section>
 </main>
 
 <nav data-module-nav></nav>
-<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 01</div></footer>
+<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 1</div></footer>
 
-<script src="../assets/js/lib.js?v=202612281048"></script>
-<script src="../assets/js/quiz-bank.js?v=202612281048"></script>
-<script src="../assets/js/config.js?v=202612281048"></script>
-<script src="../assets/js/core.js?v=202612281048"></script>
-<script src="../assets/js/members.js?v=202612281048"></script>
-<script src="../assets/js/tour.js?v=202612281048"></script>
-<script src="../assets/js/glossary-data.js?v=202612281048"></script>
-<script src="../assets/js/glossary.js?v=202612281048"></script>
-<script src="../assets/js/modules/m1.js?v=202612281048"></script>
+<script src="../assets/js/lib.js?v=202612281119"></script>
+<script src="../assets/js/quiz-bank.js?v=202612281119"></script>
+<script src="../assets/js/config.js?v=202612281119"></script>
+<script src="../assets/js/core.js?v=202612281119"></script>
+<script src="../assets/js/members.js?v=202612281119"></script>
+<script src="../assets/js/tour.js?v=202612281119"></script>
+<script src="../assets/js/glossary-data.js?v=202612281119"></script>
+<script src="../assets/js/glossary.js?v=202612281119"></script>
+<script src="../assets/js/modules/m1.js?v=202612281119"></script>
 </body>
 </html>

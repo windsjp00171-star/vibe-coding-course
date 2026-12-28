@@ -1,5 +1,5 @@
 /*
- * sims/m12-bot.js — 單元 12 沉浸式任務「讓小秘書上工」。
+ * sims/m12-bot.js — 單元 14 沉浸式任務「讓小秘書上工」。
  * 四關：訊息怎麼進來（Webhook）→ 三把鑰匙放哪 → 排程時區 → 自己傳一句話測試。
  * 分類用的是課程裡同一支 classifyNote（lib.js），學員在這裡看到的就是後面單元教的東西。
  */
@@ -74,7 +74,7 @@
       if (pick === 'env') break;
       wb.mistake();
       await wb.coach(pick === 'code'
-        ? '程式一推上 GitHub，那三把鑰匙就等於公開了（單元 6 演過那一晚）。'
+        ? '程式一推上 GitHub，那三把鑰匙就等於公開了（單元 5 演過那一晚）。'
         : '每次手動貼很容易貼錯，而且部署到雲端時根本沒有你的記事本。', 'warn');
     }
     await wb.permission('設定環境變數', 'LINE_CHANNEL_SECRET、LINE_ACCESS_TOKEN、AI_API_KEY', '存在平台的設定裡，不進程式碼、不進 GitHub。');

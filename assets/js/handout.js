@@ -1,7 +1,7 @@
 /*
  * handout.js — 紙本講義：讀取單元網頁，自動整理成 2～4 張 A4 的學習單。
  * 網頁是唯一來源：改了單元內容，講義就跟著變，不用另外維護一份 Word 檔。
- * 網址：handout.html?m=m4（單一單元）、handout.html?m=book（整本必修手冊：封面、目錄、單元 1～9）
+ * 網址：handout.html?m=m4（單一單元）、handout.html?m=book（整本必修手冊：封面、目錄、必修單元）
  */
 (function () {
   'use strict';
@@ -34,9 +34,11 @@
     const hero = doc.querySelector('.module-hero');
     // 只能在網頁上玩的段落（例如模擬工作台）不放進紙本
     const all = [...doc.querySelectorAll('main > section.slide')].filter((s) => s !== hero && !s.classList.contains('screen-only'));
-    const content = all.filter((s) => !['quiz', 'homework'].includes(s.id));
+    const content = all.filter((s) => !['make', 'quiz', 'homework'].includes(s.id));
     const workshopSec = content.find((s) => s.querySelector('.workshop'));
     const homework = all.find((s) => s.id === 'homework');
+    const makeSec = all.find((s) => s.id === 'make');
+    makeSec?.querySelectorAll('.tool-pick').forEach((el) => { el.textContent = '聚餐點餐單、記帳小工具、值日輪班表、倒數計時器，或自己想一個'; });
     doc.querySelectorAll('[data-teacher-slot], .teacher').forEach((el) => el.remove());
 
     const points = content.filter((s) => s !== workshopSec).map((s) => {
@@ -65,6 +67,7 @@
       eyebrow: text(hero?.querySelector('.eyebrow')),
       title: text(hero?.querySelector('h1')),
       lead: firstSentence(text(hero?.querySelector('.lead')), 90),
+      make: makeSec ? { title: text(makeSec.querySelector('h2')), steps: [...makeSec.querySelectorAll('.make-steps > li')].map(text), prompt: makeSec.querySelector('#make-prompt')?.textContent || '', ok: text(makeSec.querySelector('.make-ok')) } : null,
       goals: [...(hero?.querySelectorAll('.goals li') || [])].map(text),
       phases: [...(hero?.querySelectorAll('.phase') || [])].map(text),
       points,
@@ -111,13 +114,14 @@
       </header>`,
       d.goals.length ? sec('這個單元結束後，我會……', `<ul class="ho-check">${d.goals.map((g) => `<li>${esc(g)}</li>`).join('')}</ul>
         ${d.phases.length ? `<p class="ho-phases">${d.phases.map(esc).join('　｜　')}</p>` : ''}`) : '',
+      d.make ? sec(`先做再說，5 分鐘：${d.make.title}`, `<ol class="ho-make">${d.make.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>${d.make.prompt ? `<pre class="ho-prompt">${esc(d.make.prompt)}</pre>` : ''}<p>${esc(d.make.ok)}</p>`) : '',
       sec('重點整理', `<ol class="ho-points">${d.points.map((p) => `<li><b>${esc(p.title)}</b>${p.point ? `<span>${esc(p.point)}</span>` : ''}${p.table}</li>`).join('')}</ol>`),
       d.terms.length ? sec('名詞速查', `<dl class="ho-terms">${d.terms.map((g) => `<div><dt>${esc(g.term)}</dt><dd>${esc(g.plain)}</dd></div>`).join('')}</dl>`) : '',
-      d.practice.length ? sec('課前練習', d.practice.map((h) => `<div class="ho-block">${h}</div>`).join('')) : '',
-      d.steps.length ? sec(`課中工作坊：${d.workshopTitle}`, `<table class="ho-steps"><thead><tr><th>時間</th><th>要做的事</th><th>我的筆記</th></tr></thead><tbody>${d.steps.map((s) => `
+      d.practice.length ? sec('練習', d.practice.map((h) => `<div class="ho-block">${h}</div>`).join('')) : '',
+      d.steps.length ? sec(`上課一起做：${d.workshopTitle}`, `<table class="ho-steps"><thead><tr><th>時間</th><th>要做的事</th><th>我的筆記</th></tr></thead><tbody>${d.steps.map((s) => `
         <tr><td>${esc(s.time)}</td><td>${s.title ? `<b>${esc(s.title)}</b><br>` : ''}${esc(s.body)}</td><td class="ho-note"></td></tr>`).join('')}</tbody></table>`) : '',
       questions.length ? sec('小測驗', `<div class="ho-quiz">${quizHtml(questions)}</div>`) : '',
-      d.homework.length || d.reflect.length ? sec('課後任務', `${d.homework.length ? `<ul class="ho-check">${d.homework.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
+      d.homework.length || d.reflect.length ? sec('帶回家', `${d.homework.length ? `<ul class="ho-check">${d.homework.map((h) => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
         ${d.reflect.map((h) => `<div class="ho-block">${h}</div>`).join('')}`) : '',
     ];
     return `<article class="ho-unit">${parts.join('')}</article>`;
@@ -137,7 +141,7 @@
       <p class="ho-lead">從在自己電腦上做出第一個網頁，到放上網路、再到避開 AI 時代的資安陷阱。</p>
       <p class="ho-fields"><span>姓名 <i></i></span><span>班級 <i></i></span></p>
       <h2 class="ho-h">目錄</h2>
-      <ol class="ho-toc">${list.map((m) => `<li><span>${esc(m.part)}</span><b>單元 ${m.id.slice(1)}　${esc(m.title)}</b></li>`).join('')}</ol>
+      <ol class="ho-toc">${list.map((m) => `<li><span>${esc(m.part)}</span><b>單元 ${m.no}　${esc(m.title)}</b></li>`).join('')}</ol>
       <figure class="ho-qr ho-qr-cover">${qrSvg(SITE)}<figcaption>課程網站</figcaption></figure>
     </section>`;
   }
@@ -148,7 +152,7 @@
   async function load() {
     const isBook = Boolean(mod.of);
     $('[data-ho-back]').href = isBook ? 'learn.html' : mod.file;
-    document.title = `${isBook ? `Vibe Coding 實戰課 ${mod.title}` : `單元 ${mod.id.slice(1)} 講義`}${withAnswers ? '（講師版）' : ''}｜Vibe Coding 實戰課`;
+    document.title = `${isBook ? `Vibe Coding 實戰課 ${mod.title}` : `單元 ${mod.no} 講義`}${withAnswers ? '（講師版）' : ''}｜Vibe Coding 實戰課`;
     const all = isBook ? mod.of() : [mod];
     const list = all; // 全部單元免費開放，講義也不再擋
     status.textContent = isBook ? `整理 ${list.length} 個單元中…` : '整理講義中…';
@@ -168,7 +172,7 @@
 
   const select = $('[data-ho-unit]');
   select.innerHTML = BOOKS.map((b) => `<option value="${b.id}" ${b === mod ? 'selected' : ''}>${b.icon} ${esc(b.title)}</option>`).join('')
-    + units.map((m) => `<option value="${m.id}" ${m === mod ? 'selected' : ''}>${m.id.slice(1)}．${esc(m.title)}</option>`).join('');
+    + units.map((m) => `<option value="${m.id}" ${m === mod ? 'selected' : ''}>${m.no}．${esc(m.title)}</option>`).join('');
   select.addEventListener('change', () => {
     mod = bookOf(select.value) || units.find((m) => m.id === select.value);
     history.replaceState(null, '', `?m=${mod.id}`);

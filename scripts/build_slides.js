@@ -97,7 +97,7 @@ function coverSlide(pres, mod) {
     s.addText(p, { x: M + i * 2.75, y: 6.2, w: 2.55, h: 0.5, fontFace: FONT, fontSize: 11, color: 'FFFFFF', align: 'center', valign: 'middle', margin: 0, isTextBox: true });
   });
   s.addText('Vibe Coding 實戰課', { x: W - 3.6, y: H - 0.6, w: 3.1, h: 0.3, fontFace: FONT, fontSize: 10, color: C.ice, align: 'right', margin: 0, isTextBox: true });
-  s.addNotes(notesFor(mod, mod.heroSlots) || '開場：先請學員分享課前自學的心得或卡住的地方。');
+  s.addNotes(notesFor(mod, mod.heroSlots) || '開場：先示範「先做再說」，全場跟著做一次，做完再講道理。');
 }
 
 function goalsSlide(pres, mod) {
@@ -264,14 +264,14 @@ function homeworkSlide(pres, mod) {
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M + 0.3, y: y + 0.3, w: 0.5, h: 0.5, rectRadius: 0.08, fill: { color: 'FFFFFF' }, line: { color: C.ok, width: 2 } });
     s.addText(h, { x: M + 1.1, y, w: W - M * 2 - 1.4, h: 1.1, fontFace: FONT, fontSize: fitSize(h, W - M * 2 - 1.4, 1.1, 18, 12), color: C.ink, valign: 'middle', margin: 0, isTextBox: true });
   });
-  footer(s, mod, '課後任務');
+  footer(s, mod, '帶回家');
 }
 
 function closingSlide(pres, mod, next) {
   const s = pres.addSlide(); s.background = { color: C.night };
   s.addText('下次見！', { x: M, y: 1.6, w: 9, h: 1.2, fontFace: FONT, fontSize: 54, bold: true, color: 'FFFFFF', margin: 0, isTextBox: true });
   s.addText(next ? `下一單元：${courseTitle(next.id)}` : '恭喜完成課程', { x: M, y: 3.0, w: 11, h: 0.7, fontFace: FONT, fontSize: 22, color: C.ice, margin: 0, isTextBox: true });
-  s.addText('課前自學網站', { x: M, y: 4.2, w: 11, h: 0.45, fontFace: FONT, fontSize: 16, bold: true, color: C.ice, margin: 0, isTextBox: true });
+  s.addText('課程網站', { x: M, y: 4.2, w: 11, h: 0.45, fontFace: FONT, fontSize: 16, bold: true, color: C.ice, margin: 0, isTextBox: true });
   s.addText(`${SITE}/`, { x: M, y: 4.7, w: 8.4, h: 0.5, fontFace: MONO, fontSize: 16, color: C.amber, margin: 0, isTextBox: true, hyperlink: { url: `${SITE}/` } });
   addQR(s, `${SITE}/`, W - M - 2.2, 3.4, 2.0, '掃這裡打開課程網站');
 }

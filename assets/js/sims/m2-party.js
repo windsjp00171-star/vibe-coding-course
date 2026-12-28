@@ -1,5 +1,5 @@
 /*
- * sims/m2-party.js — 單元 2 沉浸式任務「週五聚餐報名頁」。
+ * sims/m2-party.js — 單元 6 沉浸式任務「週五聚餐報名頁」。
  * 劇本（run）交給 workbench.js 播放；NEEDS 與 buildSite 是純邏輯，tests/workbench.test.js 會測。
  * 每一關都對應單元裡教的一件事：選對資料夾、把需求說清楚、判斷允許與拒絕、親手驗收、再改一次。
  */

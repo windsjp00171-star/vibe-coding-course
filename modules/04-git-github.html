@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/course.css?v=202612281048">
-  <link rel="stylesheet" href="../assets/css/workbench.css?v=202612281048">
-  <link rel="stylesheet" href="../assets/css/git-sim.css?v=202612281048">
+  <link rel="stylesheet" href="../assets/css/course.css?v=202612281119">
+  <link rel="stylesheet" href="../assets/css/workbench.css?v=202612281119">
+  <link rel="stylesheet" href="../assets/css/git-sim.css?v=202612281119">
 </head>
 <body data-module="m4" data-base="../">
 <header data-course-header></header>
@@ -30,20 +30,38 @@
 <main class="wrap">
   <!-- ============ 開場 ============ -->
   <section class="module-hero slide" data-tour="hero">
-    <span class="eyebrow"><b>04</b> B 上線．Git 與 GitHub</span>
+    <span class="eyebrow"><b>8</b> B 升級．Git 與 GitHub</span>
     <h1>Git 是<em>無限存檔點</em>，<br>GitHub 是<em>雲端保險箱</em></h1>
     <p class="lead">寫程式最怕的不是寫錯，而是「改壞了回不去」。這個單元不用背指令，只要搞懂幾個關鍵詞，你就看得懂 Claude Code 在幫你做什麼。</p>
+    <p class="make-jump screen-only"><a class="btn btn-primary" href="#make">先做再說，5 分鐘 ↓</a></p>
     <ul class="goals">
       <li>用自己的話說出 commit、push、pull 的差別</li>
       <li>知道為什麼要「開分支」再「合併」</li>
       <li>看得懂 Claude Code 說的 Git 術語，敢放手讓它存檔</li>
     </ul>
     <div class="meta-row">
-      <span class="phase phase-pre">課前自學 約 20 分</span>
-      <span class="phase phase-in">課中工作坊 約 45 分</span>
-      <span class="phase phase-post">課後任務 約 15 分</span>
+      <span class="phase phase-in">先做再說 約 5 分</span>
+      <span class="phase phase-in">上課一起做 約 25 分</span>
+      <span class="phase phase-pre">想多懂一點 約 20 分</span>
+      <span class="phase phase-post">帶回家 約 15 分</span>
     </div>
     <div data-teacher-slot="m4-1"></div>
+  </section>
+
+  <section class="slide" id="make" data-tour="make">
+    <div class="section-head"><span class="section-num">做</span>
+      <div><span class="kicker mode mode-play">先做再說．5 分鐘</span><h2>改壞一個檔案，再看到原本的樣子</h2><p>這一段不用 AI，打開瀏覽器就能做。</p></div></div>
+    <div class="card make-card">
+      <ol class="make-steps">
+        <li>打開你在單元 3 建立的 GitHub repo，點 <code>index.html</code>。</li>
+        <li>按右上角的鉛筆圖示，把標題改成別的字，按「Commit changes」。</li>
+        <li>回到檔案頁，按「History」。</li>
+        <li>點舊的那一筆，看看改之前的內容。</li>
+      </ol>
+      <p class="make-ok"><b>做到這樣就成功：</b>History 裡看得到兩筆以上的紀錄，舊的內容一個字都沒有不見。</p>
+      <details><summary>卡住了？</summary><p>還沒有 repo：照<a href="05-deploy.html#pages">單元 3 的步驟</a>建一個，再回來。</p></details>
+      <p class="make-done screen-only"><button type="button" class="btn" data-make-done aria-pressed="false">我做出來了</button> <span data-make-msg aria-live="polite"></span></p>
+    </div>
   </section>
 
   <section class="slide screen-only" id="sim" data-tour="sim">
@@ -227,7 +245,7 @@
   <section class="slide" id="workshop" data-tour="workshop">
     <div class="section-head">
       <span class="section-num">07</span>
-      <div><span class="kicker mode mode-class">課中工作坊</span><h2>人體 Git：用便利貼演一次</h2>
+      <div><span class="kicker mode mode-class">上課一起做</span><h2>人體 Git：用便利貼演一次</h2>
         <p>不用電腦。4 人一組，用便利貼和桌子把 Git 演出來。</p></div>
     </div>
     <div class="ws-how card">
@@ -237,7 +255,7 @@
       <p class="muted">下面是時間表，講師會在每一段開始前說一次。跟不上也沒關係，重點是做出上面那個產出。</p>
     </div>
     <div class="workshop">
-      <p><span class="phase phase-in">課中．約 25 分</span>　準備：每組一疊便利貼、兩張 A4（一張寫「我的電腦」，一張寫「GitHub」）、一支筆。</p>
+      <p><span class="phase phase-in">上課．約 25 分</span>　準備：每組一疊便利貼、兩張 A4（一張寫「我的電腦」，一張寫「GitHub」）、一支筆。</p>
       <ol>
         <li><span class="time">0–3 分</span>分配角色：<b>開發者 A</b>、<b>開發者 B</b>、<b>GitHub 管理員</b>（顧雲端那張紙）、<b>記錄員</b>（畫在學習單上）。</li>
         <li><span class="time">3–8 分</span>A 在便利貼寫「存檔 1：做好標題」貼到「我的電腦」。問：GitHub 上有這張嗎？（沒有！）</li>
@@ -259,17 +277,17 @@
     <div class="print-only card" data-quiz-print></div>
   </section>
 
-  <!-- ============ 9 課後 ============ -->
+  <!-- ============ 9 帶回家 ============ -->
   <section class="slide" id="homework" data-tour="homework">
     <div class="section-head">
       <span class="section-num">09</span>
-      <div><span class="phase phase-post">課後任務</span><h2>回家做這三件事</h2><p>做完就打勾，下次上課我們從這裡接著做。</p></div>
+      <div><span class="phase phase-post">帶回家</span><h2>回家做這三件事</h2><p>做完就打勾，下次上課我們從這裡接著做。</p></div>
     </div>
     <div class="card">
       <ul class="checklist" data-checklist="m4-home">
-        <li><label><input type="checkbox" value="account"> 到 <a href="https://github.com/signup" target="_blank" rel="noopener">github.com</a> 註冊帳號（用常用的 Email，使用者名稱之後會出現在網址裡）</label></li>
-        <li><label><input type="checkbox" value="repo"> 在 GitHub 按右上角「＋」→「New repository」，建一個叫 <code>my-first-site</code> 的 repo，勾選 <b>Private</b></label></li>
-        <li><label><input type="checkbox" value="push"> 打開 Claude Code，對它說：「幫我在這個資料夾做一個自我介紹網頁，存檔後推上我的 my-first-site repo」</label></li>
+        <li><label><input type="checkbox" value="account"> 打開單元 3 建立的 repo，找到「History」，說得出每一筆改了什麼</label></li>
+        <li><label><input type="checkbox" value="repo"> 在 GitHub 上直接改一個字、存檔，再把它改回來</label></li>
+        <li><label><input type="checkbox" value="push"> （有升級的人）對 Claude Code 說：「把我的小工具存檔，推上單元 3 那個 repo，並告訴我你做了哪幾步」</label></li>
       </ul>
     </div>
     <div class="print-only card">
@@ -282,19 +300,19 @@
 </main>
 
 <nav data-module-nav></nav>
-<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 04　內容以教學為目的簡化，實際指令以官方文件為準。</div></footer>
+<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 8　內容以教學為目的簡化，實際指令以官方文件為準。</div></footer>
 
-<script src="../assets/js/lib.js?v=202612281048"></script>
-<script src="../assets/js/quiz-bank.js?v=202612281048"></script>
-<script src="../assets/js/git-sim.js?v=202612281048"></script>
-<script src="../assets/js/config.js?v=202612281048"></script>
-<script src="../assets/js/core.js?v=202612281048"></script>
-<script src="../assets/js/members.js?v=202612281048"></script>
-<script src="../assets/js/tour.js?v=202612281048"></script>
-<script src="../assets/js/glossary-data.js?v=202612281048"></script>
-<script src="../assets/js/glossary.js?v=202612281048"></script>
-<script src="../assets/js/workbench.js?v=202612281048"></script>
-<script src="../assets/js/sims/m4-rescue.js?v=202612281048"></script>
-<script src="../assets/js/modules/m4.js?v=202612281048"></script>
+<script src="../assets/js/lib.js?v=202612281119"></script>
+<script src="../assets/js/quiz-bank.js?v=202612281119"></script>
+<script src="../assets/js/git-sim.js?v=202612281119"></script>
+<script src="../assets/js/config.js?v=202612281119"></script>
+<script src="../assets/js/core.js?v=202612281119"></script>
+<script src="../assets/js/members.js?v=202612281119"></script>
+<script src="../assets/js/tour.js?v=202612281119"></script>
+<script src="../assets/js/glossary-data.js?v=202612281119"></script>
+<script src="../assets/js/glossary.js?v=202612281119"></script>
+<script src="../assets/js/workbench.js?v=202612281119"></script>
+<script src="../assets/js/sims/m4-rescue.js?v=202612281119"></script>
+<script src="../assets/js/modules/m4.js?v=202612281119"></script>
 </body>
 </html>

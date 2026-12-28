@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/course.css?v=202612281048">
+  <link rel="stylesheet" href="../assets/css/course.css?v=202612281119">
   <style>
     .cs-form { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); }
     .cs-form label { font-weight: 700; display: grid; gap: 6px; }
@@ -37,9 +37,10 @@
 
 <main class="wrap">
   <section class="module-hero slide">
-    <span class="eyebrow"><b>22</b> D 進階選修．職場實務</span>
+    <span class="eyebrow"><b>23</b> D 進階選修．職場實務</span>
     <h1>這樣一直做下去，<br><em>要花多少錢</em>？</h1>
     <p class="lead">「我做一個報名網站，是不是要一直付錢？」這是非技術者最常問、而多數課程沒有正面回答的問題。這個單元把費用講清楚，也教你怎麼不被任何一家服務綁死。</p>
+    <p class="make-jump screen-only"><a class="btn btn-primary" href="#make">先做再說，5 分鐘 ↓</a></p>
     <ul class="goals">
       <li>分得清楚訂閱制、用量制與免費額度</li>
       <li>估得出一個小工具一個月大約要花多少</li>
@@ -47,11 +48,30 @@
       <li>挑服務時會先問「我搬得走什麼」</li>
     </ul>
     <div class="meta-row">
-      <span class="phase phase-pre">課前自學 約 20 分</span>
-      <span class="phase phase-in">課中工作坊 約 30 分</span>
-      <span class="phase phase-post">課後任務 約 10 分</span>
+      <span class="phase phase-in">先做再說 約 5 分</span>
+      <span class="phase phase-in">上課一起做 約 30 分</span>
+      <span class="phase phase-pre">想多懂一點 約 20 分</span>
+      <span class="phase phase-post">帶回家 約 10 分</span>
     </div>
     <div data-teacher-slot="m22-1"></div>
+  </section>
+
+  <section class="slide" id="make" data-tour="make">
+    <div class="section-head"><span class="section-num">做</span>
+      <div><span class="kicker mode mode-play">先做再說．5 分鐘</span><h2>列出哪些東西以後會收錢</h2><p>用免費版的 Claude 就可以，不用付錢。</p></div></div>
+    <div class="card make-card">
+      <ol class="make-steps">
+        <li>把下面這段貼給 Claude。</li>
+        <li>挑一項，到它說的官網看今天的價格。</li>
+        <li>把價格和查的日期記下來。</li>
+      </ol>
+      <pre class="gen-out" id="make-prompt">如果「<span data-tool>聚餐點餐單</span>」要給 20 個人每天用，列出可能要付錢的項目。
+不要給我價格，因為會變。只要列：項目、為什麼會收錢、我該去哪個官網查。</pre>
+      <p><button type="button" class="btn btn-primary" data-copy="#make-prompt">📋 複製這段話</button></p>
+      <p class="make-ok"><b>做到這樣就成功：</b>你有一張清單，知道每一項要去哪裡查。</p>
+      <details><summary>卡住了？</summary><p>它還是給了價格：不要直接相信，一樣要去官網對。</p></details>
+      <p class="make-done screen-only"><button type="button" class="btn" data-make-done aria-pressed="false">我做出來了</button> <span data-make-msg aria-live="polite"></span></p>
+    </div>
   </section>
 
   <section class="slide" id="models" data-tour="models">
@@ -138,14 +158,14 @@
         </ul></div>
     </div>
     <div class="callout callout-ok">
-      <b>跟單元 20 的關係：</b>那邊教你「救得回來」，這邊教你「走得掉」。兩個加起來，你的作品才算真的屬於你。
+      <b>跟單元 11 的關係：</b>那邊教你「救得回來」，這邊教你「走得掉」。兩個加起來，你的作品才算真的屬於你。
     </div>
     <div data-teacher-slot="m22-5"></div>
   </section>
 
   <section class="slide" id="workshop" data-tour="workshop">
     <div class="section-head"><span class="section-num">05</span>
-      <div><span class="kicker mode mode-class">課中工作坊</span><h2>幫你的作品做一份成本與退場評估</h2></div></div>
+      <div><span class="kicker mode mode-class">上課一起做</span><h2>幫你的作品做一份成本與退場評估</h2></div></div>
     <div class="ws-how card">
       <p><b>怎麼分組</b>個人做，最後全班快速輪流講一句</p>
       <p><b>要準備</b>你自己的作品，以及它用到的服務清單</p>
@@ -172,7 +192,7 @@
 
   <section class="slide" id="homework">
     <div class="section-head"><span class="section-num">07</span>
-      <div><span class="phase phase-post">課後任務</span><h2>回家做這兩件事</h2></div></div>
+      <div><span class="phase phase-post">帶回家</span><h2>回家做這兩件事</h2></div></div>
     <div class="card">
       <ul class="checklist" data-checklist="m22-home">
         <li><label><input type="checkbox" value="limit"> 去你用的服務設定裡，找一次有沒有「用量上限」或「預算警示」，有就設起來</label></li>
@@ -188,16 +208,16 @@
 </main>
 
 <nav data-module-nav></nav>
-<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 22　各服務的方案與價格會變動，實際費用請以官網為準。</div></footer>
+<footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 23　各服務的方案與價格會變動，實際費用請以官網為準。</div></footer>
 
-<script src="../assets/js/lib.js?v=202612281048"></script>
-<script src="../assets/js/quiz-bank.js?v=202612281048"></script>
-<script src="../assets/js/config.js?v=202612281048"></script>
-<script src="../assets/js/core.js?v=202612281048"></script>
-<script src="../assets/js/members.js?v=202612281048"></script>
-<script src="../assets/js/tour.js?v=202612281048"></script>
-<script src="../assets/js/glossary-data.js?v=202612281048"></script>
-<script src="../assets/js/glossary.js?v=202612281048"></script>
-<script src="../assets/js/modules/m22.js?v=202612281048"></script>
+<script src="../assets/js/lib.js?v=202612281119"></script>
+<script src="../assets/js/quiz-bank.js?v=202612281119"></script>
+<script src="../assets/js/config.js?v=202612281119"></script>
+<script src="../assets/js/core.js?v=202612281119"></script>
+<script src="../assets/js/members.js?v=202612281119"></script>
+<script src="../assets/js/tour.js?v=202612281119"></script>
+<script src="../assets/js/glossary-data.js?v=202612281119"></script>
+<script src="../assets/js/glossary.js?v=202612281119"></script>
+<script src="../assets/js/modules/m22.js?v=202612281119"></script>
 </body>
 </html>

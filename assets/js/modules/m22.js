@@ -1,4 +1,4 @@
-/* m22.js — 單元 22：AI 要花多少錢（成本估算與不被綁死） */
+/* m22.js — 單元 23：AI 要花多少錢（成本估算與不被綁死） */
 (function () {
   'use strict';
   const { $, $$, esc, mountQuiz, renderPrintQuiz, initChecklists } = window.Course;
@@ -36,6 +36,7 @@
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'models', title: '三種收費方式', text: '訂閱制好預算、用量制最容易爆、免費額度要搞清楚超過會怎樣。' },
     { tour: 'stack', title: '免費範圍', text: '這門課用到的服務，小工具多半完全免費。數字會變，看量級就好。' },
     { tour: 'calc', title: '成本估算', text: '填人數和次數，馬上知道要不要擔心。這是量級估算，不是報價。' },

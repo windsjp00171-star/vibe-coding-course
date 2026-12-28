@@ -1,4 +1,4 @@
-/* m18.js — 單元 18：怎麼問出好答案 */
+/* m18.js — 單元 20：怎麼問出好答案 */
 (function () {
   'use strict';
   const { $, $$, esc, mountQuiz, renderPrintQuiz, initFlips, initChecklists } = window.Course;
@@ -36,6 +36,7 @@
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'why', title: '為什麼要講清楚', text: '你不是在下命令，是在幫 AI 縮小猜測範圍。' },
     { tour: 'upgrade', title: '指令改造器', text: '勾選零件，右邊即時組出改造後的指令，可以直接複製去用。' },
     { tour: 'tricks', title: '五個技巧', text: '點卡片看「給例子」「請它先問你」等技巧怎麼用。' },

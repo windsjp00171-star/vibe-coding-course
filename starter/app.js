@@ -31,7 +31,7 @@
   const here = location.origin + location.pathname;
   $('[data-line-login]').addEventListener('click', () => {
     if (!APP.lineChannelId) { notice('還沒設定 LINE：請在 config.js 填上 lineChannelId（步驟在 LINE.md）。', 'warn'); return; }
-    // state 是防偽造的暗號：回來時對不上就不處理（單元 13）
+    // state 是防偽造的暗號：回來時對不上就不處理（單元 15）
     const state = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, '0')).join('');
     sessionStorage.setItem('line_state', state);
     location.href = 'https://access.line.me/oauth2/v2.1/authorize?' + new URLSearchParams({

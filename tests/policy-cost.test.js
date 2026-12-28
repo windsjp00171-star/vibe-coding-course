@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const { buildPolicy, POLICY_CLAUSES, estimateCost } = require('../assets/js/lib.js');
 
-// --- 守則產生器（單元 21）---
+// --- 守則產生器（單元 22）---
 // 這份守則是要拿去公告的，所以「為什麼」必須跟著條款一起出現：
 // 沒有理由的規定，同事只會偷偷繞過去。
 test('每一條守則都要附上原因', () => {
@@ -23,7 +23,7 @@ test('守則要標明是內部規範而非法律意見', () => {
   assert.ok(text.includes('法務'), '要讓讀的人知道個案該找誰');
 });
 
-// --- 成本估算（單元 22）---
+// --- 成本估算（單元 23）---
 // 這個工具要回答的是「要不要擔心」，所以分級必須對得起現實：
 // 部門內部的小工具不該被嚇成要花錢。
 test('部門內部小工具估出來應該是免費', () => {

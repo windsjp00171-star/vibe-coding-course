@@ -1,4 +1,4 @@
-/* m1.js — 單元 01：什麼是 Vibe Coding */
+/* m1.js — 單元 1：什麼是 Vibe Coding */
 (function () {
   'use strict';
   const { $, $$, esc, MODULES, mountQuiz, renderPrintQuiz, mountClassify, mountMeters } = window.Course;
@@ -11,13 +11,13 @@
   ];
   mountClassify($('[data-classify-driver]'), [
     { text: '小美請 AI 做報名表，AI 說「完成了」，她沒打開看就直接把網址傳到公司群組。', answer: 'blind', why: '沒有驗收就上線。至少要自己填一次表單，確認資料真的有存進去。' },
-    { text: '阿明請 AI 先列出做法，看完後說「第 3 步先不要做」，再請它開始寫。', answer: 'director', why: '先看計畫再動手，這就是導演。Claude Code 有「規劃模式」專門做這件事（單元 3）。' },
+    { text: '阿明請 AI 先列出做法，看完後說「第 3 步先不要做」，再請它開始寫。', answer: 'director', why: '先看計畫再動手，這就是導演。Claude Code 有「規劃模式」專門做這件事（單元 7）。' },
     { text: '工程師小陳花了兩週，一行一行寫出公司的請假系統。', answer: 'chef', why: '傳統寫法，掌控度高但很慢。' },
-    { text: 'AI 說要執行一個看不懂的指令，大雄直接按「全部允許，以後不要再問」。', answer: 'blind', why: '看不懂的指令就先拒絕，問 AI「這是要做什麼？」。單元 7 會教你怎麼判斷。' },
+    { text: 'AI 說要執行一個看不懂的指令，大雄直接按「全部允許，以後不要再問」。', answer: 'blind', why: '看不懂的指令就先拒絕，問 AI「這是要做什麼？」。單元 4 會教你怎麼判斷。' },
     { text: '靜香每做完一小段就存檔，並請 AI 用白話說明這次改了什麼。', answer: 'director', why: '小步前進、每步存檔、要求 AI 解釋，都是導演的好習慣。' },
-    { text: '為了測試方便，胖虎請 AI 把資料庫密碼直接寫在程式裡，然後上傳到 GitHub。', answer: 'blind', why: '密碼上傳到網路，幾分鐘內就可能被盜用。單元 6 會教你用 .env 保管鑰匙。' },
+    { text: '為了測試方便，胖虎請 AI 把資料庫密碼直接寫在程式裡，然後上傳到 GitHub。', answer: 'blind', why: '密碼上傳到網路，幾分鐘內就可能被盜用。單元 5 會教你用 .env 保管鑰匙。' },
     { text: '小玉發現 AI 做的畫面跟她想的不一樣，她截圖圈出來，告訴 AI「這裡要改成這樣」。', answer: 'director', why: '具體指出哪裡不對，比說「感覺怪怪的」有效十倍。' },
-    { text: 'AI 推薦安裝一個套件，阿福沒查過名字就照裝了。', answer: 'blind', why: 'AI 有時會編出不存在的套件名稱，壞人會搶先註冊同名的有毒套件。單元 8 會教你怎麼查證。' },
+    { text: 'AI 推薦安裝一個套件，阿福沒查過名字就照裝了。', answer: 'blind', why: 'AI 有時會編出不存在的套件名稱，壞人會搶先註冊同名的有毒套件。單元 9 會教你怎麼查證。' },
   ], DRIVERS, { title: '三種駕駛' });
 
   // ---------- 適合度分類 ----------
@@ -44,7 +44,7 @@
     { when: '2026/05', kind: 'fun', title: '手勢互動故事遊戲', desc: '用攝影機偵測手勢，投影在牆上的互動故事，給營隊活動使用。' },
     { when: '2026/05', kind: 'tool', title: 'Claude Code 外掛工具箱', desc: '講師自己的 CLAUDE.md 守則範本，還有多帳號切換工具。' },
     { when: '2026/06', kind: 'work', title: '財務記帳與報表系統', desc: '會計輸入流水帳，自動產生報表，有權限控管和稽核紀錄。' },
-    { when: '2026/06', kind: 'work', title: '整合行政系統（第二個單位版）', desc: '把展示版整包複製給另一個單位用，後來學到這樣做的代價（見單元 4）。' },
+    { when: '2026/06', kind: 'work', title: '整合行政系統（第二個單位版）', desc: '把展示版整包複製給另一個單位用，後來學到這樣做的代價（見單元 8）。' },
     { when: '2026/06', kind: 'fun', title: '美食獵人執照', desc: '用定位找附近美食、收集圖鑑的小遊戲。' },
     { when: '2026/06', kind: 'fun', title: '聖經互動全書', desc: '互動讀經網站，逐章整理人物地名，存檔超過 200 次。' },
     { when: '2026/06', kind: 'tool', title: 'LINE 小秘書機器人', desc: '在 LINE 裡設定提醒、排班表，搭配管理後台。' },
@@ -72,7 +72,7 @@
     const low = window.CourseLib.weakestSkill(ratings);
     const mod = MODULES.find((m) => m.id === low.m);
     $('[data-meter-note]').innerHTML = `你目前最想加強的是「${esc(low.name)}」。這項能力在這裡學：<br>
-      <a class="btn btn-sm" href="${esc(mod.file.replace('modules/', ''))}" style="margin-top:8px">👉 單元 ${mod.id.slice(1)}：${esc(mod.title)}</a>`;
+      <a class="btn btn-sm" href="${esc(mod.file.replace('modules/', ''))}" style="margin-top:8px">👉 單元 ${mod.no}：${esc(mod.title)}</a>`;
   });
 
   // ---------- 測驗 ----------
@@ -81,11 +81,12 @@
   renderPrintQuiz($('[data-quiz-print]'), QUIZ);
 
   window.Tour.register([
+    { tour: 'make', title: '先做再說，5 分鐘', text: '每個單元都先做出一點東西，再講道理。照步驟做完按「我做出來了」，你的小工具就會多一項能力，在課程教材頁看得到。' },
     { tour: 'drivers', title: '三種開車方式', text: '先點三張卡片翻面，看看用 AI 寫程式的三種態度。' },
     { tour: 'classify', title: '分類挑戰', text: '讀情境、選答案，選完會馬上看到解說。' },
     { tour: 'wall', title: '講師作品牆', text: '講師一年內做的 19 個專案，上面的按鈕可以篩選類型。' },
     { tour: 'fit', title: '適合嗎？', text: '學會判斷什麼題目適合 Vibe Coding，什麼要找專業的人。' },
-    { tour: 'workshop', title: '課中工作坊', text: '上課時把你的煩惱改寫成一句話的題目，之後的單元都會用它練習。' },
+    { tour: 'workshop', title: '上課一起做', text: '上課時把你的煩惱改寫成一句話的題目，之後的單元都會用它練習。' },
     { tour: 'quiz', title: '小測驗', text: '答對 70% 就算過關。' },
   ]);
 })();

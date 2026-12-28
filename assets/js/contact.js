@@ -82,7 +82,7 @@
 
   // ---------- 試上意見回饋表 ----------
   document.querySelectorAll('[data-feedback]').forEach((host) => {
-    const units = (window.Course?.MODULES || []).map((m) => `<option value="單元 ${m.id.slice(1)} ${esc(m.title)}">單元 ${m.id.slice(1)}　${esc(m.title)}</option>`).join('');
+    const units = (window.Course?.MODULES || []).map((m) => `<option value="單元 ${m.no} ${esc(m.title)}">單元 ${m.no}　${esc(m.title)}</option>`).join('');
     host.innerHTML = `
       <h3>💬 給講師的意見回饋</h3>
       <p class="muted">試上的感想、卡住的地方、看不懂的段落都很有用。只有講師看得到，不會公開。</p>
@@ -91,7 +91,7 @@
         <fieldset class="fb-stars"><legend>會推薦給不會寫程式的朋友嗎？</legend>
           ${[1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="score" value="${n}"> ${n}</label>`).join('')}
           <span class="muted">1＝不會　5＝一定會</span></fieldset>
-        <label>哪裡卡住、哪裡看不懂？<textarea name="stuck" rows="3" maxlength="900" placeholder="例如：單元 02 安裝到一半，終端機出現紅字就不知道怎麼辦"></textarea></label>
+        <label>哪裡卡住、哪裡看不懂？<textarea name="stuck" rows="3" maxlength="900" placeholder="例如：單元 6 安裝到一半，終端機出現紅字就不知道怎麼辦"></textarea></label>
         <label>其他想說的<textarea name="more" rows="3" maxlength="900" placeholder="最喜歡哪一段、希望多教什麼……"></textarea></label>
         <label>怎麼稱呼你（選填）<input type="text" name="name" maxlength="40" placeholder="不填就是「試上學員」"></label>
         <label>想要講師回覆的話，留個聯絡方式（選填）<input type="text" name="contact" maxlength="120" placeholder="Email、電話或 LINE ID"></label>
