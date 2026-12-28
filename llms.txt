@@ -28,7 +28,7 @@
 - [單元 13：LINE 登入：免記帳號密碼](https://windsjp00171-star.github.io/vibe-coding-course/modules/13-line-login.html): LINE 登入的流程白話講、講師踩過的十個「不會報錯的坑」精選，以及把坑寫成交接文件、交給 AI 照做的方法。
 - [單元 14：PWA：讓網站變成手機 App](https://windsjp00171-star.github.io/vibe-coding-course/modules/14-pwa.html): 不用上架 App Store，網站也能加到手機主畫面。PWA 的三個零件、iPhone 與 Android 安裝方式、快取更新的坑。
 - [單元 15：推播通知：主動提醒使用者](https://windsjp00171-star.github.io/vibe-coding-course/modules/15-push.html): 送推播很簡單，不吵到人才難。推播設計模擬器、講師推播工具包的 12 個坑精選、iPhone 的限制與正確的詢問時機。
-- [單元 16：Agent、MCP 與 Skill](https://windsjp00171-star.github.io/vibe-coding-course/modules/16-agents.html): 白話講 AI 代理（Agent）怎麼自己動手、MCP 是什麼插座、Skill 技能包怎麼用、子代理和自動化排程，以及各自的資安界線。
+- [單元 16：Agent、MCP 與 Skill](https://windsjp00171-star.github.io/vibe-coding-course/modules/16-agents.html): 白話講 AI 代理（Agent）怎麼自己動手、MCP 是什麼插座、Skill 技能包怎麼用、別人推薦的 Skill／MCP／外掛該不該裝（三關判斷與檢查指令）、子代理和自動化排程，以及各自的資安界線。
 - [單元 17：AI 時代的資料整理](https://windsjp00171-star.github.io/vibe-coding-course/modules/17-data.html): 把亂七八糟的 Excel、報名表、問卷交給 AI 整理：哪些能交、哪些不能，個資怎麼先遮罩，以及整理完怎麼驗收。
 - [單元 18：怎麼問出好答案](https://windsjp00171-star.github.io/vibe-coding-course/modules/18-prompting.html): 提示詞進階：給例子、指定對象、限制輸出格式、請它先問問題、標出不確定的地方，以及什麼時候不要給太多限制。
 - [單元 19：AI 詐騙：變臉、變聲與假影片](https://windsjp00171-star.github.io/vibe-coding-course/modules/19-deepfake.html): 深偽（deepfake）變臉變聲詐騙怎麼運作、為什麼「看到本人、聽到聲音」不再是證據，以及個人與公司可以立刻做的防線。
