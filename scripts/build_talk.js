@@ -43,7 +43,7 @@ function addQR(slide, url, x, y, size, caption) {
 async function main() {
 const pres = new PptxGenJS();
 pres.layout = 'LAYOUT_WIDE';
-for (const url of [DEMO_URL, SITE_URL]) QR[url] = await QRCode.toDataURL(url, { margin: 1, width: 360, errorCorrectionLevel: 'M' });
+for (const url of [DEMO_URL, PRACTICE_URL, SITE_URL]) QR[url] = await QRCode.toDataURL(url, { margin: 1, width: 360, errorCorrectionLevel: 'M' });
 
 function head(s, kicker, title) {
   s.addText(kicker, { x: M, y: 0.45, w: 10, h: 0.3, fontFace: FONT, fontSize: 13, bold: true, color: C.brand, margin: 0, isTextBox: true });
