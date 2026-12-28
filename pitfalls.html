@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/course.css?v=202612221949">
+  <link rel="stylesheet" href="assets/css/course.css?v=202612281004">
   <style>
     .pit-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
     .pit-grid .flip { min-height: 300px; }
@@ -58,7 +58,7 @@
         <article class="card" id="tz-8h">
           <span class="pill pill-brand">⏰ 時區</span>
           <h3>活動時間全部差 8 小時</h3>
-          <p>後台設定晚上 7 點的聚會，前台顯示成早上 11 點。</p>
+          <p>後台設定晚上 7 點的活動，前台顯示成早上 11 點。</p>
           <p><b>原因：</b>資料庫存的是國際標準時間（UTC），顯示時沒有換成台灣時間（UTC+8）。</p>
           <p><b>學到：</b>只要跟時間有關，一開始就告訴 AI：所有時間都用台灣時區顯示。</p>
           <p>下次這樣跟 AI 說：「這個專案所有時間都用 Asia/Taipei 時區顯示和計算，請檢查全部有時間的地方。」</p>
@@ -66,7 +66,7 @@
         <article class="card" id="tz-8am">
           <span class="pill pill-brand">⏰ 時區</span>
           <h3>過了午夜，要等到早上 8 點才換日</h3>
-          <p>每天的讀經進度，半夜 12 點過了還是昨天的，早上 8 點才更新。</p>
+          <p>每天的閱讀進度，半夜 12 點過了還是昨天的，早上 8 點才更新。</p>
           <p><b>原因：</b>程式用國際標準時間判斷「今天」，而國際標準時間的午夜是台灣早上 8 點。</p>
           <p><b>學到：</b>「今天」「這週」這種判斷，也要指定台灣時區。</p>
           <p>下次這樣跟 AI 說：「判斷「今天是哪一天」的地方，請一律用台灣時區，並寫一個跨午夜的測試。」</p>
@@ -106,7 +106,7 @@
         <article class="card" id="ios-download">
           <span class="pill pill-brand">💬 LINE 與 iPhone</span>
           <h3>iPhone 按「下載截圖」完全沒反應</h3>
-          <p>電腦上按一下就下載經文圖卡，iPhone 上按了什麼都沒發生，也沒有錯誤。</p>
+          <p>電腦上按一下就下載圖卡，iPhone 上按了什麼都沒發生，也沒有錯誤。</p>
           <p><b>原因：</b>iPhone 的瀏覽器不支援網頁常用的「下載連結」寫法。</p>
           <p><b>學到：</b>iPhone 要改用系統的分享面板，讓使用者自己選「儲存影像」。</p>
           <p>下次這樣跟 AI 說：「這個下載功能在 iPhone 上要改用系統分享面板，電腦維持直接下載。」</p>
@@ -114,7 +114,7 @@
         <article class="card" id="zero-attendance">
           <span class="pill pill-brand">🤫 靜默失敗</span>
           <h3>出席人數留白，被默默存成 0</h3>
-          <p>小組長忘了填人數就送出，報表上變成「本週 0 人出席」，看起來完全正常。</p>
+          <p>負責人忘了填人數就送出，報表上變成「本週 0 人出席」，看起來完全正常。</p>
           <p><b>原因：</b>空白欄位被程式自動轉成 0，而 0 也是一個「合法」的數字，所以不會報錯。</p>
           <p><b>學到：</b>「沒填」和「填 0」是兩件事，重要欄位要擋下空白，填 0 要再確認一次。</p>
           <p>下次這樣跟 AI 說：「出席人數不可以空白；如果填 0，請跳出確認視窗再問一次。」</p>
@@ -138,7 +138,7 @@
         <article class="card" id="excel-wipe">
           <span class="pill pill-brand">🤫 靜默失敗</span>
           <h3>上傳 Excel，後台設定被默默清掉</h3>
-          <p>上傳新一季的讀經計畫表之後，之前在後台手動設定的小標題全部不見了。</p>
+          <p>上傳新一季的閱讀計畫表之後，之前在後台手動設定的小標題全部不見了。</p>
           <p><b>原因：</b>匯入程式是「整個蓋掉」而不是「合併」，新檔案沒有的欄位就被清空。</p>
           <p><b>學到：</b>任何「匯入」「覆蓋」的功能，都要先問 AI：原本的資料會怎樣？</p>
           <p>下次這樣跟 AI 說：「匯入新檔案時不能清掉後台手動設定的資料，請改成合併，並在匯入前顯示會改到哪些東西。」</p>
@@ -154,7 +154,7 @@
         <article class="card" id="ai-retired">
           <span class="pill pill-brand">🤖 AI 服務</span>
           <h3>AI 模型下架，AI 功能全部掛掉</h3>
-          <p>某天早上，所有 AI 產生的經文背景說明都變成空白或錯誤。</p>
+          <p>某天早上，所有 AI 產生的內容說明都變成空白或錯誤。</p>
           <p><b>原因：</b>使用的免費 AI 模型被服務商下架了。換上的備援模型，後來也停用了。</p>
           <p><b>學到：</b>AI 模型會汰換。要有備援，還要有「自我檢測」，壞了自己先知道。</p>
           <p>下次這樣跟 AI 說：「請替 AI 功能加上備援模型和自我檢測：主要模型失敗時自動換手，並在後台顯示目前狀態。」</p>
@@ -178,7 +178,7 @@
         <article class="card" id="ai-theology">
           <span class="pill pill-brand">🤖 AI 服務</span>
           <h3>AI 寫出「智慧女神」</h3>
-          <p>AI 產生的讀經背景說明裡，出現了不符合信仰立場的說法。</p>
+          <p>AI 產生的閱讀背景說明裡，出現了不符合單位立場的說法。</p>
           <p><b>原因：</b>AI 從大量網路資料學習，不會自動知道你的立場和專業規範。</p>
           <p><b>學到：</b>AI 產出的專業內容要有人審，並在提示詞裡寫清楚立場和禁忌。</p>
           <p>下次這樣跟 AI 說：「請在產生內容的提示詞中加入我們的立場與禁用說法，並列出三個例子讓我審核。」</p>
@@ -225,11 +225,11 @@
         </article>
         <article class="card" id="2fa-too-hard">
           <span class="pill pill-brand">👵 給人用的細節</span>
-          <h3>雙重驗證太安全，同工反而用不了</h3>
-          <p>系統加上手機驗證碼（雙重驗證）後，對不熟科技的同工來說太複雜，最後把同工端的這一關拿掉了。</p>
+          <h3>雙重驗證太安全，大家反而用不了</h3>
+          <p>系統加上手機驗證碼（雙重驗證）後，對不熟科技的人來說太複雜，最後把一般使用者端的這一關拿掉了。</p>
           <p><b>原因：</b>安全措施對非技術使用者太複雜，用不起來的安全等於沒有安全。</p>
-          <p><b>學到：</b>資安和好用要取得平衡：高權限的人加強驗證，一般同工用簡單安全的方式。</p>
-          <p>下次這樣跟 AI 說：「請依角色分級驗證：管理者使用雙重驗證，一般同工維持 LINE 登入即可。」</p>
+          <p><b>學到：</b>資安和好用要取得平衡：高權限的人加強驗證，一般使用者用簡單安全的方式。</p>
+          <p>下次這樣跟 AI 說：「請依角色分級驗證：管理者使用雙重驗證，一般使用者維持 LINE 登入即可。」</p>
         </article>
         <article class="card" id="bottom-button">
           <span class="pill pill-brand">👵 給人用的細節</span>
@@ -277,14 +277,14 @@
 
 <footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．踩坑圖鑑</div></footer>
 
-<script src="assets/js/lib.js?v=202612221949"></script>
-<script src="assets/js/pitfalls-data.js?v=202612221949"></script>
-<script src="assets/js/config.js?v=202612221949"></script>
-<script src="assets/js/core.js?v=202612221949"></script>
-<script src="assets/js/members.js?v=202612221949"></script>
-<script src="assets/js/tour.js?v=202612221949"></script>
-<script src="assets/js/glossary-data.js?v=202612221949"></script>
-<script src="assets/js/glossary.js?v=202612221949"></script>
+<script src="assets/js/lib.js?v=202612281004"></script>
+<script src="assets/js/pitfalls-data.js?v=202612281004"></script>
+<script src="assets/js/config.js?v=202612281004"></script>
+<script src="assets/js/core.js?v=202612281004"></script>
+<script src="assets/js/members.js?v=202612281004"></script>
+<script src="assets/js/tour.js?v=202612281004"></script>
+<script src="assets/js/glossary-data.js?v=202612281004"></script>
+<script src="assets/js/glossary.js?v=202612281004"></script>
 <script>
   (function () {
     const { $, $$, esc, initFlips, mountQuiz } = window.Course;

@@ -121,7 +121,7 @@
         <p class="muted">匯入失敗的話：在同一個視窗點 <b>Download template</b> 下載官方範本，打開我們的檔案選取 B9 到最後一題，複製貼到範本的第一題位置，再匯入一次。<br>
         另外，部分 Kahoot 方案不提供「匯入試算表」。你的帳號如果沒有這個選項，直接用站內的「🎯 課堂搶答」就好，不用匯入、不用 PIN 碼。</p></details>` },
     { id: 'handbook', label: '📘 學習手冊', hint: '必修版與完整版 PDF，各有學員版與講師版' },
-    { id: 'talks', label: '🎤 講座', hint: '單場講座用的教材，例如教會場「AI 資安意識 90 分鐘」：簡報（含講者備忘）、逐段流程表、給會友帶回家的 A4 自保卡。電腦上的位置是 course/teacher/talks/' },
+    { id: 'talks', label: '🎤 講座', hint: '單場講座用的教材，例如大眾場「AI 資安意識 90 分鐘」：簡報（含講者備忘）、逐段流程表、給聽眾帶回家的 A4 自保卡。電腦上的位置是 course/teacher/talks/' },
   ];
   const sizeText = (n) => (n > 1048576 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
@@ -355,7 +355,7 @@
     if (error) {
       body.innerHTML = /relation|does not exist|schema cache/i.test(error.message)
         ? `<div class="card"><h3>⚠️ 還沒建立聯絡留言資料表</h3>
-            <p>到 Supabase（選課程專案，不要選到教會的專案）→ SQL Editor 執行一次 <code>supabase/add-contact.sql</code>，招生頁的聯絡表單就能用，留言會出現在這裡。</p></div>`
+            <p>到 Supabase（選課程專案，不要選到其他系統的專案）→ SQL Editor 執行一次 <code>supabase/add-contact.sql</code>，招生頁的聯絡表單就能用，留言會出現在這裡。</p></div>`
         : `<div class="card"><h3>讀取失敗</h3><p>${esc(error.message)}</p></div>`;
       return;
     }

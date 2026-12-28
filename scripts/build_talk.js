@@ -1,7 +1,7 @@
 /*
  * build_talk.js — 產生「AI 資安意識」講座用簡報（跟課程簡報不同：這是一場講座，不是一個單元）。
  * 執行：cd scripts && node build_talk.js
- * 輸出：teacher/talks/church-90.pptx（講師私人資料夾）
+ * 輸出：teacher/talks/talk-90.pptx（講師私人資料夾）
  *
  * 為什麼不共用 build_slides.js：那支是「把單元網頁轉成簡報」，版型跟著網頁段落走；
  * 講座的節奏是自己排的（含時間表與講者話術），兩者放在一起反而綁手綁腳。
@@ -10,7 +10,7 @@ const path = require('path');
 const PptxGenJS = require('pptxgenjs');
 const QRCode = require('qrcode');
 
-const OUT = path.join(__dirname, '..', 'teacher', 'talks', 'church-90.pptx');
+const OUT = path.join(__dirname, '..', 'teacher', 'talks', 'talk-90.pptx');
 const C = {
   night: '1E1B4B', brand: '4F46E5', brandSoft: 'EEF0FE', ink: '1C1B29', muted: '5D5B6E',
   paper: 'FFFFFF', panel: 'F6F5FB', amber: 'F59E0B', amberSoft: 'FEF3C7', danger: 'CC3B35',
@@ -28,7 +28,7 @@ function fit(text, boxW, boxH, max, min = 12) {
   return min;
 }
 
-const DEMO_URL = 'https://windsjp00171-star.github.io/vibe-coding-course/church.html';
+const DEMO_URL = 'https://windsjp00171-star.github.io/vibe-coding-course/talk.html';
 const SITE_URL = 'https://windsjp00171-star.github.io/vibe-coding-course/';
 
 // 投影幕上的網址現場打不動，旁邊放 QR code 讓大家用手機掃
@@ -74,9 +74,9 @@ function foot(s, label) {
     ['0:05–0:25', '一起玩一次：視訊裡的指令（全場一起決定）'],
     ['0:25–0:40', '三種手法與五個警訊'],
     ['0:40–0:55', '兩道防線：回撥驗證、約定暗號'],
-    ['0:55–1:05', '教會裡最常遇到的四種情況'],
+    ['0:55–1:05', '生活裡最常遇到的四種情況'],
     ['1:05–1:15', '萬一已經匯出去了，先做這四件事'],
-    ['1:15–1:30', '同工留下：訂出我們的查核規則'],
+    ['1:15–1:30', '負責的人留下：訂出我們的查核規則'],
   ];
   rows.forEach(([time, what], i) => {
     const y = 1.95 + i * 0.62;
@@ -85,7 +85,7 @@ function foot(s, label) {
     s.addText(what, { x: M + 2.45, y, w: W - M * 2 - 2.45, h: 0.5, fontFace: FONT, fontSize: 16, color: C.ink, valign: 'middle', margin: 0, isTextBox: true });
   });
   foot(s, '流程');
-  s.addNotes('說明：前 65 分鐘大家一起聽；最後 15 分鐘請同工留下來，把規則寫出來。\n會友可以先離開，但鼓勵留下來聽（因為家裡也用得到）。');
+  s.addNotes('說明：前 65 分鐘大家一起聽；最後 15 分鐘請會經手錢和名單的人留下來，把規則寫出來。\n其他人可以先離開，但鼓勵留下來聽（因為家裡也用得到）。');
 }
 
 // ---------- 為什麼今年不一樣 ----------
@@ -95,7 +95,7 @@ function foot(s, label) {
   head(s, '為什麼今年不一樣', '以前靠「聽起來像本人」，現在不行了');
   const cards = [
     ['🎭 換臉視訊', '用公開的照片和影片，就能在通話中換成另一個人的臉。畫面小、網路卡的時候特別難分辨。'],
-    ['🎙️ 複製聲音', '一段講話的錄音就夠。來源可能是語音訊息、直播、教會的影片。'],
+    ['🎙️ 複製聲音', '一段講話的錄音就夠。來源可能是語音訊息、直播、社群上的影片。'],
     ['🪪 偽造文件', '假公文、假收據、跟官網幾乎一樣的假網頁，幾分鐘就做得出來，錯字不再是破綻。'],
   ];
   const cw = (W - M * 2 - 0.6) / 3;
@@ -123,10 +123,10 @@ function foot(s, label) {
   s.addText('全場一起決定每一步', { x: M + 2.9, y: 2.7, w: 8.5, h: 0.6, fontFace: FONT, fontSize: 26, bold: true, color: C.ink, margin: 0, isTextBox: true });
   s.addText('接到視訊 → 收到「先別跟別人講」的訊息 → 要不要匯？\n選錯了，畫面會告訴我們錢是怎麼出去的。',
     { x: M + 2.9, y: 3.4, w: 8.5, h: 1.2, fontFace: FONT, fontSize: 17, color: C.muted, margin: 0, valign: 'top', isTextBox: true });
-  s.addText('windsjp00171-star.github.io/vibe-coding-course/church.html', { x: M + 2.9, y: 4.6, w: 6.6, h: 0.5, fontFace: 'Consolas', fontSize: 14, color: '3730A3', margin: 0, isTextBox: true });
+  s.addText('windsjp00171-star.github.io/vibe-coding-course/talk.html', { x: M + 2.9, y: 4.6, w: 6.6, h: 0.5, fontFace: 'Consolas', fontSize: 14, color: '3730A3', margin: 0, isTextBox: true });
   addQR(s, DEMO_URL, W - M - 2.1, 2.7, 1.9, '掃這裡：講座網頁與自保卡');
   foot(s, '模擬演練');
-  s.addNotes('操作：打開上面的網址，投影出來，全場舉手表決每一個選項再點。\n每個決策點停下來問：「如果這是我們教會，你會怎麼做？」\n重點台詞：第一關選「先不承諾」就對了——不用當場拆穿對方，只要不當場答應。');
+  s.addNotes('操作：打開上面的網址，投影出來，全場舉手表決每一個選項再點。\n每個決策點停下來問：「如果這是你的公司或家裡，你會怎麼做？」\n重點台詞：第一關選「先不承諾」就對了——不用當場拆穿對方，只要不當場答應。');
 }
 
 // ---------- 五個警訊 ----------
@@ -159,7 +159,7 @@ function foot(s, label) {
   head(s, '兩道防線', '不用會分辨假影片，也擋得住');
   const cards = [
     ['☎️ 第一道：回撥驗證', '用自己手機裡原本的號碼打回去確認。\n不要用對方給的號碼，也不要在原本那個視窗回覆。\n\n對方能偽造畫面和聲音，但偽造不了你通訊錄裡那個舊號碼的另一端。', C.brandSoft, C.brand],
-    ['🔑 第二道：約定暗號', '事先和家人、和同工約一個只有彼此知道的問題。\n例如：「我們上次一起吃的那家店叫什麼？」\n\nAI 複製得了聲音和長相，複製不了共同的記憶。暗號不要放到網路上。', C.okSoft, C.ok],
+    ['🔑 第二道：約定暗號', '事先和家人、和同事約一個只有彼此知道的問題。\n例如：「我們上次一起吃的那家店叫什麼？」\n\nAI 複製得了聲音和長相，複製不了共同的記憶。暗號不要放到網路上。', C.okSoft, C.ok],
   ];
   const cw = (W - M * 2 - 0.5) / 2;
   cards.forEach(([title, body, bg, accent], i) => {
@@ -173,16 +173,16 @@ function foot(s, label) {
   s.addNotes('這一頁是全場最重要的內容。講慢一點。\n可以現場請兩三位分享：你會跟誰約暗號？約什麼樣的問題比較好？（提示：要對方答得出來、但網路上查不到）');
 }
 
-// ---------- 教會常見情況 ----------
+// ---------- 生活常見情況 ----------
 {
   const s = pres.addSlide();
   s.background = { color: C.paper };
-  head(s, '我們身邊', '教會裡最常遇到的四種情況');
+  head(s, '我們身邊', '生活裡最常遇到的四種情況');
   const cases = [
-    ['冒充牧者或同工借錢', '「方便先幫我代墊嗎？我等等匯給你」——常見於 LINE 私訊，頭貼和名字都一樣。'],
-    ['要求更改奉獻帳號', '假冒財務同工或廠商，通知「帳號換了」。金額通常不大，才不容易被懷疑。'],
-    ['會友名冊、電話外流', '名冊一旦外流，詐騙會用「我是教會的○○」逐一打給長輩。'],
-    ['假的奉獻連結或活動報名', '網頁做得跟真的一樣，只有網址不同。'],
+    ['冒充親友或主管借錢', '「方便先幫我代墊嗎？我等等匯給你」——常見於 LINE 私訊，頭貼和名字都一樣。'],
+    ['通知匯款帳號換了', '假冒房東、廠商或社團幹部。金額通常跟平常一樣，才不容易被懷疑。'],
+    ['個資外流，叫得出你的名字', '「您上週那筆訂單有問題」——說得出細節，不代表是真的。'],
+    ['假的包裹、繳費或報名連結', '網頁做得跟真的一樣，只有網址不同。'],
   ];
   const cw = (W - M * 2 - 0.4) / 2;
   cases.forEach(([title, body], i) => {
@@ -193,8 +193,8 @@ function foot(s, label) {
     s.addText(body, { x: x + 0.3, y: y + 0.75, w: cw - 0.6, h: 0.95, fontFace: FONT, fontSize: fit(body, cw - 0.6, 0.95, 15, 11), color: C.muted, margin: 0, valign: 'top', isTextBox: true });
   });
   s.addText('四種情況的處理方式都一樣：換一個管道確認，再決定。', { x: M, y: 6.3, w: W - M * 2, h: 0.5, fontFace: FONT, fontSize: 17, bold: true, color: C.brand, align: 'center', margin: 0, isTextBox: true });
-  foot(s, '教會情境');
-  s.addNotes('這一頁最容易引起共鳴，留點時間讓大家講自己遇過的。\n提醒：不要點名或影射特定會友的經驗。');
+  foot(s, '生活情境');
+  s.addNotes('這一頁最容易引起共鳴，留點時間讓大家講自己遇過的。\n提醒：不要點名或影射特定人的經驗。');
 }
 
 // ---------- 萬一中了 ----------
@@ -218,28 +218,28 @@ function foot(s, label) {
   s.addText('被騙不是笨。這類詐騙專挑配合度高、做事積極的人下手。越早說出來，越有機會追回來。',
     { x: M, y: 6.15, w: W - M * 2, h: 0.6, fontFace: FONT, fontSize: 16, bold: true, color: C.ok, align: 'center', margin: 0, isTextBox: true });
   foot(s, '事後處理');
-  s.addNotes('語氣要溫和。教會場合尤其重要：讓中招的人敢說出來，比防範還重要。\n可以說：「如果今天有人心裡想到自己好像遇過，散會後來找我，我們一起處理。」');
+  s.addNotes('語氣要溫和。這一段特別重要：讓中招的人敢說出來，比防範還重要。\n可以說：「如果今天有人心裡想到自己好像遇過，散會後來找我，我們一起處理。」');
 }
 
-// ---------- 同工工作坊 ----------
+// ---------- 負責人工作坊 ----------
 {
   const s = pres.addSlide();
   s.background = { color: C.paper };
-  head(s, '同工請留下（15 分鐘）', '訂出我們自己的查核規則');
+  head(s, '負責的人請留下（15 分鐘）', '訂出我們自己的查核規則');
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: M, y: 2.0, w: W - M * 2, h: 3.9, rectRadius: 0.2, fill: { color: C.amberSoft }, line: { type: 'none' } });
   const items = [
-    '哪些事情一定要雙重確認？（建議：奉獻帳號變更、代墊款、給密碼或驗證碼）',
+    '哪些事情一定要雙重確認？（建議：收款帳號變更、代墊款、給密碼或驗證碼）',
     '超過多少金額要第二個人核可？由誰核可？',
     '收到「很急、先別說」的訊息時，統一怎麼回應？',
-    '誰負責保管會友名冊？可以給誰？',
-    '寫好之後貼在哪裡，新同工怎麼知道？',
+    '誰負責保管成員名冊？可以給誰？',
+    '寫好之後貼在哪裡，新來的人怎麼知道？',
   ];
   items.forEach((t, i) => {
     s.addText(`${i + 1}.　${t}`, { x: M + 0.5, y: 2.4 + i * 0.68, w: W - M * 2 - 1.0, h: 0.6, fontFace: FONT, fontSize: 17, color: '7A5510', margin: 0, valign: 'middle', isTextBox: true });
   });
   s.addText('產出：一張大家都同意、可以公告的查核規則。', { x: M, y: 6.2, w: W - M * 2, h: 0.5, fontFace: FONT, fontSize: 17, bold: true, color: C.brand, align: 'center', margin: 0, isTextBox: true });
-  foot(s, '同工工作坊');
-  s.addNotes('分兩三組討論 8 分鐘，各組念出來，其他人挑漏洞 5 分鐘，最後彙整。\n網站上有規則產生器可以直接產生文字：security.html 的同一套工具在課程單元 19。\n重點：規則要寫「延遲造成的損失由規則承擔，不追究承辦人」，同工才敢拒絕。');
+  foot(s, '負責人工作坊');
+  s.addNotes('分兩三組討論 8 分鐘，各組念出來，其他人挑漏洞 5 分鐘，最後彙整。\n網站上有規則產生器可以直接產生文字：security.html 的同一套工具在課程單元 19。\n重點：規則要寫「延遲造成的損失由規則承擔，不追究承辦人」，承辦人才敢拒絕。');
 }
 
 // ---------- 結尾 ----------
@@ -259,7 +259,7 @@ function foot(s, label) {
   s.addText('反詐騙專線 165　｜　想更進一步：windsjp00171-star.github.io/vibe-coding-course/',
     { x: M, y: 6.2, w: 8.6, h: 0.5, fontFace: FONT, fontSize: 14, color: C.ice, margin: 0, isTextBox: true });
   addQR(s, SITE_URL, W - M - 2.1, 2.6, 1.9, '課程網站');
-  s.addNotes('收尾：請大家現在就拿出手機，傳訊息給家人約暗號——當場做完，回家才不會忘。\n如果有同工想把這套帶回自己的機構，網站上有完整教材。');
+  s.addNotes('收尾：請大家現在就拿出手機，傳訊息給家人約暗號——當場做完，回家才不會忘。\n如果有人想把這套帶回自己的機構，網站上有完整教材。');
 }
 
 await pres.writeFile({ fileName: OUT });

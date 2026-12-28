@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=Kalam:wght@700&family=LXGW+WenKai+TC:wght@700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/course.css?v=202612221949">
-  <link rel="stylesheet" href="../assets/css/workbench.css?v=202612221949">
-  <link rel="stylesheet" href="../assets/css/electives.css?v=202612221949">
+  <link rel="stylesheet" href="../assets/css/course.css?v=202612281004">
+  <link rel="stylesheet" href="../assets/css/workbench.css?v=202612281004">
+  <link rel="stylesheet" href="../assets/css/electives.css?v=202612281004">
 </head>
 <body data-module="m12" data-base="../">
 <header data-course-header></header>
@@ -169,7 +169,7 @@ CHANGELOG.md        講師做過的每一次調整</pre>
         <tbody>
           <tr><th>費用</th><td>免費，有每分鐘、每天的次數上限，用完隔天恢復</td><td>照用量計費；分類一句話的費用很低，<b>記得設花費上限</b></td></tr>
           <tr><th>你的訊息</th><td>依 Google 條款，<b>可能被拿去改進 Google 的產品，也可能有人工審閱</b></td><td>預設不拿來訓練</td></tr>
-          <tr><th>適合</th><td>自己練習、不敏感的事（買菜、喝水、交報告）</td><td>小組出席、代禱事項、同事請假這類有個資或內部資料的用途</td></tr>
+          <tr><th>適合</th><td>自己練習、不敏感的事（買菜、喝水、交報告）</td><td>社團出席、客戶資料、同事請假這類有個資或內部資料的用途</td></tr>
         </tbody>
       </table>
       <p class="muted" style="margin:10px 0 0">這就是單元 21 說的：<b>免費的代價常常是你的資料</b>。條款會變動，以官方最新說明為準。</p>
@@ -201,7 +201,7 @@ CHANGELOG.md        講師做過的每一次調整</pre>
     <div class="workshop">
       <p><span class="phase phase-in">LINE 場．約 180 分（中間休息 10 分）</span></p>
       <ol>
-        <li><span class="time">0–25 分</span><b>設計</b>：在紙上決定幫誰做什麼（例如幫小組長記出席）、它叫什麼名字；想 3～5 句你常說的話，每句應該分成待辦、提醒、筆記還是專案進度；寫一條最重要的規則；寫回覆口氣。</li>
+        <li><span class="time">0–25 分</span><b>設計</b>：在紙上決定幫誰做什麼（例如幫社團幹部記出席）、它叫什麼名字；想 3～5 句你常說的話，每句應該分成待辦、提醒、筆記還是專案進度；寫一條最重要的規則；寫回覆口氣。</li>
         <li><span class="time">25–55 分</span><b>LINE</b>：建官方帳號、啟用 Messaging API、回應設定（關聊天和自動回應、開 Webhook）、抄兩把秘密（<a href="../guide-line.html">圖解：LINE</a> 第 1～5、7 步）。</li>
         <li><span class="time">55–75 分</span><b>Supabase 和 Gemini</b>：新專案、貼 <code>supabase/schema.sql</code>、抄網址和 secret 鑰匙（<a href="../guide-supabase.html">圖解：Supabase</a> 第 1～4 步）；到 AI Studio 拿 Gemini 金鑰。</li>
         <li><span class="time">75–100 分</span><b>Fork＋Vercel</b>：Fork 講師的小秘書、在 Vercel 填 6 把鑰匙、Deploy（<a href="../guide-vercel.html">圖解：Vercel</a> 第 1～3 步）。</li>
@@ -238,7 +238,7 @@ CHANGELOG.md        講師做過的每一次調整</pre>
       <div class="card"><h3>🌅 早安簡報改成 6:30</h3><p>只改 <code>vercel.json</code> 的一行。想想看：台灣早上 6:30 是 UTC 幾點？是「今天」還是「前一天」？</p></div>
       <div class="card"><h3>💧 喝水打卡</h3><p>傳「喝水」記一杯，傳「喝水統計」看今天喝了幾杯。提示：固定格式的指令，應該交給程式還是 AI？</p></div>
       <div class="card"><h3>🛒 購物清單</h3><p>傳「買 牛奶」直接記成待辦、專案填「購物」；傳「購物」列出還沒買的。用現有的欄位就做得到，不用改資料表。</p></div>
-      <div class="card"><h3>💡 你自己想的</h3><p>小組出席統計、每月生日提醒……你的用途需要什麼？先翻 <code>CHANGELOG.md</code>，說不定講師已經做好了。</p></div>
+      <div class="card"><h3>💡 你自己想的</h3><p>社團出席統計、每月生日提醒……你的用途需要什麼？先翻 <code>CHANGELOG.md</code>，說不定講師已經做好了。</p></div>
     </div>
     <div class="card" style="margin-top:16px">
       <h3>怎麼開口（單元 03 的五個零件）</h3>
@@ -277,18 +277,18 @@ CHANGELOG.md        講師做過的每一次調整</pre>
 <nav data-module-nav></nav>
 <footer class="site-footer"><div class="wrap">Vibe Coding 實戰課．單元 12　LINE 平台設定以 LINE Developers 官方說明為準。</div></footer>
 
-<script src="../assets/js/lib.js?v=202612221949"></script>
-<script src="../assets/js/quiz-bank.js?v=202612221949"></script>
-<script src="../assets/js/pitfalls-data.js?v=202612221949"></script>
-<script src="../assets/js/config.js?v=202612221949"></script>
-<script src="../assets/js/core.js?v=202612221949"></script>
-<script src="../assets/js/members.js?v=202612221949"></script>
-<script src="../assets/js/tour.js?v=202612221949"></script>
-<script src="../assets/js/glossary-data.js?v=202612221949"></script>
-<script src="../assets/js/glossary.js?v=202612221949"></script>
-<script src="../assets/js/modules/electives.js?v=202612221949"></script>
-<script src="../assets/js/workbench.js?v=202612221949"></script>
-<script src="../assets/js/sims/m12-bot.js?v=202612221949"></script>
-<script src="../assets/js/modules/m12.js?v=202612221949"></script>
+<script src="../assets/js/lib.js?v=202612281004"></script>
+<script src="../assets/js/quiz-bank.js?v=202612281004"></script>
+<script src="../assets/js/pitfalls-data.js?v=202612281004"></script>
+<script src="../assets/js/config.js?v=202612281004"></script>
+<script src="../assets/js/core.js?v=202612281004"></script>
+<script src="../assets/js/members.js?v=202612281004"></script>
+<script src="../assets/js/tour.js?v=202612281004"></script>
+<script src="../assets/js/glossary-data.js?v=202612281004"></script>
+<script src="../assets/js/glossary.js?v=202612281004"></script>
+<script src="../assets/js/modules/electives.js?v=202612281004"></script>
+<script src="../assets/js/workbench.js?v=202612281004"></script>
+<script src="../assets/js/sims/m12-bot.js?v=202612281004"></script>
+<script src="../assets/js/modules/m12.js?v=202612281004"></script>
 </body>
 </html>

@@ -1,0 +1,38 @@
+# 資料庫喚醒：Supabase 免費方案一週沒什麼人使用就會自動暫停，登入、報名、留言會一起停掉。
+# 這支程式每天讀幾次「已開放的梯次」，讓資料庫一直有真的在用。
+#
+# 不需要登入，也不需要任何密碼：用的是網頁本來就公開的 publishable key，只讀訪客看得到的資料。
+# 讀不到時這支會失敗，GitHub 會寄信通知，等於順便幫忙監看資料庫有沒有掛掉。
+name: 資料庫喚醒
+
+on:
+  schedule:
+    - cron: '23 */6 * * *' # 每 6 小時一次
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write # 只用在最後一步：避免 GitHub 把排程停掉
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 讀一次資料庫
+        run: |
+          url=$(sed -nE "s/.*supabaseUrl: '([^']+)'.*/\1/p" assets/js/config.js)
+          key=$(sed -nE "s/.*supabaseKey: '([^']+)'.*/\1/p" assets/js/config.js)
+          test -n "$url" && test -n "$key" || { echo "::error::assets/js/config.js 裡找不到 Supabase 設定"; exit 1; }
+          curl --fail-with-body --silent --show-error --max-time 60 --retry 4 --retry-delay 20 --retry-all-errors \
+            --output /dev/null --write-out '資料庫有回應（HTTP %{http_code}）\n' \
+            -H "apikey: $key" "$url/rest/v1/cohorts?select=id&limit=1" \
+            || { echo "::error::資料庫沒有回應，可能已經被暫停。請到 Supabase 選課程專案，按 Restore 恢復。"; exit 1; }
+      # 公開專案 60 天沒有新的更新，GitHub 會停用排程；重新啟用一次可以讓它繼續跑
+      - name: 讓排程不要過期
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow enable db-keepalive.yml --repo "$GITHUB_REPOSITORY"

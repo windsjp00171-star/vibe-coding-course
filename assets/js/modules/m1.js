@@ -34,14 +34,14 @@
 
   // ---------- 講師作品牆（私人專案已匿名化） ----------
   const WALL = [
-    { when: '2025/12', kind: 'work', title: '靈修日記平台', desc: '會眾每天寫靈修日記，有後台開通權限、可以裝到手機桌面。' },
+    { when: '2025/12', kind: 'work', title: '靈修日記平台', desc: '使用者每天寫日記，有後台開通權限、可以裝到手機桌面。' },
     { when: '2026/02', kind: 'tool', title: '講道準備助手', desc: '用另一套 AI 工具 Manus 做的，拿來比較不同工具的差別。' },
     { when: '2026/04', kind: 'work', title: '活動報名與學程系統', desc: '報名、簽到、學程證書，存檔超過 600 次，是講師最大的專案。' },
-    { when: '2026/04', kind: 'work', title: '小組週報系統', desc: '小組長每週回報人數和狀況，專門為年長使用者調整過操作。' },
+    { when: '2026/04', kind: 'work', title: '小組週報系統', desc: '各組負責人每週回報人數和狀況，專門為年長使用者調整過操作。' },
     { when: '2026/05', kind: 'work', title: '內部檔案分享平台', desc: '用 LINE 帳號登入，分享檔案、音檔，可以設定誰看得到。' },
-    { when: '2026/05', kind: 'work', title: '整合行政系統（公開展示版）', desc: 'Church-Management-System-demo：報名、小組、差勤整合在一起。' },
+    { when: '2026/05', kind: 'work', title: '整合行政系統（公開展示版）', desc: 'Church-Management-System-demo：報名、分組、差勤整合在一起。' },
     { when: '2026/05', kind: 'tool', title: 'PitchPal 音樂調性偵測', desc: '上傳歌曲，自動判斷調性和速度，幫樂手快速轉調。' },
-    { when: '2026/05', kind: 'fun', title: '手勢互動故事遊戲', desc: '用攝影機偵測手勢，投影在牆上的互動故事，給營會使用。' },
+    { when: '2026/05', kind: 'fun', title: '手勢互動故事遊戲', desc: '用攝影機偵測手勢，投影在牆上的互動故事，給營隊活動使用。' },
     { when: '2026/05', kind: 'tool', title: 'Claude Code 外掛工具箱', desc: '講師自己的 CLAUDE.md 守則範本，還有多帳號切換工具。' },
     { when: '2026/06', kind: 'work', title: '財務記帳與報表系統', desc: '會計輸入流水帳，自動產生報表，有權限控管和稽核紀錄。' },
     { when: '2026/06', kind: 'work', title: '整合行政系統（第二個單位版）', desc: '把展示版整包複製給另一個單位用，後來學到這樣做的代價（見單元 4）。' },
@@ -49,7 +49,7 @@
     { when: '2026/06', kind: 'fun', title: '聖經互動全書', desc: '互動讀經網站，逐章整理人物地名，存檔超過 200 次。' },
     { when: '2026/06', kind: 'tool', title: 'LINE 小秘書機器人', desc: '在 LINE 裡設定提醒、排班表，搭配管理後台。' },
     { when: '2026/06', kind: 'tool', title: '個人作品集網站', desc: '從 Claude 對話產出的網頁，瘦身後放在 GitHub Pages。' },
-    { when: '2026/07', kind: 'work', title: '小組共讀靈修', desc: '學生小組每天讀同一段經文、分享一句話，刻意不做排行榜。' },
+    { when: '2026/07', kind: 'work', title: '小組共讀靈修', desc: '學生每天一起讀同一段內容、分享一句話，刻意不做排行榜。' },
     { when: '2026/07', kind: 'tool', title: '吉他鋼琴練習工具', desc: '和弦指法、掉落式練習，給初學者用的練習網站。' },
     { when: '2026/09', kind: 'tool', title: 'Vibe Coding 實戰課', desc: '就是你現在看的這個課程網站：教材、互動練習、講師模式和學習單都在這裡。' },
     { when: '2026/10', kind: 'fun', title: '宣教之路', desc: '以使徒行傳為背景的像素風遊戲，手機、電腦都能玩，兩週存檔超過 140 次。' },
